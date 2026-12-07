@@ -412,3 +412,72 @@ a:hover .sb-link .ico{transform:translateX(-3px)}
 }
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 @media (max-width:639px){.brand-logo{font-size:15px;height:64px}.b2,.b5{font-size:12.5px;letter-spacing:1px}}
+
+/* ==========================================================
+   اصلاحات نسخه‌ی ۲ طبق نظر کارفرما
+   ========================================================== */
+
+/* ۱) خرید بر اساس دسته‌بندی: هاور نرم‌تر (بزرگ‌نمایی ملایم عکس، بلند شدن، حلقه‌ی رنگی، جابه‌جایی اسم) */
+.cat-img{position:relative;transition:transform .45s cubic-bezier(.22,.8,.3,1),box-shadow .45s cubic-bezier(.22,.8,.3,1)}
+.cat-img::after{content:"";position:absolute;inset:0;border-radius:50%;box-shadow:inset 0 0 0 0 var(--pine);transition:box-shadow .4s cubic-bezier(.22,.8,.3,1);pointer-events:none}
+.cat-img img{transition:transform .6s cubic-bezier(.22,.8,.3,1)}
+.cat-name{position:relative;padding-bottom:5px;transition:color .3s,transform .4s cubic-bezier(.22,.8,.3,1)}
+.cat-name::after{content:"";position:absolute;left:50%;bottom:0;width:22px;height:2px;border-radius:2px;background:var(--pine);transform:translateX(-50%) scaleX(0);transition:transform .4s cubic-bezier(.22,.8,.3,1)}
+.cat:hover .cat-img,.cat:focus-visible .cat-img{transform:translateY(-6px);box-shadow:0 0 0 3px #fff,0 0 0 5px var(--pine),0 16px 28px rgba(15,118,86,.22)}
+.cat:hover .cat-img::after,.cat:focus-visible .cat-img::after{box-shadow:inset 0 0 0 0 transparent}
+.cat:hover .cat-img img,.cat:focus-visible .cat-img img{transform:scale(1.14)}
+.cat:hover .cat-name,.cat:focus-visible .cat-name{color:var(--pine-d);transform:translateY(-2px)}
+.cat:hover .cat-name::after,.cat:focus-visible .cat-name::after{transform:translateX(-50%) scaleX(1)}
+
+/* ۲) منوی دسته‌بندی هدر: ارتفاع محدود، اسکرول داخلی برای فهرست دسته‌ها و پنل زیر‌دسته‌ها */
+@media (min-width:1024px){
+  .mega{grid-template-rows:minmax(0,1fr);max-height:min(520px,calc(100dvh - 170px))}
+  .mega-tabs,.mega-panel{min-height:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#CFCBC0 transparent}
+  .mega-tabs::-webkit-scrollbar,.mega-panel::-webkit-scrollbar{width:6px}
+  .mega-tabs::-webkit-scrollbar-thumb,.mega-panel::-webkit-scrollbar-thumb{background:#CFCBC0;border-radius:6px}
+  .mega-tabs::-webkit-scrollbar-track,.mega-panel::-webkit-scrollbar-track{background:transparent}
+}
+.drawer-head{display:none}
+
+/* ۳) کشوی موبایل: سربرگ با دکمه‌ی بستن */
+@media (max-width:1023px){
+  body.drawer-open .drawer-head{display:flex;align-items:center;justify-content:space-between;padding:0 4px 12px 0;margin-bottom:8px;border-bottom:1px solid var(--line);font-weight:800;font-size:15px}
+  .drawer-close{display:grid;place-items:center;width:38px;height:38px;border-radius:10px;color:var(--ink-2);background:var(--bg)}
+  .drawer-close:hover{background:var(--pine-l);color:var(--pine-d)}
+}
+
+/* ۴) اسلایدر: سوایپ روان‌تر در موبایل */
+.slides{overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch}
+
+/* ۵) شگفت‌انگیزها: اسکرول افقی با snap، فلش‌ها در بلوک معرفی، محو سبک لبه‌ها */
+.deals{position:relative;min-width:0;scroll-snap-type:x mandatory;scroll-behavior:smooth;scroll-padding-inline:2px;padding:4px 2px 8px;scrollbar-width:none;-webkit-overflow-scrolling:touch;
+  --fs:0px;--fe:0px;
+  -webkit-mask-image:linear-gradient(to left,transparent 0,#000 var(--fs),#000 calc(100% - var(--fe)),transparent 100%);
+  mask-image:linear-gradient(to left,transparent 0,#000 var(--fs),#000 calc(100% - var(--fe)),transparent 100%)}
+.deals::-webkit-scrollbar{display:none}
+.deals.fade-start{--fs:32px}
+.deals.fade-end{--fe:32px}
+.deals-arrows{display:flex;gap:8px;margin-top:4px}
+.deals-nav{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.45);color:#fff;transition:background .2s,color .2s,opacity .25s,border-color .2s}
+.deals-nav .ico{width:18px;height:18px}
+.deals-nav:hover:not([disabled]){background:#fff;color:var(--pine)}
+.deals-nav[disabled]{opacity:.35;cursor:default}
+/* موبایل: محو لبه حذف شود تا کارت‌ها کامل دیده شوند */
+@media (max-width:1023px){.deals.fade-start{--fs:0px}.deals.fade-end{--fe:0px}.deals-arrows{margin-top:2px}}
+@media (hover:hover) and (pointer:fine){.deals{cursor:grab}.deals.dragging{cursor:grabbing;scroll-snap-type:none;scroll-behavior:auto;user-select:none}.deals.dragging a{pointer-events:none}}
+
+@media (prefers-reduced-motion:reduce){
+  .cat:hover .cat-img,.cat:focus-visible .cat-img,.cat:hover .cat-img img,.cat:focus-visible .cat-img img,.cat:hover .cat-name{transform:none}
+}
+/* پل نامرئی بین دکمه‌ی دسته‌بندی و منو تا موقع رد شدن موس از فاصله، منو بسته نشود */
+@media (min-width:1024px){body.mega-open .mega-wrap::after{content:"";position:absolute;inset-inline:0;top:100%;height:10px}}
+/* فلش‌ها کنار «همه‌ی پیشنهادها» در یک ردیف */
+.amz-intro .more.light{display:inline-flex;align-items:center}
+.amz-intro .deals-arrows{display:inline-flex;vertical-align:middle;margin:0;margin-inline-start:14px}
+.amz-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.amz-intro .deals-arrows{margin-inline-start:0}
+.amz-foot{flex-wrap:nowrap;gap:8px}
+.deals-nav{width:34px;height:34px}
+.deals-arrows{gap:6px}
+/* سربرگ کشوی موبایل هنگام اسکرول بالای کشو ثابت بماند */
+@media (max-width:1023px){body.drawer-open .drawer-head{position:sticky;top:0;z-index:2;background:#fff;padding-top:4px}}

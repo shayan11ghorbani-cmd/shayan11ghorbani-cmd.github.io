@@ -10,6 +10,8 @@
 
   /* ---------- مگامنو (دسکتاپ) و کشوی منو (موبایل) ---------- */
   const megaBtn = $("#megaBtn"), scrim = $("#scrim"), drawerBtn = $("#drawerBtn");
+  const megaWrap = $(".mega-wrap"), catnav = $("#catnav"), mega = $("#mega");
+  const desktop = matchMedia("(min-width:1024px)");
   const closeAll = () => {
     body.classList.remove("mega-open", "drawer-open");
     megaBtn?.setAttribute("aria-expanded", "false");
@@ -21,8 +23,21 @@
   const openDrawer = e => { e?.preventDefault(); body.classList.add("drawer-open"); drawerBtn.setAttribute("aria-expanded", "true"); scrim.hidden = false; };
   drawerBtn?.addEventListener("click", () => body.classList.contains("drawer-open") ? closeAll() : openDrawer());
   $$("[data-open-drawer]").forEach(a => a.addEventListener("click", openDrawer));
+  $$("[data-close-menu]").forEach(b => b.addEventListener("click", closeAll));
   scrim?.addEventListener("click", closeAll);
-  document.addEventListener("keydown", e => { if (e.key === "Escape") closeAll(); });
+  // بستن با کلیک بیرون از منو (حتی روی قسمت‌های هدر که روی پرده هستند)
+  document.addEventListener("click", e => {
+    if (body.classList.contains("mega-open") && desktop.matches && !megaWrap.contains(e.target)) closeAll();
+    else if (body.classList.contains("drawer-open") && !desktop.matches && !catnav.contains(e.target) && !e.target.closest("#drawerBtn,[data-open-drawer]")) closeAll();
+  });
+  document.addEventListener("keydown", e => { if (e.key === "Escape" && (body.classList.contains("mega-open") || body.classList.contains("drawer-open"))) { closeAll(); (desktop.matches ? megaBtn : drawerBtn)?.focus(); } });
+  // دسکتاپ: بستن با بیرون رفتن موس (با کمی مکث تا بین دکمه و منو بسته نشود)
+  if (megaWrap) {
+    let leaveT;
+    const arm = () => { clearTimeout(leaveT); leaveT = setTimeout(() => { if (desktop.matches && !megaWrap.matches(":hover")) { const hadFocus = megaWrap.contains(document.activeElement); closeAll(); if (hadFocus) megaBtn.blur(); } }, 280); };
+    megaWrap.addEventListener("pointerleave", e => { if (e.pointerType === "mouse" && body.classList.contains("mega-open")) arm(); });
+    megaWrap.addEventListener("pointerenter", () => clearTimeout(leaveT));
+  }
 
   // جابه‌جایی پنل زیر‌دسته‌ها با هاور یا فوکوس
   const tabs = $$(".mega-tabs a");
@@ -32,21 +47,36 @@
   };
   tabs.forEach(a => { a.addEventListener("mouseenter", () => showPanel(a)); a.addEventListener("focus", () => showPanel(a)); });
 
-  /* ---------- اسلایدر (اسکرول بومی + scroll-snap) ---------- */
+  /* ---------- اسلایدر (اسکرول بومی + scroll-snap + تغییر خودکار هر ۵ ثانیه) ---------- */
   const track = $("#slides");
   if (track) {
+    const slider = track.closest(".slider");
     const n = track.children.length, dots = $$(".dots button");
+    const reduce = matchMedia("(prefers-reduced-motion: reduce)");
     const idx = () => Math.round(Math.abs(track.scrollLeft) / track.clientWidth);
     // در RTL مقدار scrollLeft منفی است
-    const go = i => track.scrollTo({ left: -((i + n) % n) * track.clientWidth });
+    const go = i => track.scrollTo({ left: -((i + n) % n) * track.clientWidth, behavior: reduce.matches ? "auto" : "smooth" });
     const sync = () => dots.forEach((d, k) => d.setAttribute("aria-current", k === idx()));
-    dots.forEach((d, k) => d.addEventListener("click", () => go(k)));
-    $$(".arrows button").forEach(b => b.addEventListener("click", () => go(idx() + (b.dataset.dir === "next" ? 1 : -1))));
+    const DELAY = 5000;
+    let auto, hover = false, focus = false;
+    const stop = () => { clearInterval(auto); auto = null; };
+    const start = () => { stop(); if (n > 1 && !reduce.matches && !hover && !focus && !document.hidden) auto = setInterval(() => go(idx() + 1), DELAY); };
+    const manual = i => { go(i); start(); };
+    dots.forEach((d, k) => d.addEventListener("click", () => manual(k)));
+    $$(".arrows button", slider).forEach(b => b.addEventListener("click", () => manual(idx() + (b.dataset.dir === "next" ? 1 : -1))));
     let t; track.addEventListener("scroll", () => { clearTimeout(t); t = setTimeout(sync, 100); }, { passive: true });
-    if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      let auto = setInterval(() => go(idx() + 1), 6500);
-      track.closest(".slider").addEventListener("pointerenter", () => clearInterval(auto), { once: true });
+    // سوایپ/کشیدن با دست یا موس: بعد از رها کردن، زمان از نو شمرده می‌شود
+    track.addEventListener("pointerdown", stop);
+    ["pointerup", "pointercancel", "touchend"].forEach(ev => track.addEventListener(ev, start, { passive: true }));
+    if (matchMedia("(hover:hover)").matches) {
+      slider.addEventListener("pointerenter", () => { hover = true; stop(); });
+      slider.addEventListener("pointerleave", () => { hover = false; start(); });
     }
+    // فقط فوکوس کیبورد اسلایدر را نگه می‌دارد؛ کلیک موس روی فلش/نقطه زمان را از نو شروع می‌کند
+    slider.addEventListener("focusin", e => { focus = e.target.matches(":focus-visible"); if (focus) stop(); });
+    slider.addEventListener("focusout", e => { if (!slider.contains(e.relatedTarget)) { focus = false; start(); } });
+    document.addEventListener("visibilitychange", () => document.hidden ? stop() : start());
+    start();
   }
 
   /* ---------- شمارش معکوس شگفت‌انگیزها ----------
@@ -142,6 +172,46 @@
     // اینجا: POST به action فرم
     msg.textContent = ok ? "شماره ثبت شد (نسخه‌ی نمایشی، هنوز به سرور وصل نیست)." : "شماره موبایل را با ۰۹ و ۱۱ رقم وارد کنید.";
   });
+
+  /* ---------- شگفت‌انگیزها: فلش‌ها، کشیدن با موس، محو لبه‌ها ---------- */
+  const deals = $(".deals");
+  if (deals) {
+    const reduce = matchMedia("(prefers-reduced-motion: reduce)");
+    const prev = $(".deals-nav.prev"), next = $(".deals-nav.next");
+    const max = () => deals.scrollWidth - deals.clientWidth;
+    const pos = () => Math.abs(deals.scrollLeft);          // در RTL از ۰ (راست) به سمت مقدار مثبت
+    const step = () => { const d = $(".deal", deals); return d ? (d.offsetWidth + 10) * Math.max(1, Math.floor(deals.clientWidth / (d.offsetWidth + 10)) - 1) : deals.clientWidth * .8; };
+    const update = () => {
+      const p = pos(), m = max();
+      deals.classList.toggle("fade-start", p > 4);
+      deals.classList.toggle("fade-end", p < m - 4);
+      if (prev) prev.disabled = p <= 4;
+      if (next) next.disabled = p >= m - 4;
+    };
+    const by = dir => deals.scrollBy({ left: -dir * step(), behavior: reduce.matches ? "auto" : "smooth" });
+    prev?.addEventListener("click", () => by(-1));
+    next?.addEventListener("click", () => by(1));
+    deals.addEventListener("scroll", update, { passive: true });
+    addEventListener("resize", update);
+    update();
+    // کشیدن با موس
+    let down = false, sx = 0, sl = 0, moved = false;
+    deals.addEventListener("pointerdown", e => {
+      if (e.pointerType !== "mouse" || e.button !== 0) return;
+      down = true; moved = false; sx = e.clientX; sl = deals.scrollLeft;
+    });
+    deals.addEventListener("pointermove", e => {
+      if (!down) return;
+      const dx = e.clientX - sx;
+      if (!moved && Math.abs(dx) > 5) { moved = true; deals.classList.add("dragging"); deals.setPointerCapture(e.pointerId); }
+      if (moved) deals.scrollLeft = sl + dx;   // محتوا همراه موس حرکت می‌کند
+    });
+    const end = () => { if (!down) return; down = false; if (moved) { deals.classList.remove("dragging"); setTimeout(() => moved = false, 0); } };
+    deals.addEventListener("pointerup", end);
+    deals.addEventListener("pointercancel", end);
+    deals.addEventListener("click", e => { if (moved) { e.preventDefault(); e.stopPropagation(); } }, true);
+    deals.addEventListener("dragstart", e => e.preventDefault());
+  }
 
   // کلید / برای رفتن به جستجو
   document.addEventListener("keydown", e => { if (e.key === "/" && !/INPUT|TEXTAREA/.test(document.activeElement.tagName)) { e.preventDefault(); $("#q")?.focus(); } });
