@@ -78,6 +78,15 @@
       if (f) f.qty = Math.min(max, f.qty + (o.qty || 1)); else list.push(Object.assign(it, { qty: Math.min(max, o.qty || 1) }));
       write(list); cart.render(true); return true;
     },
+    // کلید هر ردیف سبد: شناسه + رنگ + سایز (صفحه‌ی سبد با همین کلید تعداد را عوض یا ردیف را حذف می‌کند)
+    key: i => [i.id, i.color || "", i.size || ""].join("|"),
+    set(key, qty) {
+      const list = read(), f = list.find(x => cart.key(x) === key); if (!f) return;
+      const p = byId.get(f.id), max = p ? Math.min(10, p.stock) : 10;
+      f.qty = Math.max(1, Math.min(max, qty)); write(list); cart.render();
+    },
+    remove(key) { write(read().filter(x => cart.key(x) !== key)); cart.render(); },
+    clear() { write([]); cart.render(); },
     render(bump) {
       const n = cart.count();
       document.querySelectorAll("[data-cart-count]").forEach(b => {

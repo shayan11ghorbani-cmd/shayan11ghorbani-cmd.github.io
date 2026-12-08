@@ -115,52 +115,6 @@
     if (fav) fav.setAttribute("aria-pressed", fav.getAttribute("aria-pressed") !== "true");
   });
 
-  /* ---------- ورود / ثبت‌نام با موبایل و کد تأیید ---------- */
-  const dlg = $("#authDialog");
-  if (dlg && typeof dlg.showModal === "function") {
-    const fPhone = $("#otpPhone"), fCode = $("#otpCode");
-    const phoneIn = $("#authPhone"), codeIn = $("#authCode");
-    const err = (f, m) => { const p = $(".field-err", f), i = $("input", f); p.textContent = m; i.setAttribute("aria-invalid", m ? "true" : "false"); };
-    const step = s => { fPhone.hidden = s !== 1; fCode.hidden = s !== 2; (s === 1 ? phoneIn : codeIn).focus(); };
-    let timer;
-    const startTimer = () => {
-      let s = 120; const out = $("[data-timer]"), again = $("[data-resend]");
-      const wait = $("[data-wait]"); again.hidden = true; wait.hidden = false;
-      clearInterval(timer);
-      const t = () => { out.textContent = `${pad(Math.floor(s / 60))}:${pad(s % 60)}`; if (s-- <= 0) { clearInterval(timer); wait.hidden = true; again.hidden = false; } };
-      t(); timer = setInterval(t, 1000);
-    };
-    $$('[data-open="authDialog"]').forEach(a => a.addEventListener("click", e => { e.preventDefault(); closeAll(); step(1); dlg.showModal(); phoneIn.focus(); }));
-    $("[data-close]", dlg).addEventListener("click", () => dlg.close());
-    // light-dismiss برای مرورگرهایی که closedby را ندارند
-    if (!("closedBy" in HTMLDialogElement.prototype)) {
-      dlg.addEventListener("click", e => {
-        if (e.target !== dlg) return;
-        const r = dlg.getBoundingClientRect();
-        if (e.clientY < r.top || e.clientY > r.bottom || e.clientX < r.left || e.clientX > r.right) dlg.close();
-      });
-    }
-    fPhone.addEventListener("submit", e => {
-      e.preventDefault();
-      const v = toEn(phoneIn.value).replace(/\D/g, "");
-      if (!/^09\d{9}$/.test(v)) return err(fPhone, "شماره را با ۰۹ و به‌صورت ۱۱ رقمی وارد کنید.");
-      err(fPhone, "");
-      // اینجا: POST به /auth/send-otp
-      $("[data-phone]", fCode).textContent = faNum(v);
-      codeIn.value = ""; err(fCode, ""); step(2); startTimer();
-    });
-    fCode.addEventListener("submit", e => {
-      e.preventDefault();
-      const v = toEn(codeIn.value).replace(/\D/g, "");
-      if (v.length !== 5) return err(fCode, "کد ۵ رقمی را کامل وارد کنید.");
-      err(fCode, "");
-      // اینجا: POST به /auth/verify-otp و در صورت موفقیت ریدایرکت
-      dlg.close(); say("نسخه‌ی نمایشی: ورود بعد از اتصال به سرور فعال می‌شود");
-    });
-    $("[data-edit]", fCode).addEventListener("click", () => { clearInterval(timer); step(1); });
-    $("[data-resend]", fCode).addEventListener("click", startTimer);
-  }
-
   /* ---------- خبرنامه ---------- */
   const nf = $("#newsForm");
   nf?.addEventListener("submit", e => {
