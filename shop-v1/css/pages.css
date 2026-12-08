@@ -560,7 +560,7 @@ dialog.sheet::backdrop{background:rgba(22,32,28,.5)}
 .fld input[dir="ltr"]::placeholder{text-align:right}
 .addr-fields .field-err{min-height:20px;padding-top:2px}
 .addr-fields .field-err:empty{min-height:6px;padding:0}
-.steps li.cur{flex:2.4 0 auto}
+@media (max-width:639px){.steps{padding:12px}.steps li{flex:1 1 auto}.steps li.cur{flex:0 0 auto}.steps li+li::before{min-width:6px;margin-inline:4px}}
 .addr-sheet .sheet-foot .btn.ghost{padding-inline:22px}
 
 .addr-card{display:grid;gap:3px;font-size:13.5px;color:var(--ink-2);line-height:1.9}
@@ -757,7 +757,6 @@ dialog.sheet::backdrop{background:rgba(22,32,28,.5)}
   .amz-hero h1{font-size:28px}
   .steps{padding:14px 18px}
   .steps li:not(.cur) span span,.steps li:not(.cur) a span{display:inline}
-  .steps li.cur{flex:1 1 0}
   .box{padding:20px 22px 22px}
   .addr-fields{grid-template-columns:repeat(2,minmax(0,1fr))}
   .addr-fields .fld.wide{grid-column:1/-1}
