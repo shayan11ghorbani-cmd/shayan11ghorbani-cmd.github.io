@@ -470,6 +470,18 @@ a:hover .sb-link .ico{transform:translateX(-3px)}
   .cat:hover .cat-img,.cat:focus-visible .cat-img,.cat:hover .cat-img img,.cat:focus-visible .cat-img img,.cat:hover .cat-name{transform:none}
 }
 /* پل نامرئی بین دکمه‌ی دسته‌بندی و منو تا موقع رد شدن موس از فاصله، منو بسته نشود */
+/* ۶) خرید بر اساس دسته‌بندی: عکس موقع هاور همیشه دایره بماند (رفع پرش مربع در Safari/Chrome) */
+.cat-img{isolation:isolate;-webkit-mask-image:-webkit-radial-gradient(white,black);mask-image:radial-gradient(white,black);transform:translateZ(0)}
+.cat:hover .cat-img,.cat:focus-visible .cat-img{transform:translateY(-6px) translateZ(0)}
+.cat:hover .cat-img,.cat:focus-visible .cat-img{box-shadow:none}
+.cat-img img{border-radius:50%;clip-path:circle(50%);will-change:transform;-webkit-backface-visibility:hidden;backface-visibility:hidden}
+@media (prefers-reduced-motion:reduce){.cat-img,.cat:hover .cat-img,.cat:focus-visible .cat-img{transform:none}}
+/* حلقه‌ی سبز و سایه‌ی هاور روی خود .cat تا ماسکِ .cat-img آن‌ها را نبُرد */
+.cat{position:relative}
+.cat::before{content:"";position:absolute;top:0;left:50%;width:100%;max-width:120px;aspect-ratio:1;border-radius:50%;transform:translateX(-50%);pointer-events:none;transition:transform .45s cubic-bezier(.22,.8,.3,1),box-shadow .45s cubic-bezier(.22,.8,.3,1)}
+.cat:hover::before,.cat:focus-visible::before{transform:translateX(-50%) translateY(-6px);box-shadow:0 0 0 3px #fff,0 0 0 5px var(--pine),0 16px 28px rgba(15,118,86,.22)}
+@media (prefers-reduced-motion:reduce){.cat:hover::before,.cat:focus-visible::before{transform:translateX(-50%)}}
+
 @media (min-width:1024px){body.mega-open .mega-wrap::after{content:"";position:absolute;inset-inline:0;top:100%;height:10px}}
 /* فلش‌ها کنار «همه‌ی پیشنهادها» در یک ردیف */
 .amz-intro .more.light{display:inline-flex;align-items:center}
