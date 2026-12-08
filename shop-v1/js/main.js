@@ -94,22 +94,21 @@
     tick(); setInterval(tick, 1000);
   }
 
-  /* ---------- سبد خرید (نمایشی) ----------
-     هر کارت data-product-id و data-price دارد؛ اینجا به API افزودن به سبد وصل شود. */
+  /* ---------- سبد خرید ----------
+     سبد در localStorage نگه‌داری می‌شود (js/core.js)؛ صفحه‌ی سبد از همان کلید می‌خواند.
+     برای بک‌اند، Shop.cart.add را با درخواست به API عوض کنید. */
   const toast = $("#toast");
-  let toastT;
-  const say = msg => { toast.textContent = msg; toast.classList.add("show"); clearTimeout(toastT); toastT = setTimeout(() => toast.classList.remove("show"), 2200); };
-  let count = 0;
+  const say = msg => window.Shop ? Shop.say(msg) : null;
   document.addEventListener("click", e => {
     const add = e.target.closest('[data-action="add-to-cart"]');
-    if (add) {
+    if (add && !add.closest("[data-pdp]")) {
       const item = add.closest("[data-product-id]");
-      // fetch("/cart/add", {method:"POST", body: JSON.stringify({id: item.dataset.productId})})
-      count++;
-      $$("[data-cart-count]").forEach(b => { b.textContent = faNum(count); b.hidden = false; b.classList.remove("bump"); void b.offsetWidth; b.classList.add("bump"); });
-      $(".cart-btn")?.setAttribute("aria-label", `سبد خرید، ${faNum(count)} کالا`);
-      add.classList.add("done");
-      say("به سبد خرید اضافه شد");
+      if (!item || !window.Shop) return;
+      if (Shop.cart.add(item.dataset.productId)) {
+        add.classList.add("done");
+        setTimeout(() => add.classList.remove("done"), 1600);
+        say("به سبد خرید اضافه شد");
+      }
       return;
     }
     const fav = e.target.closest(".fav");
