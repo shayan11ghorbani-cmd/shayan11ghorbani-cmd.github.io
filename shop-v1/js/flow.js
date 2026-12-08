@@ -232,7 +232,7 @@
       res.innerHTML = ok ? `<span class="pr-ico">${ic("check")}</span><h1>پرداخت انجام شد</h1><p>سفارش شما ثبت شد و برای آماده‌سازی به انبار رفت. وضعیتش را از بخش سفارش‌ها دنبال کنید.</p>
         <dl class="pr-kv">${row("کد سفارش", `<b>${fa(o.code)}</b>`)}${row("کد پیگیری پرداخت", `<b dir="ltr">${fa(ref)}</b>`)}${row("مبلغ پرداخت‌شده", tmn(o.totals.total))}${row("زمان تحویل", esc(o.when))}</dl>
         <div class="pr-act"><a class="btn" href="orders.html?o=${o.code}">پیگیری سفارش</a><a class="btn ghost" href="index.html">بازگشت به فروشگاه</a></div>`
-        : `<span class="pr-ico">${ic("x")}</span><h1>پرداخت انجام نشد</h1><p>پولی از حسابتان کم نشده؛ اگر کم شده باشد، بانک تا ۷۲ ساعت آن را برمی‌گرداند. سفارش هنوز برایتان نگه داشته شده است.</p>
+        : `<span class="pr-ico">${ic("x")}</span><h1>پرداخت انجام نشد</h1><p>اگر مبلغی از حسابتان کم شده، بانک تا ۷۲ ساعت آن را برمی‌گرداند. سفارش هنوز برایتان نگه داشته شده و می‌توانید دوباره پرداخت کنید.</p>
         <dl class="pr-kv">${row("کد سفارش", `<b>${fa(o.code)}</b>`)}${row("مبلغ", tmn(o.totals.total))}</dl>
         <div class="pr-act"><button class="btn" type="button" id="retry">پرداخت دوباره</button><a class="btn ghost" href="cart.html">بازگشت به سبد</a></div>`;
       res.focus({ preventScroll: true }); scrollTo(0, 0); document.title = (ok ? "پرداخت موفق" : "پرداخت ناموفق") + " | نام فروشگاه";
