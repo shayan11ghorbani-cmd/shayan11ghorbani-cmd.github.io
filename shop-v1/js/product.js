@@ -115,13 +115,7 @@
   </div>
   <div class="panel" id="panel-reviews" role="tabpanel" aria-labelledby="tab-reviews" tabindex="0" hidden>
     <div class="rv-wrap">
-      <div class="rv-sum">
-        <div class="rv-big"><b>${fa(p.rating).replace(".", "٫")}</b><span>از ۵</span></div>
-        ${stars(Math.round(p.rating))}<p>بر اساس ${fa(p.reviews)} نظر</p>
-        <ul class="rv-bars">${dist.map((v, i) => `<li><span>${fa(5 - i)}</span>${ic("star")}<i style="--w:${Math.round(v * 100)}%"></i><em>${fa(Math.round(v * 100))}٪</em></li>`).join("")}</ul>
-      </div>
-      <div class="rv-main">
-        <ul class="rv-list" id="rvList">${userRev().map(r => reviewHTML([...r, true])).join("")}${sample.map(reviewHTML).join("")}</ul>
+      <div class="rv-side">
         <form class="rv-form" id="rvForm" novalidate>
           <h3>نظر خودتان را بنویسید</h3>
           <div class="rv-rate-row"><span id="rateLbl">امتیاز شما</span>
@@ -132,6 +126,14 @@
           <p class="field-err" id="rvErr" role="alert"></p>
           <button class="btn" type="submit">ثبت نظر</button>
         </form>
+      <div class="rv-sum">
+        <div class="rv-big"><b>${fa(p.rating).replace(".", "٫")}</b><span>از ۵</span></div>
+        ${stars(Math.round(p.rating))}<p>بر اساس ${fa(p.reviews)} نظر</p>
+        <ul class="rv-bars">${dist.map((v, i) => `<li><span>${fa(5 - i)}</span>${ic("star")}<i style="--w:${Math.round(v * 100)}%"></i><em>${fa(Math.round(v * 100))}٪</em></li>`).join("")}</ul>
+      </div>
+      </div>
+      <div class="rv-main">
+        <ul class="rv-list" id="rvList">${userRev().map(r => reviewHTML([...r, true])).join("")}${sample.map(reviewHTML).join("")}</ul>
       </div>
     </div>
   </div>
