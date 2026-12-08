@@ -104,6 +104,27 @@
     t.textContent = msg; t.classList.add("show"); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove("show"), 2400);
   };
 
-  window.Shop = { data: D, cats, brands, products, byId, img, ic, icons: I, card, cart, say, fa, money, toEn, norm, esc };
+  /* ---------- حساب کاربر (نشست نمایشی در localStorage با کلید shop.user که js/auth.js می‌سازد) ----------
+     برای بک‌اند: user() را با نشست/توکن واقعی عوض کنید. */
+  const store = {
+    get(k, d) { try { const v = JSON.parse(localStorage.getItem(k)); return v == null ? d : v; } catch (e) { return d; } },
+    set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* حالت خصوصی */ } }
+  };
+  const user = () => { const u = store.get("shop.user", null); return u && u.phone ? u : null; };
+  const logout = () => { try { localStorage.removeItem("shop.user"); } catch (e) {} location.href = "index.html"; };
+  // صفحه‌هایی که data-guard دارند فقط برای کاربر واردشده‌اند؛ بقیه به ورود فرستاده می‌شوند و بعد برمی‌گردند
+  const guard = () => {
+    if (!document.querySelector("[data-guard]") || user()) return true;
+    location.replace("login.html?next=" + encodeURIComponent(location.pathname.split("/").pop() + location.search));
+    return false;
+  };
+  // آیکن کاربر در هدر و منوی پایین موبایل: بعد از ورود به پنل کاربری می‌رود
+  if (user()) {
+    const lb = document.querySelector(".login-btn");
+    if (lb) { lb.href = "panel.html"; const t = lb.querySelector("span"); if (t) t.textContent = "حساب من"; }
+    document.querySelectorAll('.mnav a[href="login.html"], .m-nav a[href="login.html"], nav a[href="login.html"]').forEach(a => { if (!a.closest(".ac")) a.href = "panel.html"; });
+  }
+
+  window.Shop = { data: D, cats, brands, products, byId, img, ic, icons: I, card, cart, say, fa, money, toEn, norm, esc, store, user, logout, guard };
   cart.render();
 })();

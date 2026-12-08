@@ -8,9 +8,9 @@
 
   /* حداقل سفارش برای ارسال رایگان (همان عدد نوار بالای سایت). هزینه‌ی ارسال واقعی را بک‌اند در مرحله‌ی پرداخت حساب کند. */
   const FREE_SHIP = 1000000;
-  /* وقتی صفحه‌ی آدرس و پرداخت ساخته شد این را true کنید؛ تا آن موقع دکمه‌ی «ادامه» فقط پیام می‌دهد. */
-  const CHECKOUT_READY = false;
-  const CHECKOUT_URL = "checkout.html";
+  /* مرحله‌ی بعد از سبد: انتخاب آدرس (address.html). اگر کاربر وارد نشده باشد، آن صفحه او را به ورود می‌فرستد و بعد برمی‌گرداند. */
+  const CHECKOUT_READY = true;
+  const CHECKOUT_URL = "address.html";
 
   const trash = '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12M9 7V4h6v3"/></svg>';
   const layout = $("#cartLayout"), list = $("#cartList"), sum = $("#cartSum"), empty = $("#cartEmpty"), sub = $("#cartSub"), ship = $("#shipBar"), live = $("#cartLive");
