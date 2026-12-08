@@ -235,7 +235,7 @@
         : `<span class="pr-ico">${ic("x")}</span><h1>پرداخت انجام نشد</h1><p>پولی از حسابتان کم نشده؛ اگر کم شده باشد، بانک تا ۷۲ ساعت آن را برمی‌گرداند. سفارش هنوز برایتان نگه داشته شده است.</p>
         <dl class="pr-kv">${row("کد سفارش", `<b>${fa(o.code)}</b>`)}${row("مبلغ", tmn(o.totals.total))}</dl>
         <div class="pr-act"><button class="btn" type="button" id="retry">پرداخت دوباره</button><a class="btn ghost" href="cart.html">بازگشت به سبد</a></div>`;
-      res.focus(); document.title = (ok ? "پرداخت موفق" : "پرداخت ناموفق") + " | نام فروشگاه";
+      res.focus({ preventScroll: true }); scrollTo(0, 0); document.title = (ok ? "پرداخت موفق" : "پرداخت ناموفق") + " | نام فروشگاه";
       $("#retry")?.addEventListener("click", () => { history.replaceState(null, "", "payment.html?o=" + o.code); showChoose(); });
     };
     if (!o) { choose.hidden = true; res.hidden = false; res.innerHTML = `<span class="pr-ico" style="background:var(--bg);color:var(--mute)">${ic("box")}</span><h1>سفارشی برای پرداخت پیدا نشد</h1><p>ممکن است این سفارش قبلاً پرداخت یا لغو شده باشد.</p><div class="pr-act"><a class="btn" href="orders.html">سفارش‌های من</a><a class="btn ghost" href="cart.html">سبد خرید</a></div>`; return; }

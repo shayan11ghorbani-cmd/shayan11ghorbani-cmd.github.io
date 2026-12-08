@@ -118,7 +118,7 @@
             <div class="sum-row total"><dt>مبلغ کل</dt><dd><b>${money(o.totals.total)}</b> <small>تومان</small></dd></div></dl>
         </section>
         <a class="btn ghost" style="justify-self:start;margin-top:0" href="chat.html">سؤالی درباره‌ی این سفارش دارید؟ چت با پشتیبانی</a>`;
-      document.title = `سفارش ${fa(o.code)} | نام فروشگاه`; det.focus(); return true;
+      document.title = `سفارش ${fa(o.code)} | نام فروشگاه`; det.focus({ preventScroll: true }); return true;
     };
     tabs.forEach(t => t.addEventListener("click", () => { showTab(t.dataset.st); history.replaceState(null, "", "#" + t.dataset.st); }));
     $(".ord-tabs").addEventListener("keydown", e => {
