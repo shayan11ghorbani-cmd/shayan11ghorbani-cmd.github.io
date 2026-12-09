@@ -31,7 +31,11 @@
       const grp = b.parentElement; $$(".chip", grp).forEach(x => x.setAttribute("aria-pressed", x === b));
       if (b.dataset.sort) sort = b.dataset.sort; else cat = b.dataset.cat; draw();
     });
-    draw(); return;
+    draw();
+    // موبایل: محوشدگی لبه‌ی چپ فقط وقتی دکمه‌ی دیگری برای اسکرول مانده باشد
+    const cc = $("#amzCats"), fade = () => cc.classList.toggle("is-end", cc.scrollWidth - cc.clientWidth - Math.abs(cc.scrollLeft) < 2);
+    cc.addEventListener("scroll", fade, { passive: true }); window.addEventListener("resize", fade); fade();
+    return;
   }
 
   /* ---------- داده‌های مشترک مسیر خرید ---------- */

@@ -57,7 +57,26 @@
   /* ---------- قاب پنل ---------- */
   $("#pnName").textContent = u.name || "کاربر فروشگاه";
   $("#pnPhone").textContent = fa(u.phone);
-  $("#logout").addEventListener("click", () => { if (confirm("از حساب کاربری خارج می‌شوید؟")) S.logout(); });
+  /* خروج از حساب: به‌جای confirm مرورگر، پنجره‌ی سفارشی #logoutDlg (در HTML همین صفحه‌ها).
+     API: پیش از پاک‌کردن نشست، POST /api/auth/logout را صدا بزنید تا نشست سمت سرور هم بسته شود؛ بعد S.logout(). */
+  const loBtn = $("#logout"), loDlg = $("#logoutDlg");
+  if (loBtn && loDlg) {
+    const loCancel = $("[data-logout-cancel]", loDlg);
+    loBtn.addEventListener("click", () => { loDlg.showModal(); loCancel.focus({ preventScroll: true }); });
+    loCancel.addEventListener("click", () => loDlg.close());
+    $("[data-logout-ok]", loDlg).addEventListener("click", () => S.logout());
+    // کلیک روی پس‌زمینه (بیرون از کادر پنجره) = انصراف
+    loDlg.addEventListener("click", e => { if (e.target !== loDlg) return; const r = loDlg.getBoundingClientRect();
+      if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) loDlg.close(); });
+    loDlg.addEventListener("close", () => loBtn.focus({ preventScroll: true }));
+    // Tab فقط بین دو دکمه‌ی پنجره بچرخد (در کروم فوکوس یک دور روی body می‌افتد)
+    loDlg.addEventListener("keydown", e => {
+      if (e.key !== "Tab") return;
+      const f = [...loDlg.querySelectorAll("button")], i = f.indexOf(document.activeElement);
+      e.preventDefault();
+      f[i < 0 ? 0 : (i + (e.shiftKey ? -1 : 1) + f.length) % f.length].focus();
+    });
+  } else if (loBtn) loBtn.addEventListener("click", () => S.logout());
   badge();
 
   const imgs = o => o.items.slice(0, 5).map(x => `<img src="${S.img(x.img)}" alt="${esc(x.name)}" width="58" height="58" loading="lazy">`).join("");

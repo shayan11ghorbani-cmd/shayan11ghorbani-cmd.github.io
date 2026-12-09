@@ -770,8 +770,6 @@ dialog.sheet::backdrop{background:rgba(22,32,28,.5)}
   .addr-sheet .sheet-head{display:flex}
   .addr-sheet .sheet-foot{display:grid}
   .amz-hero-in{padding-block:30px}
-  .amz-tools{grid-template-columns:auto minmax(0,1fr);align-items:start;gap:16px}
-  .amz-cats{justify-content:flex-end}
   .grid#amzGrid{grid-template-columns:repeat(4,minmax(0,1fr))}
   .pn-layout{grid-template-columns:264px minmax(0,1fr);gap:22px}
   .pn-side{position:sticky;top:calc(var(--hh,110px) + 14px)}
@@ -781,3 +779,31 @@ dialog.sheet::backdrop{background:rgba(22,32,28,.5)}
 }
 @media (min-width:1200px){.grid#amzGrid{grid-template-columns:repeat(5,minmax(0,1fr))}}
 .slots[hidden]{display:none}
+
+/* ---------- پنجره‌ی تأیید خروج از حساب (panel/orders/messages/chat) ---------- */
+dialog.confirm-dlg{position:fixed;inset:0;margin:auto;width:min(380px,calc(100% - 32px));max-height:calc(100dvh - 32px);border:0;padding:28px 24px 22px;background:#fff;color:var(--ink);border-radius:var(--r-l);box-shadow:0 24px 60px rgba(14,22,18,.25);text-align:center;overflow:auto}
+dialog.confirm-dlg[open]{animation:confirmIn .2s cubic-bezier(.2,.8,.2,1)}
+dialog.confirm-dlg::backdrop{background:rgba(22,32,28,.5);backdrop-filter:blur(2px)}
+@keyframes confirmIn{from{opacity:0;transform:translateY(10px) scale(.97)}}
+.confirm-ico{display:grid;place-items:center;width:56px;height:56px;margin:0 auto 14px;border-radius:50%;background:var(--red-l);color:var(--red)}
+.confirm-ico .ico{width:26px;height:26px}
+.confirm-dlg h2{font-size:18px;font-weight:800;line-height:1.6;margin:0}
+.confirm-dlg p{font-size:14px;color:var(--ink-2);margin:4px 0 0}
+.confirm-act{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:22px}
+.confirm-act .btn{margin-top:0;height:46px}
+.btn.danger{background:var(--red);color:#fff}
+.btn.danger:hover{background:#B5381F}
+@media (max-width:359px){dialog.confirm-dlg{padding:24px 16px 18px}}
+@media (prefers-reduced-motion:reduce){dialog.confirm-dlg[open]{animation:none}}
+
+/* ---------- شگفت‌انگیزها: همه‌ی دکمه‌های دسته‌بندی باید دیده یا با اسکرول در دسترس باشند ----------
+   قبلاً در عرض ≥۱۰۲۴ دو ستون کنار هم بود و justify-content:flex-end دکمه‌های اول («همه» تا «خانه و آشپزخانه») را از سمت راست می‌بُرید. */
+@media (max-width:767px){
+  .amz-cats{-webkit-mask-image:linear-gradient(to right,transparent 0,#000 28px);mask-image:linear-gradient(to right,transparent 0,#000 28px)}
+  .amz-cats.is-end{-webkit-mask-image:none;mask-image:none}
+}
+@media (min-width:768px){
+  .amz-tools{grid-template-columns:minmax(0,1fr);gap:4px}
+  .amz-tools>.chips,.amz-cats{flex-wrap:wrap;overflow-x:visible;row-gap:8px}
+  .amz-cats{padding-bottom:8px}
+}
