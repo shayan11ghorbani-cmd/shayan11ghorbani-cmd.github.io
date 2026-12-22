@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fern &amp; Oak | Home, Kitchen and Everyday Goods</title>
+<meta name="description" content="Fern &amp; Oak is a demo online store for home, kitchen, audio, beauty and everyday goods.">
+<link rel="icon" href="img/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f7f6f2;--surface:#fff;--ink:#1d2a22;--muted:#5b665f;--line:#e4e2da;--green:#1f5a3c;--green-2:#17472f;--sage:#e7efe6;--sand:#f1ebdf;--sale:#b4442a;--r:16px}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+img{display:block;max-width:100%}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--green);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 24px}
+.topbar{background:var(--green);color:#f3f6f2;font-size:.84rem;text-align:center;padding:8px 16px}
+header.site{position:sticky;top:0;z-index:30;background:rgba(247,246,242,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.hd{display:flex;align-items:center;gap:20px;height:72px}
+.logo{display:flex;align-items:center;gap:10px;font-family:Fraunces,Georgia,serif;font-weight:600;font-size:1.35rem;white-space:nowrap}
+.logo .mark{width:36px;height:36px;border-radius:10px;background:var(--green);display:grid;place-items:center;color:#fff;font-family:Inter,sans-serif;font-weight:700;font-size:.95rem}
+.search{flex:1;max-width:520px;position:relative;margin-left:auto}
+.search input{width:100%;height:44px;border:1px solid var(--line);border-radius:999px;background:#fff;padding:0 16px 0 44px}
+.search svg{position:absolute;left:16px;top:13px}
+.hd-actions{display:flex;align-items:center;gap:8px}
+.iconbtn{display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:#fff}
+.iconbtn:hover{border-color:#c9c6bb}
+.cart-count{min-width:22px;height:22px;padding:0 6px;border-radius:999px;background:var(--green);color:#fff;font-size:.78rem;font-weight:600;display:inline-grid;place-items:center}
+nav.cats{border-bottom:1px solid var(--line);background:var(--bg)}
+.cats-row{display:flex;align-items:center;gap:6px;overflow-x:auto;padding:10px 0;scrollbar-width:none}
+.cats-row::-webkit-scrollbar{display:none}
+.chip{flex:none;height:38px;padding:0 16px;border-radius:999px;border:1px solid transparent;background:transparent;font-size:.92rem;font-weight:500;color:var(--muted)}
+.chip:hover{background:#eeece5;color:var(--ink)}
+.chip[aria-pressed="true"]{background:var(--ink);color:#fff}
+.hero{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(0,1fr);gap:16px;padding:24px 0 8px}
+.slide{position:relative;border-radius:22px;overflow:hidden;background:var(--sage);aspect-ratio:16/8.2}.slide>img{object-position:left center}
+.slide img{width:100%;height:100%;object-fit:cover}
+.slide-copy{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;padding:0 6% 0 52%;}
+.eyebrow{font-size:.8rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--green)}
+.slide-copy h1{font-family:Fraunces,Georgia,serif;font-weight:600;font-size:clamp(1.7rem,1.1rem + 1.8vw,2.9rem);line-height:1.08;letter-spacing:-.01em;margin:10px 0 12px}
+.slide-copy p{margin:0 0 20px;color:#3e4a42;max-width:34ch}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 22px;border-radius:999px;border:1px solid transparent;font-weight:600;font-size:.95rem}
+.btn-primary{background:var(--green);color:#fff}
+.btn-primary:hover{background:var(--green-2)}
+.side{display:grid;grid-template-rows:1fr 1fr;gap:16px}
+.promo{position:relative;border-radius:22px;overflow:hidden;background:var(--sand);display:grid;grid-template-columns:42% 1fr;align-items:center;min-height:0}
+.promo img{width:100%;height:100%;object-fit:cover}
+.promo div{padding:16px 18px}
+.promo h2{font-size:1.05rem;margin:0 0 4px;line-height:1.3}
+.promo p{margin:0 0 8px;font-size:.88rem;color:var(--muted)}
+.promo a{font-weight:600;font-size:.9rem;color:var(--green)}
+.section{padding:40px 0 8px}
+.sec-hd{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:20px}
+.sec-hd h2{font-family:Fraunces,Georgia,serif;font-weight:600;font-size:clamp(1.45rem,1.2rem + .8vw,1.9rem);margin:0;line-height:1.2}
+.sec-hd p{margin:4px 0 0;color:var(--muted);font-size:.95rem}
+.count-label{color:var(--muted);font-size:.92rem;white-space:nowrap}
+.catgrid{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:14px}
+.catcard{display:flex;flex-direction:column;align-items:center;gap:10px;padding:10px 6px;border-radius:16px;background:transparent;border:0;text-align:center;font-size:.88rem;font-weight:500}
+.catcard .ci{width:100%;aspect-ratio:1;border-radius:50%;overflow:hidden;background:#fff;border:1px solid var(--line);transition:border-color .15s}
+.catcard:hover .ci{border-color:var(--green)}
+.catcard img{width:100%;height:100%;object-fit:cover}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column;transition:box-shadow .2s,border-color .2s}
+.card:hover{box-shadow:0 10px 28px rgba(29,42,34,.08);border-color:#d3d0c6}
+.card .ph{position:relative;aspect-ratio:1/1;background:#f1efe9;overflow:hidden}
+.card .ph img{width:100%;height:100%;object-fit:cover}
+.badge{position:absolute;top:12px;left:12px;background:var(--sale);color:#fff;font-size:.78rem;font-weight:600;padding:3px 9px;border-radius:999px}
+.card .bd{padding:14px 16px 16px;display:flex;flex-direction:column;gap:6px;flex:1}
+.card .cat{font-size:.78rem;color:var(--muted);font-weight:500}
+.card h3{font-size:.98rem;font-weight:600;line-height:1.4;margin:0}
+.rating{font-size:.84rem;color:var(--muted);display:flex;align-items:center;gap:4px}
+.rating .star{color:#d69a1e}
+.price{margin-top:auto;display:flex;align-items:baseline;gap:8px;padding-top:6px}
+.price strong{font-size:1.08rem}
+.price s{color:#8a918b;font-size:.88rem}
+.add{margin-top:10px;height:42px;border-radius:10px;border:1px solid var(--green);background:#fff;color:var(--green);font-weight:600;font-size:.92rem;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.add:hover{background:var(--green);color:#fff}
+.add.added{background:var(--sage)}
+.empty{padding:48px 16px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:16px}
+.features{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin:48px 0 8px}
+.feat{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px;display:flex;gap:14px;align-items:flex-start}
+.feat svg{flex:none;color:var(--green)}
+.feat strong{display:block;font-size:.95rem}
+.feat span{font-size:.86rem;color:var(--muted)}
+footer{margin-top:56px;border-top:1px solid var(--line);padding:36px 0 28px;color:var(--muted);font-size:.9rem}
+.ft{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;align-items:center}
+.demo-note{margin-top:14px;font-size:.82rem}
+.drawer-bg{position:fixed;inset:0;background:rgba(20,28,23,.42);opacity:0;pointer-events:none;transition:opacity .2s;z-index:40}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(400px,100%);background:#fff;z-index:41;transform:translateX(100%);transition:transform .25s ease;display:flex;flex-direction:column;box-shadow:-12px 0 40px rgba(0,0,0,.12)}
+body.cart-open .drawer{transform:none}
+body.cart-open .drawer-bg{opacity:1;pointer-events:auto}
+.drawer header{display:flex;align-items:center;justify-content:space-between;padding:18px 20px;border-bottom:1px solid var(--line)}
+.drawer h2{margin:0;font-size:1.15rem}
+.drawer .close{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:#fff;font-size:1.2rem}
+.cart-items{flex:1;overflow:auto;padding:8px 20px}
+.ci-row{display:grid;grid-template-columns:64px 1fr auto;gap:12px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}
+.ci-row img{width:64px;height:64px;border-radius:10px;object-fit:cover;background:#f1efe9}
+.ci-row .nm{font-size:.92rem;font-weight:600;line-height:1.35}
+.ci-row .pr{font-size:.86rem;color:var(--muted)}
+.qty{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:999px;margin-top:6px}
+.qty button{width:32px;height:32px;border:0;background:transparent;font-size:1rem}
+.qty span{min-width:22px;text-align:center;font-size:.9rem}
+.rm{border:0;background:transparent;color:var(--muted);font-size:.8rem;text-decoration:underline;padding:4px}
+.drawer footer{margin:0;padding:18px 20px;border-top:1px solid var(--line)}
+.tot{display:flex;justify-content:space-between;font-weight:600;margin-bottom:12px}
+.drawer .btn{width:100%}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);background:var(--ink);color:#fff;padding:10px 18px;border-radius:999px;font-size:.9rem;opacity:0;transition:.2s;z-index:50;pointer-events:none}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+@media (max-width:1024px){.catgrid{grid-template-columns:repeat(4,minmax(0,1fr))}.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.features{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:860px){.hero{grid-template-columns:1fr}{}.slide{aspect-ratio:auto;display:flex;flex-direction:column}.slide>img{height:250px;object-fit:cover;object-position:22% center}.slide-copy{position:static;padding:18px 20px 24px;background:var(--sage)}.slide-copy h1{font-size:1.7rem}.side{grid-template-columns:1fr 1fr;grid-template-rows:auto}.promo{grid-template-columns:38% 1fr;min-height:130px}.search{max-width:none}}
+@media (max-width:640px){.wrap{padding:0 16px}.hd{gap:10px;height:64px}.logo span.txt{font-size:1.15rem}.search{order:3;flex-basis:100%}.hd{flex-wrap:wrap;height:auto;padding:10px 0}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.card .bd{padding:12px}.features{grid-template-columns:1fr}.side{grid-template-columns:1fr}.hd-actions .lbl{display:none}.catgrid{gap:10px}}
+</style>
+</head>
+<body>
+<div class="topbar">Free shipping on orders over $60 &middot; 30-day easy returns</div>
+<header class="site">
+  <div class="wrap hd">
+    <a class="logo" href="#top" aria-label="Fern &amp; Oak home"><span class="mark">F</span><span class="txt">Fern &amp; Oak</span></a>
+    <form class="search" role="search" id="searchForm">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#5b665f" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="search" type="search" placeholder="Search products" aria-label="Search products">
+    </form>
+    <div class="hd-actions">
+      <button type="button" class="iconbtn" id="cartBtn" aria-label="Open cart">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M2.5 3.5h3l2.3 11.2a1.5 1.5 0 0 0 1.5 1.2h8.4a1.5 1.5 0 0 0 1.5-1.2L21 7H6.2"/></svg>
+        <span class="lbl">Cart</span><span class="cart-count" id="cartCount">0</span>
+      </button>
+    </div>
+  </div>
+</header>
+<nav class="cats" aria-label="Categories">
+  <div class="wrap cats-row" id="catChips"></div>
+</nav>
+
+<main id="top" class="wrap">
+  <section class="hero" aria-label="Featured">
+    <div class="slide">
+      <img src="img/hero.svg" alt="Kitchen essentials arranged on a wooden crate" width="1200" height="620" fetchpriority="high">
+      <div class="slide-copy">
+        <span class="eyebrow">Winter edit</span>
+        <h1>From the kitchen to your headphones, all in one place</h1>
+        <p>Thoughtfully picked home, kitchen and everyday goods with clear prices and fast delivery.</p>
+        <a class="btn btn-primary" href="#products">Shop today's picks</a>
+      </div>
+    </div>
+    <div class="side">
+      <div class="promo">
+        <img src="img/p-perfume.svg" alt="Amber perfume bottle" loading="lazy">
+        <div><h2>Winter fragrances</h2><p>Warm, woody scents</p><a href="#products" data-jump="Beauty">Shop beauty &rarr;</a></div>
+      </div>
+      <div class="promo">
+        <img src="img/p-sneaker.svg" alt="Light grey knit walking shoes" loading="lazy">
+        <div><h2>Light everyday shoes</h2><p>Made for long walks</p><a href="#products" data-jump="Fashion">Shop fashion &rarr;</a></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="shopcat">
+    <div class="sec-hd"><div><h2 id="shopcat">Shop by category</h2><p>Everything you need for home and everyday life</p></div></div>
+    <div class="catgrid" id="catGrid"></div>
+  </section>
+
+  <section class="section" id="products" aria-labelledby="prodTitle">
+    <div class="sec-hd">
+      <div><h2 id="prodTitle">Popular this week</h2><p id="prodSub">Products customers bought most this week</p></div>
+      <span class="count-label" id="resultCount"></span>
+    </div>
+    <div class="grid" id="grid"></div>
+    <div class="empty" id="empty" hidden>No products match your search. Try another word or category.</div>
+  </section>
+
+  <section class="features" aria-label="Store benefits">
+    <div class="feat"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7z"/><circle cx="7" cy="18" r="1.6"/><circle cx="17.5" cy="18" r="1.6"/></svg><div><strong>Fast delivery</strong><span>Same day in the city, 2 to 4 days elsewhere</span></div></div>
+    <div class="feat"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg><div><strong>Secure checkout</strong><span>Encrypted card payments</span></div></div>
+    <div class="feat"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.3-5.7L4 8.5"/><path d="M4 4v4.5h4.5"/></svg><div><strong>30-day returns</strong><span>If an item doesn't match its description</span></div></div>
+    <div class="feat"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 13v-1a8 8 0 0 1 16 0v1"/><rect x="3" y="13" width="4" height="6" rx="1.5"/><rect x="17" y="13" width="4" height="6" rx="1.5"/><path d="M19 19a4 4 0 0 1-4 3h-2"/></svg><div><strong>Friendly support</strong><span>Monday to Saturday, 9 am to 9 pm</span></div></div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="ft"><span>&copy; 2026 Fern &amp; Oak</span><span>Home &middot; Kitchen &middot; Audio &middot; Beauty &middot; Everyday goods</span></div>
+    <p class="demo-note">This page is a demo storefront design.</p>
+  </div>
+</footer>
+
+<div class="drawer-bg" id="drawerBg"></div>
+<aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="drawerTitle" aria-hidden="true">
+  <header><h2 id="drawerTitle">Your cart</h2><button type="button" class="close" id="closeCart" aria-label="Close cart">&times;</button></header>
+  <div class="cart-items" id="cartItems"></div>
+  <footer>
+    <div class="tot"><span>Subtotal</span><span id="cartTotal">$0.00</span></div>
+    <button type="button" class="btn btn-primary" id="checkoutBtn">Checkout</button>
+  </footer>
+</aside>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  var P=[
+    {id:1,n:"Wireless over-ear headphones with active noise cancelling, cream",c:"Audio",img:"p-headphones.svg",p:129,o:179,r:4.6},
+    {id:2,n:"Non-stick granite frying pan, 11 inch, wooden handle",c:"Kitchen",img:"p-pan.svg",p:39,o:56,r:4.5},
+    {id:3,n:"Eau de parfum 100 ml, warm woody scent",c:"Beauty",img:"p-perfume.svg",p:64,o:89,r:4.6},
+    {id:4,n:"Arabica coffee beans, medium roast, 250 g",c:"Pantry",img:"p-coffee.svg",p:14.5,o:21,r:4.8},
+    {id:5,n:"18V cordless drill driver with two batteries",c:"Tools",img:"p-drill.svg",p:119,o:165,r:4.5},
+    {id:6,n:"Vitamin C serum and face moisturizer set",c:"Beauty",img:"p-serum.svg",p:28,o:42,r:4.4},
+    {id:7,n:"Lightweight knit walking shoes, light grey",c:"Fashion",img:"p-sneaker.svg",p:49,o:74,r:4.3},
+    {id:8,n:"Premium saffron threads, 4 g glass jar",c:"Pantry",img:"p-saffron.svg",p:32,o:null,r:4.9},
+    {id:9,n:"Stainless steel electric kettle, 1.7 L, auto shut-off",c:"Kitchen",img:"p-kettle.svg",p:45,o:54,r:4.6},
+    {id:10,n:"True wireless earbuds with charging case",c:"Audio",img:"p-earbuds.svg",p:59,o:74,r:4.2},
+    {id:11,n:"Matte ceramic teapot and cup set, sage green",c:"Kitchen",img:"p-teapot.svg",p:36,o:null,r:4.7},
+    {id:12,n:"Canvas backpack with leather straps, fits a 15 inch laptop",c:"Bags",img:"p-backpack.svg",p:58,o:null,r:4.5},
+    {id:13,n:"Extra virgin olive oil, 750 ml glass bottle",c:"Pantry",img:"p-oil.svg",p:18,o:22,r:4.8}
+  ];
+  var CATS=[
+    {c:"Audio",img:"p-headphones.svg",l:"Audio"},
+    {c:"Kitchen",img:"p-kettle.svg",l:"Kitchen"},
+    {c:"Pantry",img:"p-coffee.svg",l:"Coffee & Pantry"},
+    {c:"Beauty",img:"p-perfume.svg",l:"Beauty"},
+    {c:"Fashion",img:"p-sneaker.svg",l:"Fashion"},
+    {c:"Tools",img:"p-drill.svg",l:"Tools"},
+    {c:"Bags",img:"p-backpack.svg",l:"Bags"},
+    {c:"Kitchen2",img:"p-teapot.svg",l:"Tea & Tableware",real:"Kitchen"}
+  ];
+  var state={cat:"All",q:""};
+  var cart={};
+  try{cart=JSON.parse(localStorage.getItem("fo_cart")||"{}")||{};}catch(e){cart={};}
+  var $=function(s){return document.querySelector(s);};
+  var money=function(v){return "$"+v.toFixed(2);};
+  var esc=function(s){return String(s).replace(/[&<>"]/g,function(ch){return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[ch];});};
+
+  var chips=$("#catChips");
+  ["All"].concat(["Audio","Kitchen","Pantry","Beauty","Fashion","Tools","Bags"]).forEach(function(c){
+    var b=document.createElement("button");b.type="button";b.className="chip";b.textContent=c==="All"?"All products":c;b.dataset.cat=c;
+    b.setAttribute("aria-pressed",c==="All"?"true":"false");chips.appendChild(b);
+  });
+  var cg=$("#catGrid");
+  CATS.forEach(function(x){
+    var b=document.createElement("button");b.type="button";b.className="catcard";b.dataset.cat=x.real||x.c;
+    b.innerHTML='<span class="ci"><img src="img/'+x.img+'" alt="" loading="lazy"></span><span>'+esc(x.l)+'</span>';
+    cg.appendChild(b);
+  });
+
+  function render(){
+    var q=state.q.trim().toLowerCase();
+    var list=P.filter(function(p){return (state.cat==="All"||p.c===state.cat)&&(!q||p.n.toLowerCase().indexOf(q)>-1||p.c.toLowerCase().indexOf(q)>-1);});
+    var grid=$("#grid");
+    grid.innerHTML=list.map(function(p){
+      var off=p.o?Math.round((1-p.p/p.o)*100):0;
+      return '<article class="card"><div class="ph">'+(off?'<span class="badge">-'+off+'%</span>':'')+'<img src="img/'+p.img+'" alt="'+esc(p.n)+'" loading="lazy"></div>'+
+        '<div class="bd"><span class="cat">'+esc(p.c)+'</span><h3>'+esc(p.n)+'</h3><div class="rating"><span class="star" aria-hidden="true">&#9733;</span> '+p.r.toFixed(1)+'</div>'+
+        '<div class="price"><strong>'+money(p.p)+'</strong>'+(p.o?'<s>'+money(p.o)+'</s>':'')+'</div>'+
+        '<button type="button" class="add" data-add="'+p.id+'" aria-label="Add '+esc(p.n)+' to cart">Add to cart</button></div></article>';
+    }).join("");
+    $("#empty").hidden=list.length>0;
+    $("#resultCount").textContent=list.length+(list.length===1?" product":" products");
+    var filtered=state.cat!=="All"||q;
+    $("#prodTitle").textContent=filtered?(state.cat!=="All"?state.cat:"Search results"):"Popular this week";
+    $("#prodSub").textContent=filtered?"Filtered from the full catalog":"Products customers bought most this week";
+    chips.querySelectorAll(".chip").forEach(function(b){b.setAttribute("aria-pressed",b.dataset.cat===state.cat?"true":"false");});
+  }
+  function setCat(c,scroll){state.cat=c;render();if(scroll)$("#products").scrollIntoView({behavior:"smooth",block:"start"});}
+  chips.addEventListener("click",function(e){var b=e.target.closest(".chip");if(b)setCat(b.dataset.cat,false);});
+  cg.addEventListener("click",function(e){var b=e.target.closest(".catcard");if(b)setCat(b.dataset.cat,true);});
+  document.querySelectorAll("[data-jump]").forEach(function(a){a.addEventListener("click",function(){setCat(a.dataset.jump,false);});});
+  $("#search").addEventListener("input",function(e){state.q=e.target.value;render();});
+  $("#searchForm").addEventListener("submit",function(e){e.preventDefault();$("#products").scrollIntoView({behavior:"smooth"});});
+
+  var toastT;
+  function toast(msg){var t=$("#toast");t.textContent=msg;t.classList.add("show");clearTimeout(toastT);toastT=setTimeout(function(){t.classList.remove("show");},1800);}
+  function save(){try{localStorage.setItem("fo_cart",JSON.stringify(cart));}catch(e){}}
+  function renderCart(){
+    var ids=Object.keys(cart).filter(function(k){return cart[k]>0;});
+    var count=0,total=0;
+    $("#cartItems").innerHTML=ids.length?ids.map(function(id){
+      var p=P.filter(function(x){return x.id==id;})[0];if(!p)return "";
+      count+=cart[id];total+=cart[id]*p.p;
+      return '<div class="ci-row"><img src="img/'+p.img+'" alt=""><div><div class="nm">'+esc(p.n)+'</div><div class="pr">'+money(p.p)+'</div>'+
+        '<div class="qty"><button type="button" data-dec="'+id+'" aria-label="Decrease quantity">&minus;</button><span>'+cart[id]+'</span><button type="button" data-inc="'+id+'" aria-label="Increase quantity">+</button></div></div>'+
+        '<button type="button" class="rm" data-rm="'+id+'">Remove</button></div>';
+    }).join(""):'<p style="color:#5b665f;text-align:center;padding:40px 0">Your cart is empty.</p>';
+    $("#cartCount").textContent=count;
+    $("#cartTotal").textContent=money(total);
+    save();
+  }
+  $("#grid").addEventListener("click",function(e){
+    var b=e.target.closest("[data-add]");if(!b)return;
+    var id=b.dataset.add;cart[id]=(cart[id]||0)+1;renderCart();
+    b.textContent="Added";b.classList.add("added");setTimeout(function(){b.textContent="Add to cart";b.classList.remove("added");},1200);
+    toast("Added to cart");
+  });
+  $("#cartItems").addEventListener("click",function(e){
+    var t=e.target.closest("button");if(!t)return;
+    if(t.dataset.inc)cart[t.dataset.inc]++;
+    if(t.dataset.dec){cart[t.dataset.dec]--;if(cart[t.dataset.dec]<=0)delete cart[t.dataset.dec];}
+    if(t.dataset.rm)delete cart[t.dataset.rm];
+    renderCart();
+  });
+  function openCart(){document.body.classList.add("cart-open");$("#drawer").setAttribute("aria-hidden","false");$("#closeCart").focus();}
+  function closeCart(){document.body.classList.remove("cart-open");$("#drawer").setAttribute("aria-hidden","true");$("#cartBtn").focus();}
+  $("#cartBtn").addEventListener("click",openCart);
+  $("#closeCart").addEventListener("click",closeCart);
+  $("#drawerBg").addEventListener("click",closeCart);
+  document.addEventListener("keydown",function(e){if(e.key==="Escape"&&document.body.classList.contains("cart-open"))closeCart();});
+  $("#checkoutBtn").addEventListener("click",function(){toast(Object.keys(cart).length?"Checkout is disabled in this demo store.":"Your cart is empty.");});
+
+  render();renderCart();
+})();
+</script>
+</body>
+</html>
