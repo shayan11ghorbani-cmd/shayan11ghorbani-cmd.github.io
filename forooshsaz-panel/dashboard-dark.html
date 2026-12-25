@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" href="../forooshsaz-panel/assets/css/frontend.css" />
+<style>
+  body { margin: 0; background: #091019; padding: 28px 36px; }
+  .demo-shell { max-width: 1140px; margin: 0 auto; display: grid; grid-template-columns: 250px 1fr; gap: 20px; }
+  .demo-sidebar { background: #152030; border: 1px solid #233348; border-radius: 16px; padding: 18px;  }
+  .demo-brand { font-family: 'Vazirmatn', sans-serif; font-weight: 800; font-size: 16px; color: #F1F5F9; margin-bottom: 14px; display: flex; align-items: center; gap: 10px; }
+  .demo-brand-dot { width: 32px; height: 32px; border-radius: 10px; background: #0E8A5F; color: #FFF; display: inline-flex; align-items: center; justify-content: center; font-size: 15px; }
+  .demo-nav { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 6px; font-family: 'Vazirmatn', sans-serif; }
+  .demo-nav li { padding: 10px 12px; border-radius: 10px; font-size: 13.5px; font-weight: 600; color: #94A3B8; }
+  .demo-nav li.is-active { background: rgba(14,138,95,0.14); color: #0E8A5F; }
+</style>
+</head>
+<body class="fspanel-account-page fspanel-skin-dark">
+<div class="demo-shell">
+  <aside class="demo-sidebar">
+    <div class="demo-brand"><span class="demo-brand-dot">ف</span> حساب کاربری من</div>
+    <ul class="demo-nav">
+      <li class="is-active">پیشخوان</li>
+      <li>سفارش‌های من</li>
+      <li>فیش‌های کارت‌به‌کارت</li>
+      <li>دانلودها و دوره‌های VIP</li>
+      <li>تیکت‌های پشتیبانی (۱)</li>
+      <li>اطلاعات پروفایل و کدملی</li>
+      <li>خروج از حساب</li>
+    </ul>
+  </aside>
+  <main class="fspanel-root fspanel-skin-dark">
+    <div class="fspanel-notice fspanel-notice-promo">
+      <div class="fspanel-notice-body">
+        <strong>ارسال رایگان برای سفارش‌های بالای ۲ میلیون تومان</strong>
+        <p>کد تخفیف اعضای پنل کاربری: PANEL15 — تا پایان هفته فعال است.</p>
+      </div>
+      <button type="button" class="fspanel-notice-close">×</button>
+    </div>
+
+    <div class="fspanel-kpi-grid">
+      <div class="fspanel-kpi-card"><span class="fspanel-kpi-label">سفارش‌های فعال</span><strong class="fspanel-kpi-value">۲</strong></div>
+      <div class="fspanel-kpi-card"><span class="fspanel-kpi-label">مجموع خرید</span><strong class="fspanel-kpi-value">۴,۸۵۰,۰۰۰ تومان</strong></div>
+      <div class="fspanel-kpi-card"><span class="fspanel-kpi-label">دانلودهای فعال</span><strong class="fspanel-kpi-value">۵</strong></div>
+      <div class="fspanel-kpi-card"><span class="fspanel-kpi-label">تیکت‌های باز</span><strong class="fspanel-kpi-value">۱</strong></div>
+    </div>
+
+    <div class="fspanel-card fspanel-stepper-card">
+      <div class="fspanel-card-head">
+        <h3>پیگیری آخرین سفارش (#۲۰۵۱)</h3>
+        <span class="fspanel-muted">۱,۴۵۰,۰۰۰ تومان</span>
+      </div>
+      <ol class="fspanel-stepper">
+        <li class="is-done">ثبت سفارش</li>
+        <li class="is-done">تایید پرداخت</li>
+        <li class="is-done">در حال آماده‌سازی</li>
+        <li>تکمیل و تحویل</li>
+      </ol>
+    </div>
+
+    <div class="fspanel-card fspanel-kart-widget">
+      <div class="fspanel-card-head">
+        <h3>وضعیت فیش‌های کارت‌به‌کارت</h3>
+        <span class="fspanel-pill fspanel-pill-accent">متصل به فروش‌ساز کارت</span>
+      </div>
+      <div class="fspanel-kart-list">
+        <div class="fspanel-kart-row">
+          <div><strong>سفارش #۲۰۵۱</strong> <span class="fspanel-muted">بانک ملت — پیگیری: ۸۸۴۹۲۰</span></div>
+          <span class="fspanel-status fspanel-status-approved">فیش تایید شده</span>
+        </div>
+        <div class="fspanel-kart-row">
+          <div><strong>سفارش #۲۰۵۲</strong> <span class="fspanel-muted">بانک سامان — پیگیری: ۹۹۱۲۰۴</span></div>
+          <span class="fspanel-status fspanel-status-pending_review">در انتظار بررسی فیش</span>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+
+</body></html>
