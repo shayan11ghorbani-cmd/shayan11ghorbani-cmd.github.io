@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>پیش‌نمایش زنده فروش‌ساز کارت | استودیو فروش‌ساز</title>
+<meta name="description" content="پیش‌نمایش تعاملی افزونه فروش‌ساز کارت: پرداخت کارت‌به‌کارت مشتری و تأیید فیش از بله و تلگرام.">
+<style>
+@font-face{font-family:Vazirmatn;src:url('fonts/Vazirmatn-Regular.woff2') format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:Vazirmatn;src:url('fonts/Vazirmatn-Medium.woff2') format('woff2');font-weight:500;font-display:swap}
+@font-face{font-family:Vazirmatn;src:url('fonts/Vazirmatn-Bold.woff2') format('woff2');font-weight:700;font-display:swap}
+@font-face{font-family:Vazirmatn;src:url('fonts/Vazirmatn-ExtraBold.woff2') format('woff2');font-weight:800;font-display:swap}
+@font-face{font-family:Vazirmatn;src:url('fonts/Vazirmatn-Black.woff2') format('woff2');font-weight:900;font-display:swap}
+
+*{box-sizing:border-box}
+body{margin:0;font-family:Vazirmatn,Tahoma,sans-serif;background:#EEF2F6;color:#0F1D2E;line-height:1.8}
+button{font-family:inherit;cursor:pointer}
+.hero{background:radial-gradient(circle at 85% 0%,rgba(16,185,129,.30),transparent 45%),radial-gradient(circle at 5% 100%,rgba(201,161,91,.18),transparent 40%),linear-gradient(150deg,#0B1624,#12263C);color:#fff;padding:34px 20px 70px}
+.wrap{max-width:1180px;margin:0 auto}
+.brand{display:inline-flex;align-items:center;gap:9px;background:rgba(255,255,255,.06);border:1px solid rgba(158,222,197,.3);border-radius:999px;padding:5px 6px 5px 16px;font-size:14px;font-weight:700;color:#B9F0D8}
+.brand i{width:26px;height:26px;border-radius:8px;background:linear-gradient(145deg,#14B87E,#0B7A54);display:inline-flex;align-items:center;justify-content:center;font-style:normal;color:#fff;font-size:13px}
+.hero h1{font-size:clamp(28px,4.4vw,44px);font-weight:900;margin:18px 0 6px;line-height:1.35}
+.hero h1 span{color:#3DDC97}
+.hero p{margin:0;color:#CFDCE9;font-size:clamp(15px,2vw,18px);max-width:760px}
+.steps{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.steps span{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);border-radius:999px;padding:5px 14px;font-size:13.5px;font-weight:600}
+.steps b{color:#E6C98A}
+main{margin-top:-46px;padding:0 16px 50px}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:22px;align-items:start}
+@media (max-width:900px){.grid{grid-template-columns:1fr}}
+.panel{background:#fff;border-radius:20px;box-shadow:0 18px 40px rgba(15,29,46,.10);border:1px solid #E1E8EF;overflow:hidden}
+.ph{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 18px;border-bottom:1px solid #E8EEF3;background:#F8FAFC}
+.ph h2{margin:0;font-size:17px;font-weight:800}
+.tag{font-size:12.5px;font-weight:700;border-radius:999px;padding:3px 11px}
+.tag.c{background:#E4F1FB;color:#0A5A9C}.tag.a{background:#E3F6EE;color:#0B7A54}
+.pb{padding:18px}
+
+/* checkout */
+.order-sum{display:flex;justify-content:space-between;align-items:center;background:#F4F7FA;border-radius:12px;padding:10px 14px;font-size:14px;margin-bottom:14px}
+.order-sum b{font-size:16px}
+.bank{border-radius:18px;padding:18px 20px;color:#fff;position:relative;overflow:hidden;box-shadow:0 16px 34px rgba(10,60,120,.28);transition:background .35s}
+.bank:after{content:"";position:absolute;left:-40px;top:-60px;width:200px;height:200px;border-radius:50%;background:rgba(255,255,255,.08)}
+.bt{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;position:relative}
+.bn{display:flex;align-items:center;gap:9px;font-weight:800;font-size:16px}
+.blogo{width:32px;height:32px;border-radius:9px;background:rgba(255,255,255,.2);display:flex;align-items:center;justify-content:center;font-weight:900}
+.chip{width:40px;height:29px;border-radius:6px;background:linear-gradient(135deg,#F1DCA8,#C49B52)}
+.numrow{display:flex;justify-content:space-between;align-items:center;gap:10px;background:rgba(255,255,255,.15);border-radius:11px;padding:8px 12px;margin-bottom:9px;position:relative}
+.numrow code{font-family:Vazirmatn;font-size:clamp(17px,2.4vw,22px);font-weight:700;letter-spacing:1px;direction:ltr}
+.numrow small{display:block;font-size:11.5px;opacity:.85}
+.copy{background:#fff;color:#0F1D2E;border:0;border-radius:8px;padding:6px 12px;font-size:13px;font-weight:800;white-space:nowrap;transition:.2s}
+.copy.done{background:#DDF5EA;color:#0B7A54}
+.bf{display:flex;justify-content:space-between;font-size:13px;opacity:.95;position:relative;margin-top:6px}
+.switch{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:12px 0 4px;font-size:13px;color:#52647A}
+.switch button{border:1px solid #D5DFE8;background:#fff;border-radius:999px;padding:4px 12px;font-size:12.5px;font-weight:700;color:#0F1D2E}
+.switch button.on{background:#0F1D2E;color:#fff;border-color:#0F1D2E}
+.timerbox{display:flex;align-items:center;justify-content:space-between;margin-top:14px;border:1px solid #E8D7AE;background:#FBF6EA;border-radius:14px;padding:10px 16px}
+.timerbox span{font-size:13.5px;font-weight:700;color:#7A5A1E}
+.timerbox b{font-size:26px;font-weight:900;color:#1B2433;letter-spacing:1px;direction:ltr}
+.timerbox.urgent{border-color:#F3BCBC;background:#FDECEC}.timerbox.urgent span,.timerbox.urgent b{color:#B42323}
+.drop{margin-top:14px;border:2px dashed #9BC7B4;border-radius:14px;background:#F4FBF8;padding:18px;text-align:center;transition:.2s}
+.drop.over{background:#E3F6EE;border-color:#0E8A5F}
+.drop p{margin:0 0 10px;font-size:14px;color:#33506A}
+.btn{border:0;border-radius:10px;padding:10px 18px;font-weight:800;font-size:14px}
+.btn.g{background:#0E8A5F;color:#fff}.btn.g:hover{background:#0B7A54}
+.btn.o{background:#fff;border:1px solid #CBD7E2;color:#0F1D2E}
+.preview{display:none;margin-top:12px;align-items:center;gap:12px;background:#fff;border:1px solid #E1E8EF;border-radius:12px;padding:10px}
+.preview.show{display:flex}
+.preview img{width:64px;height:84px;object-fit:contain;border-radius:8px;border:1px solid #DDE4EC;background:#fff}
+.preview .meta{flex:1;font-size:13px;color:#52647A}
+.preview .meta b{display:block;color:#0F1D2E;font-size:14px}
+.field{margin-top:12px}
+.field label{display:block;font-size:13px;font-weight:700;margin-bottom:4px}
+.field input{width:100%;border:1px solid #CBD7E2;border-radius:10px;padding:9px 12px;font-family:inherit;font-size:14px;direction:ltr;text-align:right}
+.send{width:100%;margin-top:12px;padding:12px;font-size:15px}
+.send:disabled{background:#B9C6D1;cursor:not-allowed}
+.status{margin-top:12px;border-radius:12px;padding:11px 14px;font-size:14px;font-weight:700;display:none}
+.status.show{display:block}
+.status.wait{background:#FFF6DE;color:#7A5A1E;border:1px solid #EED9A0}
+.status.ok{background:#E3F6EE;color:#0B6B4A;border:1px solid #A9E3CB}
+.status.no{background:#FDECEC;color:#B42323;border:1px solid #F3BCBC}
+.sms{margin-top:10px;background:#F4F7FA;border-radius:12px;padding:10px 14px;font-size:13px;color:#33506A;display:none}
+.sms.show{display:block}
+.sms b{color:#0F1D2E}
+
+/* admin */
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px}
+.stat{background:#F4F7FA;border-radius:12px;padding:10px 12px;text-align:center}
+.stat b{display:block;font-size:22px;font-weight:900}
+.stat span{font-size:12.5px;color:#52647A}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) 270px;gap:16px}
+@media (max-width:640px){.cols{grid-template-columns:1fr}}
+.queue h3,.phone h3{margin:0 0 8px;font-size:14.5px;font-weight:800;color:#33506A}
+.item{border:1px solid #E1E8EF;border-radius:14px;padding:12px;margin-bottom:10px;display:flex;gap:12px;align-items:flex-start}
+.item img{width:58px;height:76px;object-fit:contain;background:#fff;border-radius:7px;border:1px solid #DDE4EC;cursor:zoom-in}
+.item .info{flex:1;min-width:0}
+.item .t{display:flex;justify-content:space-between;gap:8px;font-weight:800;font-size:14px}
+.item .m{font-size:12.5px;color:#52647A}
+.badge{font-size:11.5px;font-weight:800;border-radius:999px;padding:2px 9px;white-space:nowrap}
+.badge.wait{background:#FFF6DE;color:#7A5A1E}.badge.ok{background:#E3F6EE;color:#0B6B4A}.badge.no{background:#FDECEC;color:#B42323}
+.acts{display:flex;gap:6px;margin-top:8px}
+.acts button{border:0;border-radius:8px;padding:6px 12px;font-size:12.5px;font-weight:800}
+.acts .ok{background:#0E8A5F;color:#fff}.acts .no{background:#FDECEC;color:#B42323;border:1px solid #F3BCBC}
+.empty{border:1px dashed #CBD7E2;border-radius:14px;padding:22px;text-align:center;color:#6B7C8F;font-size:13.5px}
+.phone{background:#0F1D2E;border-radius:26px;padding:10px;box-shadow:0 18px 36px rgba(15,29,46,.25)}
+.screen{background:#DCE8E1;border-radius:18px;min-height:420px;overflow:hidden;display:flex;flex-direction:column}
+.scr-top{background:#1F8A70;color:#fff;padding:10px 12px;display:flex;align-items:center;gap:8px;font-size:13.5px;font-weight:800}
+.scr-top .av{width:28px;height:28px;border-radius:50%;background:#fff;color:#1F8A70;display:flex;align-items:center;justify-content:center;font-size:12px}
+.scr-top small{display:block;font-weight:500;font-size:11px;opacity:.9}
+.appsw{margin-right:auto;display:flex;background:rgba(255,255,255,.18);border-radius:999px;padding:2px}
+.appsw button{border:0;background:transparent;color:#fff;font-size:11.5px;font-weight:700;border-radius:999px;padding:2px 8px}
+.appsw button.on{background:#fff;color:#1F8A70}
+.chat{padding:10px;flex:1;display:flex;flex-direction:column;gap:8px;overflow:auto;max-height:440px}
+.msg{background:#fff;border-radius:12px 12px 12px 4px;padding:8px;font-size:12px;box-shadow:0 1px 2px rgba(0,0,0,.08)}
+.msg img{width:100%;height:150px;object-fit:contain;background:#fff;border-radius:8px;margin-bottom:6px;cursor:zoom-in}
+.msg b{font-size:12.5px}
+.msg .mb{display:grid;grid-template-columns:1.2fr 1fr;gap:5px;margin-top:6px}
+.msg .mb button{border:0;border-radius:7px;padding:6px 4px;font-size:11.5px;font-weight:800}
+.msg .mb .ok{background:#0E8A5F;color:#fff}.msg .mb .no{background:#FDECEC;color:#B42323}
+.msg .res{margin-top:6px;font-weight:800;font-size:12px}
+.msg .res.ok{color:#0B6B4A}.msg .res.no{color:#B42323}
+.chat .none{margin:auto;color:#4C6A5C;font-size:12.5px;text-align:center;padding:20px}
+.hint{margin-top:14px;font-size:13px;color:#52647A;background:#F8FAFC;border-radius:12px;padding:10px 14px;border:1px solid #E8EEF3}
+footer{padding:22px 16px 30px;text-align:center;color:#6B7C8F;font-size:13px}
+.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%) translateY(20px);background:#0F1D2E;color:#fff;padding:10px 18px;border-radius:999px;font-size:14px;font-weight:700;opacity:0;transition:.25s;pointer-events:none;z-index:50}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.lb{position:fixed;inset:0;background:rgba(8,15,25,.8);display:none;align-items:center;justify-content:center;z-index:60;padding:20px}
+.lb.show{display:flex}.lb img{max-width:92vw;max-height:88vh;border-radius:10px;background:#fff}
+.reset{background:transparent;border:1px solid #CBD7E2;border-radius:8px;padding:4px 10px;font-size:12.5px;color:#52647A;font-weight:700}
+</style>
+</head>
+<body>
+<header class="hero"><div class="wrap">
+  <div class="brand"><i>↗</i>استودیو فروش‌ساز</div>
+  <h1>پیش‌نمایش زنده <span>فروش‌ساز کارت</span></h1>
+  <p>خودتان امتحان کنید: مثل مشتری شماره کارت را کپی کنید و فیش بفرستید، بعد از سمت فروشنده همان فیش را روی گوشی یا در پنل سایت تأیید یا رد کنید.</p>
+  <div class="steps"><span><b>۱</b> کپی شماره کارت</span><span><b>۲</b> ارسال عکس فیش</span><span><b>۳</b> تأیید با یک لمس</span><span><b>۴</b> پیامک به مشتری</span></div>
+</div></header>
+
+<main><div class="wrap grid">
+  <!-- customer -->
+  <section class="panel" aria-label="صفحه پرداخت مشتری">
+    <div class="ph"><h2>صفحه پرداخت مشتری</h2><span class="tag c">سفارش ۴۸۲۱</span></div>
+    <div class="pb">
+      <div class="order-sum"><span>مبلغ قابل پرداخت</span><b>۱٬۴۸۰٬۰۰۰ تومان</b></div>
+      <div class="bank" id="bank">
+        <div class="bt"><div class="bn"><span class="blogo" id="blogo">س</span><span id="bname">بانک سامان</span></div><span class="chip"></span></div>
+        <div class="numrow"><div><small>شماره کارت</small><code id="cardnum">۶۲۱۹ ۸۶۱۰ ۴۴۲۱ ۹۰۸۲</code></div><button class="copy" data-copy="cardnum">کپی کارت</button></div>
+        <div class="numrow"><div><small>شماره شبا</small><code id="iban" style="font-size:15px">IR ۸۲۰۵۶۰ ۰۸۸۸ ۸۰۲۰ ۰۱۲۳ ۴۵۶۷ ۰۱</code></div><button class="copy" data-copy="iban">کپی شبا</button></div>
+        <div class="bf"><span id="holder">به نام: فروشگاه آنلاین نمونه</span><span>کارت‌به‌کارت</span></div>
+      </div>
+      <div class="switch"><span>اگر سقف واریز این کارت پر شود، کارت بعدی نشان داده می‌شود:</span><button data-card="0" class="on">کارت اول</button><button data-card="1">کارت دوم</button></div>
+
+      <div class="timerbox" id="timerbox"><span id="timerlabel">مهلت ارسال فیش</span><b id="timer">۲۳:۵۹</b></div>
+
+      <div class="drop" id="drop">
+        <p>عکس فیش واریزی را اینجا رها کنید یا انتخاب کنید.<br>عکس‌های بزرگ گوشی قبل از ارسال خودکار کم‌حجم می‌شوند.</p>
+        <button class="btn g" id="pick">انتخاب عکس فیش</button>
+        <button class="btn o" id="sample">استفاده از فیش نمونه</button>
+        <input type="file" id="file" accept="image/*" hidden>
+      </div>
+      <div class="preview" id="preview"><img id="pimg" alt="پیش‌نمایش فیش"><div class="meta"><b id="pname">فیش</b><span id="psize"></span></div><button class="btn o" id="remove">حذف</button></div>
+      <div class="field"><label for="track">کد پیگیری واریز (اختیاری)</label><input id="track" inputmode="numeric" placeholder="مثلاً ۴۸۲۹۱۰۳۸۴۷"></div>
+      <button class="btn g send" id="send" disabled>ارسال فیش برای فروشنده</button>
+      <div class="status" id="cstatus"></div>
+      <div class="sms" id="sms"></div>
+    </div>
+  </section>
+
+  <!-- owner -->
+  <section class="panel" aria-label="پنل فروشنده">
+    <div class="ph"><h2>پنل فروشنده و گوشی مدیر</h2><button class="reset" id="reset">شروع دوباره</button></div>
+    <div class="pb">
+      <div class="stats"><div class="stat"><b id="sWait">۱</b><span>در انتظار بررسی</span></div><div class="stat"><b id="sOk">۰</b><span>تأیید شده</span></div><div class="stat"><b id="sNo">۰</b><span>رد شده</span></div></div>
+      <div class="cols">
+        <div class="queue"><h3>صف بررسی فیش‌ها در سایت</h3><div id="list"></div></div>
+        <div><h3 class="phone-title" style="margin:0 0 8px;font-size:14.5px;font-weight:800;color:#33506A">پیام فیش روی گوشی</h3>
+          <div class="phone"><div class="screen">
+            <div class="scr-top"><span class="av">ف</span><div>ربات فیش فروشگاه<small>آنلاین</small></div><div class="appsw"><button data-app="bale" class="on">بله</button><button data-app="tg">تلگرام</button></div></div>
+            <div class="chat" id="chat"></div>
+          </div></div>
+        </div>
+      </div>
+      <div class="hint">روی عکس فیش بزنید تا بزرگ شود. با تأیید یا رد، وضعیت در هر دو جا هم‌زمان عوض می‌شود و دکمه‌ها قفل می‌شوند تا یک فیش دو بار بررسی نشود.</div>
+    </div>
+  </section>
+</div></main>
+<footer>این صفحه فقط یک پیش‌نمایش نمایشی است و اطلاعات آن واقعی نیست. · استودیو فروش‌ساز</footer>
+<div class="toast" id="toast"></div>
+<div class="lb" id="lb"><img alt="عکس فیش"></div>
+
+<script>
+(function(){
+  var fa='۰۱۲۳۴۵۶۷۸۹';
+  function toFa(s){return String(s).replace(/[0-9]/g,function(d){return fa[+d]})}
+  function $(id){return document.getElementById(id)}
+  var toastT; function toast(t){var e=$('toast');e.textContent=t;e.classList.add('show');clearTimeout(toastT);toastT=setTimeout(function(){e.classList.remove('show')},1800)}
+
+  // sample receipt image (drawn, no external files)
+  function receiptImg(amount, ref, bank){
+    var c=document.createElement('canvas');c.width=360;c.height=480;var x=c.getContext('2d');
+    x.fillStyle='#fff';x.fillRect(0,0,360,480);
+    x.fillStyle='#0E8A5F';x.fillRect(0,0,360,64);
+    x.fillStyle='#fff';x.font='bold 22px Vazirmatn, Tahoma';x.textAlign='center';x.fillText('رسید انتقال وجه',180,40);
+    x.fillStyle='#0F1D2E';x.font='16px Vazirmatn, Tahoma';x.textAlign='right';
+    var rows=[['وضعیت','موفق'],['مبلغ',amount],['به کارت','۶۲۱۹ ۸۶۱۰ ۴۴۲۱ ۹۰۸۲'],['بانک مقصد',bank],['کد پیگیری',ref],['تاریخ','۱۴۰۵/۱۰/۰۴ - ۱۴:۳۲']];
+    rows.forEach(function(r,i){var y=110+i*48;x.fillStyle='#64748B';x.fillText(r[0],330,y);x.fillStyle='#0F1D2E';x.textAlign='left';x.fillText(r[1],30,y);x.textAlign='right';x.strokeStyle='#E6ECF2';x.beginPath();x.moveTo(24,y+16);x.lineTo(336,y+16);x.stroke()});
+    x.fillStyle='#E3F6EE';x.fillRect(24,410,312,46);x.fillStyle='#0B6B4A';x.textAlign='center';x.font='bold 16px Vazirmatn, Tahoma';x.fillText('تراکنش با موفقیت انجام شد',180,439);
+    return c.toDataURL('image/jpeg',0.85);
+  }
+
+  var cards=[
+    {name:'بانک سامان',logo:'س',num:'۶۲۱۹ ۸۶۱۰ ۴۴۲۱ ۹۰۸۲',iban:'IR ۸۲۰۵۶۰ ۰۸۸۸ ۸۰۲۰ ۰۱۲۳ ۴۵۶۷ ۰۱',bg:'linear-gradient(140deg,#0A4C9E,#0B6FC2 60%,#0E86C9)'},
+    {name:'بانک ملت',logo:'م',num:'۶۱۰۴ ۳۳۷۸ ۵۵۱۲ ۰۳۴۹',iban:'IR ۰۹۰۱۲۰ ۰۰۰۰ ۰۰۰۰ ۱۲۳۴ ۵۶۷۸ ۹۰',bg:'linear-gradient(140deg,#8E1537,#B71F45 60%,#C9304F)'}
+  ];
+  var curCard=0;
+  function showCard(i){curCard=i;var c=cards[i];$('bank').style.background=c.bg;$('blogo').textContent=c.logo;$('bname').textContent=c.name;$('cardnum').textContent=c.num;$('iban').textContent=c.iban;
+    document.querySelectorAll('.switch button').forEach(function(b){b.classList.toggle('on',+b.dataset.card===i)})}
+  document.querySelectorAll('.switch button').forEach(function(b){b.onclick=function(){showCard(+b.dataset.card)}});
+  showCard(0);
+
+  // copy
+  document.querySelectorAll('.copy').forEach(function(btn){
+    btn.onclick=function(){
+      var txt=$(btn.dataset.copy).textContent.replace(/\s/g,'').replace(/[۰-۹]/g,function(d){return fa.indexOf(d)});
+      function done(){var old=btn.textContent;btn.textContent='کپی شد ✓';btn.classList.add('done');toast('شماره کپی شد');setTimeout(function(){btn.textContent=old;btn.classList.remove('done')},1600)}
+      if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(done,fallback)}else fallback();
+      function fallback(){var t=document.createElement('textarea');t.value=txt;document.body.appendChild(t);t.select();try{document.execCommand('copy')}catch(e){}document.body.removeChild(t);done()}
+    }
+  });
+
+  // countdown
+  var left=23*60+59, timerInt;
+  function tick(){ if(left>0) left--; var m=Math.floor(left/60),s=left%60; $('timer').textContent=toFa(String(m).padStart(2,'0'))+':'+toFa(String(s).padStart(2,'0'));
+    $('timerbox').classList.toggle('urgent',left<300); if(left===0){$('timerlabel').textContent='مهلت ارسال فیش تمام شد';clearInterval(timerInt)} }
+  function startTimer(){clearInterval(timerInt);left=23*60+59;$('timerlabel').textContent='مهلت ارسال فیش';timerInt=setInterval(tick,1000);tick()}
+  startTimer();
+
+  // upload
+  var pending=null;
+  function setPending(src,name,sizeText){pending={src:src,name:name};$('pimg').src=src;$('pname').textContent=name;$('psize').textContent=sizeText;$('preview').classList.add('show');$('send').disabled=false}
+  function handleFile(f){ if(!f||!/^image\//.test(f.type)){toast('فقط فایل عکس قابل ارسال است');return}
+    var before=f.size; var img=new Image(); var url=URL.createObjectURL(f);
+    img.onload=function(){var max=1200,sc=Math.min(1,max/Math.max(img.width,img.height));var c=document.createElement('canvas');c.width=Math.round(img.width*sc);c.height=Math.round(img.height*sc);c.getContext('2d').drawImage(img,0,0,c.width,c.height);
+      var out=c.toDataURL('image/jpeg',0.72);var after=Math.round(out.length*0.75);URL.revokeObjectURL(url);
+      var kb=function(n){return n>1024*1024?toFa((n/1024/1024).toFixed(1))+' مگابایت':toFa(Math.round(n/1024))+' کیلوبایت'};
+      setPending(out,'عکس فیش شما','حجم اصلی '+kb(before)+' ← بعد از کم‌حجم شدن حدود '+kb(after))};
+    img.onerror=function(){toast('این عکس خوانده نشد')}; img.src=url }
+  $('pick').onclick=function(){$('file').click()};
+  $('file').onchange=function(){handleFile(this.files[0]);this.value=''};
+  $('sample').onclick=function(){setPending(receiptImg('۱٬۴۸۰٬۰۰۰ تومان','۴۸۲۹۱۰۳۸۴۷',cards[curCard].name),'فیش نمونه','عکس نمونه آماده ارسال')};
+  $('remove').onclick=function(){pending=null;$('preview').classList.remove('show');$('send').disabled=true};
+  var drop=$('drop');
+  ['dragenter','dragover'].forEach(function(e){drop.addEventListener(e,function(ev){ev.preventDefault();drop.classList.add('over')})});
+  ['dragleave','drop'].forEach(function(e){drop.addEventListener(e,function(ev){ev.preventDefault();drop.classList.remove('over')})});
+  drop.addEventListener('drop',function(ev){handleFile(ev.dataTransfer.files[0])});
+
+  // data
+  var seq=4820;
+  var items=[{id:4820,name:'سارا احمدی',phone:'۰۹۳۵۱۱۱۲۲۳۳',amount:'۸۶۰٬۰۰۰ تومان',ref:'۳۳۹۰۱۲۴۵۶۷',src:null,status:'wait',bank:'بانک سامان'}];
+  var customerOrder=null;
+  items[0].src=receiptImg(items[0].amount,items[0].ref,items[0].bank);
+
+  function statusText(s){return s==='wait'?'در انتظار بررسی':s==='ok'?'تأیید شده':'رد شده'}
+  function render(){
+    var list=$('list');list.innerHTML='';
+    if(!items.length){list.innerHTML='<div class="empty">هنوز فیشی نرسیده است.</div>'}
+    items.slice().reverse().forEach(function(it){
+      var d=document.createElement('div');d.className='item';
+      d.innerHTML='<img alt="فیش سفارش"><div class="info"><div class="t"><span>سفارش '+toFa(it.id)+' · '+it.name+'</span><span class="badge '+it.status+'">'+statusText(it.status)+'</span></div><div class="m">'+it.amount+' · '+it.phone+' · کد پیگیری '+it.ref+'</div>'+(it.status==='wait'?'<div class="acts"><button class="ok">✓ تأیید فیش</button><button class="no">رد فیش</button></div>':'')+'</div>';
+      d.querySelector('img').src=it.src; d.querySelector('img').onclick=function(){openLb(it.src)};
+      if(it.status==='wait'){d.querySelector('.ok').onclick=function(){decide(it.id,'ok')};d.querySelector('.no').onclick=function(){decide(it.id,'no')}}
+      list.appendChild(d);
+    });
+    var chat=$('chat');chat.innerHTML='';
+    if(!items.length){chat.innerHTML='<div class="none">هنوز پیامی نیامده است.</div>'}
+    items.forEach(function(it){
+      var m=document.createElement('div');m.className='msg';
+      m.innerHTML='<img alt="فیش"><b>فیش جدید سفارش '+toFa(it.id)+'</b><br>مشتری: '+it.name+'<br>مبلغ: '+it.amount+'<br>کد پیگیری: '+it.ref+(it.status==='wait'?'<div class="mb"><button class="ok">✓ تأیید فیش</button><button class="no">رد فیش</button></div>':'<div class="res '+it.status+'">'+(it.status==='ok'?'✓ تأیید شد و سفارش تکمیل شد':'× رد شد؛ درخواست فیش دوباره برای مشتری رفت')+'</div>');
+      m.querySelector('img').src=it.src; m.querySelector('img').onclick=function(){openLb(it.src)};
+      if(it.status==='wait'){m.querySelector('.ok').onclick=function(){decide(it.id,'ok')};m.querySelector('.no').onclick=function(){decide(it.id,'no')}}
+      chat.appendChild(m);
+    });
+    chat.scrollTop=chat.scrollHeight;
+    $('sWait').textContent=toFa(items.filter(function(i){return i.status==='wait'}).length);
+    $('sOk').textContent=toFa(items.filter(function(i){return i.status==='ok'}).length);
+    $('sNo').textContent=toFa(items.filter(function(i){return i.status==='no'}).length);
+    if(customerOrder){var it=items.filter(function(i){return i.id===customerOrder})[0]; if(it) customerState(it.status)}
+  }
+  function customerState(s){
+    var c=$('cstatus'),m=$('sms');c.className='status show '+s;m.className='sms';
+    if(s==='wait'){c.textContent='فیش شما برای فروشنده فرستاده شد و در انتظار بررسی است.';m.className='sms show';m.innerHTML='<b>پیامک برای مشتری:</b> فیش سفارش ۴۸۲۱ دریافت شد و به‌زودی بررسی می‌شود.'}
+    if(s==='ok'){c.textContent='✓ واریز شما تأیید شد و سفارش در حال آماده‌سازی است.';m.className='sms show';m.innerHTML='<b>پیامک برای مشتری:</b> واریز سفارش ۴۸۲۱ تأیید شد. از خرید شما سپاسگزاریم.'}
+    if(s==='no'){c.textContent='فیش ارسالی تأیید نشد. لطفاً عکس خواناتری از فیش بفرستید.';$('send').disabled=!pending}
+  }
+  function decide(id,s){items.forEach(function(i){if(i.id===id&&i.status==='wait')i.status=s});render();toast(s==='ok'?'فیش تأیید شد':'فیش رد شد')}
+
+  $('send').onclick=function(){
+    if(!pending)return;
+    var ref=($('track').value||'').trim()||'۴۸۲۹۱۰۳۸۴۷';
+    if(customerOrder){ items=items.filter(function(i){return i.id!==customerOrder}) }
+    customerOrder=4821;
+    items.push({id:4821,name:'مهدی کریمی',phone:'۰۹۱۲۳۴۵۶۷۸۹',amount:'۱٬۴۸۰٬۰۰۰ تومان',ref:ref,src:pending.src,status:'wait',bank:cards[curCard].name});
+    $('send').disabled=true; render(); toast('فیش به پنل فروشنده و گوشی رسید');
+    if(window.innerWidth<=900){document.querySelector('.phone').scrollIntoView({behavior:'smooth',block:'center'})}
+  };
+
+  document.querySelectorAll('.appsw button').forEach(function(b){b.onclick=function(){
+    document.querySelectorAll('.appsw button').forEach(function(x){x.classList.remove('on')});b.classList.add('on');
+    var tg=b.dataset.app==='tg'; document.querySelector('.scr-top').style.background=tg?'#2AABEE':'#1F8A70'; document.querySelector('.screen').style.background=tg?'#D6E6F2':'#DCE8E1';
+  }});
+
+  function openLb(src){$('lb').querySelector('img').src=src;$('lb').classList.add('show')}
+  $('lb').onclick=function(){this.classList.remove('show')};
+
+  $('reset').onclick=function(){
+    items=[{id:4820,name:'سارا احمدی',phone:'۰۹۳۵۱۱۱۲۲۳۳',amount:'۸۶۰٬۰۰۰ تومان',ref:'۳۳۹۰۱۲۴۵۶۷',src:receiptImg('۸۶۰٬۰۰۰ تومان','۳۳۹۰۱۲۴۵۶۷','بانک سامان'),status:'wait',bank:'بانک سامان'}];
+    customerOrder=null;pending=null;$('preview').classList.remove('show');$('send').disabled=true;$('cstatus').className='status';$('sms').className='sms';$('track').value='';showCard(0);startTimer();render();
+  };
+  render();
+})();
+</script>
+</body>
+</html>
