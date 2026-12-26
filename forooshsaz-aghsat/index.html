@@ -1,0 +1,432 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>فروش‌ساز اقساط — دموی زنده افزونه فروش اقساطی، چک صیادی و اسنپ‌پی/دیجی‌پی ووکامرس</title>
+<meta name="description" content="افزونه یکپارچه فروش اقساطی بومی، ثبت و پیگیری چک صیادی ۱۶ رقمی، نمایشگر اسنپ‌پی/دیجی‌پی/تارا، کارمزد درگاه اقساطی و یادآوری سررسید شمسی برای ووکامرس." />
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='16' fill='%2306201B'/><text x='50%25' y='58%25' text-anchor='middle' fill='%23EAB308' font-size='28' font-family='sans-serif' font-weight='900'>اق</text></svg>" />
+<style>
+@font-face { font-family: 'EstedadFD'; src: url('./fonts/Estedad-FD-Regular.woff2') format('woff2'); font-weight: 400; font-display: swap; }
+@font-face { font-family: 'EstedadFD'; src: url('./fonts/Estedad-FD-Medium.woff2') format('woff2'); font-weight: 500; font-display: swap; }
+@font-face { font-family: 'EstedadFD'; src: url('./fonts/Estedad-FD-Bold.woff2') format('woff2'); font-weight: 700; font-display: swap; }
+@font-face { font-family: 'EstedadFD'; src: url('./fonts/Estedad-FD-ExtraBold.woff2') format('woff2'); font-weight: 800; font-display: swap; }
+@font-face { font-family: 'Lalezar'; src: url('./fonts/Lalezar-Regular.ttf') format('truetype'); font-weight: 400; font-display: swap; }
+
+:root {
+  --bg-dark: #06201B;
+  --emerald: #064E3B;
+  --emerald-light: #10B981;
+  --gold: #EAB308;
+  --gold-soft: #FEF08A;
+  --ink: #0F172A;
+  --muted: #475569;
+  --surface: #F8FAFC;
+  --border: #E2E8F0;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: 'EstedadFD', Tahoma, sans-serif; background: var(--surface); color: var(--ink); line-height: 1.8; }
+a { color: inherit; text-decoration: none; }
+.container { max-width: 1180px; margin: 0 auto; padding: 0 20px; }
+
+/* Nav */
+.nav {
+  position: sticky; top: 0; z-index: 40;
+  background: rgba(6, 32, 27, 0.94); backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(234, 179, 8, 0.2); color: #fff;
+}
+.nav-in { display: flex; align-items: center; justify-content: space-between; height: 68px; gap: 16px; }
+.brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 17px; }
+.brand-mark { width: 38px; height: 38px; border-radius: 11px; background: linear-gradient(135deg, #EAB308, #CA8A04); color: #06201B; display: flex; align-items: center; justify-content: center; font-weight: 900; font-size: 16px; }
+.nav-links { display: flex; gap: 20px; font-size: 13.5px; font-weight: 700; color: #D1FAE5; }
+.nav-links a:hover { color: #FDE047; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 11px 22px; border-radius: 12px; font-weight: 800; font-size: 13.5px; cursor: pointer; border: 0; transition: .18s; font-family: inherit; }
+.btn-gold { background: linear-gradient(135deg, #EAB308, #D97706); color: #06201B; box-shadow: 0 8px 22px rgba(234,179,8,0.3); }
+.btn-gold:hover { transform: translateY(-1px); filter: brightness(1.05); }
+.btn-ghost { background: rgba(255,255,255,0.1); color: #fff; border: 1px solid rgba(255,255,255,0.22); }
+.btn-ghost:hover { background: rgba(255,255,255,0.18); }
+
+/* Hero */
+.hero {
+  background:
+    radial-gradient(circle at 15% 20%, rgba(234,179,8,0.18), transparent 45%),
+    radial-gradient(circle at 85% 85%, rgba(16,185,129,0.22), transparent 48%),
+    linear-gradient(135deg, #041512 0%, #06201B 50%, #064E3B 100%);
+  color: #fff; padding: 68px 0 78px; overflow: hidden;
+}
+.hero-grid { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 34px; align-items: center; }
+.hero-pill { display: inline-flex; align-items: center; gap: 8px; background: rgba(234,179,8,0.16); border: 1px solid rgba(234,179,8,0.45); color: #FDE047; font-size: 12.5px; font-weight: 800; padding: 6px 14px; border-radius: 999px; margin-bottom: 16px; }
+.hero h1 { font-family: 'Lalezar', 'EstedadFD', sans-serif; font-size: 52px; line-height: 1.12; margin-bottom: 14px; }
+.hero h1 span { color: var(--gold); }
+.hero p { font-size: 16px; color: #D1FAE5; margin-bottom: 24px; max-width: 560px; }
+.hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 24px; }
+.hero-trust { display: flex; flex-wrap: wrap; gap: 14px; font-size: 12.5px; color: #A7F3D0; font-weight: 700; }
+
+.hero-card {
+  background: rgba(255,255,255,0.97); color: var(--ink); border-radius: 22px; padding: 24px;
+  border: 2px solid rgba(234,179,8,0.55); box-shadow: 0 26px 55px rgba(0,0,0,0.38);
+}
+.hc-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+.hc-top strong { color: var(--emerald); font-size: 15px; font-weight: 800; }
+.hc-badge { background: #FEF3C7; color: #92400E; font-size: 11px; font-weight: 800; padding: 4px 10px; border-radius: 999px; }
+.hc-row { display: flex; justify-content: space-between; padding: 10px 12px; border-radius: 11px; background: #F8FAFC; border: 1px solid #E2E8F0; margin-bottom: 8px; font-size: 13px; }
+.hc-row.hi { background: #064E3B; color: #fff; border-color: #064E3B; }
+.hc-row.hi b { color: #FDE047; }
+.hc-sayadi { background: #ECFDF5; border: 1.5px dashed #10B981; border-radius: 11px; padding: 10px 12px; font-size: 12px; color: #065F46; font-weight: 800; display: flex; justify-content: space-between; margin-top: 10px; }
+
+/* Sections */
+.sec { padding: 64px 0; }
+.sec-head { text-align: center; max-width: 720px; margin: 0 auto 34px; }
+.sec-kicker { display: inline-block; background: #ECFDF5; color: #064E3B; font-size: 12px; font-weight: 800; padding: 4px 14px; border-radius: 999px; margin-bottom: 8px; border: 1px solid #A7F3D0; }
+.sec-head h2 { font-size: 28px; font-weight: 800; color: var(--bg-dark); margin-bottom: 8px; }
+.sec-head p { color: var(--muted); font-size: 14.5px; }
+
+/* Interactive Calculator */
+.calc-shell {
+  background: #fff; border: 1.5px solid #A7F3D0; border-radius: 24px; padding: 28px;
+  box-shadow: 0 18px 42px rgba(6,32,27,0.08);
+}
+.calc-grid { display: grid; grid-template-columns: 1fr 1.25fr; gap: 26px; align-items: start; }
+.ctrl-box { background: #F8FAFC; border: 1px solid var(--border); border-radius: 18px; padding: 20px; }
+.fgroup { margin-bottom: 14px; }
+.fgroup label { display: flex; justify-content: space-between; font-size: 13px; font-weight: 800; color: #1E293B; margin-bottom: 6px; }
+.fgroup input[type="number"], .fgroup input[type="text"], .fgroup select {
+  width: 100%; padding: 10px 12px; border: 1.5px solid #CBD5E1; border-radius: 10px; font-family: inherit; font-size: 14px; background: #fff;
+}
+.fgroup input[type="range"] { width: 100%; accent-color: #064E3B; }
+.presets { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
+.preset-btn { background: #fff; border: 1px solid #CBD5E1; border-radius: 9px; padding: 5px 10px; font-size: 11.5px; font-weight: 700; cursor: pointer; font-family: inherit; color: #06201B; }
+.preset-btn:hover, .preset-btn.active { background: #064E3B; color: #FDE047; border-color: #064E3B; }
+
+.kpi-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 16px; }
+.kpi { background: #F8FAFC; border: 1px solid var(--border); border-radius: 14px; padding: 13px 10px; text-align: center; }
+.kpi.accent { background: #064E3B; border-color: #064E3B; color: #fff; }
+.kpi span { display: block; font-size: 11.5px; opacity: 0.85; margin-bottom: 4px; }
+.kpi strong { font-size: 14.5px; font-weight: 800; }
+.kpi.accent strong { color: #FDE047; }
+
+.bnpl-strip { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 16px; }
+.bnpl-pill { background: #fff; border: 1.5px solid var(--border); border-radius: 12px; padding: 10px; font-size: 12px; }
+.bnpl-pill strong { display: flex; align-items: center; gap: 6px; color: #06201B; margin-bottom: 2px; }
+.dot { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
+
+.sched-table { width: 100%; border-collapse: collapse; font-size: 12.5px; border-radius: 12px; overflow: hidden; border: 1px solid var(--border); }
+.sched-table th { background: #06201B; color: #FDE047; padding: 9px 10px; text-align: right; font-weight: 800; }
+.sched-table td { padding: 8px 10px; border-bottom: 1px solid #F1F5F9; background: #fff; }
+
+.sayadi-tester { margin-top: 16px; background: #ECFDF5; border: 1px solid #A7F3D0; border-radius: 14px; padding: 14px; }
+.sayadi-tester h4 { font-size: 13.5px; color: #064E3B; margin-bottom: 8px; }
+.sayadi-row { display: flex; gap: 8px; }
+.sayadi-msg { margin-top: 8px; font-size: 12.5px; font-weight: 800; }
+
+/* Features */
+.feat-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+.feat { background: #fff; border: 1px solid var(--border); border-radius: 18px; padding: 22px; box-shadow: 0 6px 18px rgba(15,23,42,0.04); }
+.feat-ico { width: 42px; height: 42px; border-radius: 12px; background: #064E3B; color: #FDE047; display: flex; align-items: center; justify-content: center; font-weight: 900; font-size: 17px; margin-bottom: 12px; }
+.feat h3 { font-size: 16px; font-weight: 800; color: var(--bg-dark); margin-bottom: 6px; }
+.feat p { font-size: 13.5px; color: var(--muted); }
+
+/* Screenshots */
+.shot-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.shot-card { background: #fff; border: 1px solid var(--border); border-radius: 18px; overflow: hidden; box-shadow: 0 8px 24px rgba(6,32,27,0.06); }
+.shot-card img { width: 100%; height: auto; display: block; border-bottom: 1px solid var(--border); }
+.shot-cap { padding: 14px 16px; }
+.shot-cap strong { display: block; font-size: 14.5px; color: var(--bg-dark); margin-bottom: 3px; }
+.shot-cap span { font-size: 12.5px; color: var(--muted); }
+
+/* Tech Specs (tucked at bottom) */
+.specs { background: #06201B; color: #D1FAE5; border-radius: 22px; padding: 30px; border: 1px solid rgba(234,179,8,0.3); }
+.specs h3 { color: #FDE047; font-size: 18px; margin-bottom: 14px; }
+.spec-list { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; font-size: 13px; list-style: none; }
+.spec-list li { background: rgba(255,255,255,0.06); padding: 10px 14px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.1); }
+
+footer { text-align: center; padding: 32px 20px; color: var(--muted); font-size: 13px; }
+
+@media (max-width: 900px) {
+  .hero-grid, .calc-grid, .feat-grid, .shot-grid, .spec-list { grid-template-columns: 1fr; }
+  .kpi-row, .bnpl-strip { grid-template-columns: 1fr 1fr; }
+  .nav-links { display: none; }
+  .hero h1 { font-size: 38px; }
+}
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="container nav-in">
+    <div class="brand"><span class="brand-mark">اق</span><span>فروش‌ساز اقساط</span></div>
+    <nav class="nav-links">
+      <a href="#calculator">ماشین‌حساب زنده</a>
+      <a href="#features">امکانات کلیدی</a>
+      <a href="#screenshots">تصاویر واقعی پیشخوان</a>
+      <a href="#specs">مشخصات فنی</a>
+    </nav>
+    <a href="#calculator" class="btn btn-gold">تست زنده اقساط</a>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="container hero-grid">
+    <div>
+      <div class="hero-pill">افزونه بومی ووکامرس · ۱۰۰٪ مستقل و بدون سرور واسط</div>
+      <h1>وقتی مشتری پول نقدش کامل نیست، <span>فروش رو از دست نده!</span></h1>
+      <p>با <strong>فروش‌ساز اقساط</strong> همزمان فروش قسطی بومی، ثبت و پیگیری چک صیادی ۱۶ رقمی، نمایشگر اقساط اسنپ‌پی/دیجی‌پی/تارا و یادآوری خودکار سررسید شمسی رو یکجا روی فروشگاه ووکامرسی خودت روشن کن.</p>
+      <div class="hero-actions">
+        <a href="#calculator" class="btn btn-gold">امتحان ماشین‌حساب زنده</a>
+        <a href="#screenshots" class="btn btn-ghost">دیدن تصاویر واقعی وردپرس</a>
+      </div>
+      <div class="hero-trust">
+        <span>✓ بدون نیاز به اشتراک ماهانه</span>
+        <span>✓ ۵ سامانه پیامکی ایرانی + بله و تلگرام</span>
+        <span>✓ سازگار کامل با ووکامرس ۹ و HPOS</span>
+      </div>
+    </div>
+
+    <div class="hero-card">
+      <div class="hc-top"><strong>نمونه فاکتور اقساطی خریدار</strong><span class="hc-badge">۶ ماهه چکی</span></div>
+      <div class="hc-row"><span>قیمت محصول (گوشی موبایل)</span><b>۳۶٬۰۰۰٬۰۰۰ تومان</b></div>
+      <div class="hc-row"><span>پیش‌پرداخت آنلاین (۳۰٪)</span><b>۱۰٬۸۰۰٬۰۰۰ تومان</b></div>
+      <div class="hc-row hi"><span>مبلغ هر چک ماهانه (۶ فقره)</span><b>۴٬۹۶۰٬۰۰۰ تومان</b></div>
+      <div class="hc-row"><span>سررسید چک اول (تقویم شمسی)</span><b>۱۴۰۵/۱۱/۰۶</b></div>
+      <div class="hc-sayadi"><span>شناسه ۱۶ رقمی صیادی</span><span dir="ltr">۴۵۸۹-۱۲۳۴-۵۶۷۸-۹۰۱۲ ✓</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="calculator" class="sec">
+  <div class="container">
+    <div class="sec-head">
+      <span class="sec-kicker">دموی تعاملی واقعی</span>
+      <h2>ماشین‌حساب زنده اقساط، چک صیادی و اسنپ‌پی / دیجی‌پی</h2>
+      <p>مبلغ خرید، پیش‌پرداخت و تعداد اقساط را تغییر دهید تا جدول سررسید شمسی و مقایسه درگاه‌های اعتباری را همان لحظه ببینید.</p>
+    </div>
+
+    <div class="calc-shell">
+      <div class="calc-grid">
+        <div class="ctrl-box">
+          <div class="presets">
+            <button type="button" class="preset-btn active" data-price="36000000" data-dp="30" data-cnt="6" data-int="monthly" data-fee="3">۶ ماهه چکی (۳٪)</button>
+            <button type="button" class="preset-btn" data-price="18000000" data-dp="40" data-cnt="3" data-int="monthly" data-fee="0">۳ ماهه بدون سود</button>
+            <button type="button" class="preset-btn" data-price="65000000" data-dp="25" data-cnt="6" data-int="bimonthly" data-fee="2.5">۱۲ ماهه چک دوماهه</button>
+          </div>
+
+          <div class="fgroup">
+            <label><span>مبلغ خرید (تومان)</span><b id="lbl-price">۳۶٬۰۰۰٬۰۰۰ تومان</b></label>
+            <input type="number" id="in-price" value="36000000" min="500000" step="500000" dir="ltr" />
+          </div>
+          <div class="fgroup">
+            <label><span>درصد پیش‌پرداخت</span><b id="lbl-dp">۳۰٪</b></label>
+            <input type="range" id="in-dp" min="0" max="70" step="5" value="30" />
+          </div>
+          <div class="fgroup">
+            <label><span>تعداد اقساط / فقره چک</span><b id="lbl-cnt">۶ فقره</b></label>
+            <input type="range" id="in-cnt" min="2" max="12" step="1" value="6" />
+          </div>
+          <div class="fgroup">
+            <label><span>بازه سررسید</span></label>
+            <select id="in-interval">
+              <option value="monthly">ماهانه (هر ۱ ماه)</option>
+              <option value="bimonthly">دوماهه چکی (هر ۲ ماه)</option>
+              <option value="quarterly">فصلی (هر ۳ ماه)</option>
+            </select>
+          </div>
+          <div class="fgroup">
+            <label><span>کارمزد ماهانه (٪)</span><b id="lbl-fee">۳٪</b></label>
+            <input type="range" id="in-fee" min="0" max="5" step="0.5" value="3" />
+          </div>
+
+          <div class="sayadi-tester">
+            <h4>تست زنده اعتبارسنجی شناسه ۱۶ رقمی چک صیادی:</h4>
+            <div class="sayadi-row">
+              <input type="text" id="in-sayadi" dir="ltr" maxlength="20" placeholder="مثلاً 4589123456789012" value="4589123456789012" />
+              <button type="button" id="btn-sayadi" class="btn btn-gold" style="padding:8px 14px;font-size:12px;">بررسی</button>
+            </div>
+            <div id="sayadi-msg" class="sayadi-msg" style="color:#065F46">✓ شناسه ۱۶ رقمی صیادی معتبر است و آماده ثبت در دفتر کل چک‌هاست.</div>
+          </div>
+        </div>
+
+        <div>
+          <div class="kpi-row">
+            <div class="kpi"><span>پیش‌پرداخت</span><strong id="out-dp">—</strong></div>
+            <div class="kpi accent"><span>مبلغ هر قسط / چک</span><strong id="out-each">—</strong></div>
+            <div class="kpi"><span>تعداد و بازه</span><strong id="out-cnt">—</strong></div>
+            <div class="kpi"><span>جمع کل پرداختی</span><strong id="out-total">—</strong></div>
+          </div>
+
+          <div class="bnpl-strip" id="out-bnpl"></div>
+
+          <table class="sched-table">
+            <thead><tr><th>ردیف</th><th>نوع</th><th>تاریخ سررسید شمسی</th><th>مبلغ (تومان)</th></tr></thead>
+            <tbody id="out-schedule"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="features" class="sec" style="background:#fff;border-top:1px solid #E2E8F0;border-bottom:1px solid #E2E8F0;">
+  <div class="container">
+    <div class="sec-head">
+      <span class="sec-kicker">چرا فروشگاه‌ها این افزونه را انتخاب می‌کنند؟</span>
+      <h2>همه ابزارهای فروش اقساطی ایران در یک افزونه تمیز و سبک</h2>
+      <p>به جای خرید ۳ افزونه جداگانه (اقساط خارجی بدون تقویم شمسی + افزونه کارمزد درگاه + افزونه پیامک)، همه چیز یکجا و هماهنگ کار می‌کند.</p>
+    </div>
+    <div class="feat-grid">
+      <div class="feat"><div class="feat-ico">۱</div><h3>طرح‌های اقساطی نامحدود</h3><p>برای کل فروشگاه یا دسته‌ها و محصولات خاص طرح ۳، ۶ یا ۱۲ ماهه با پیش‌پرداخت، کارمزد ساده/مرکب و رُند کردن ایرانی تعریف کنید.</p></div>
+      <div class="feat"><div class="feat-ico">۲</div><h3>ثبت و پیگیری چک صیادی</h3><p>مشتری شناسه ۱۶ رقمی صیادی و نام بانک را در تسویه‌حساب یا حساب کاربری ثبت می‌کند و شما در دفتر کل چک‌ها وضعیت وصول/برگشتی را مدیریت و خروجی اکسل می‌گیرید.</p></div>
+      <div class="feat"><div class="feat-ico">۳</div><h3>ویجت اسنپ‌پی، دیجی‌پی و تارا</h3><p>زیر قیمت هر محصول مبلغ ۴ قسط اسنپ‌پی، ۶ قسط دیجی‌پی، تارا و ازکی‌وام نمایش داده می‌شود تا خریدار سریع‌تر تصمیم بگیرد.</p></div>
+      <div class="feat"><div class="feat-ico">۴</div><h3>کارمزد درگاه و تخفیف نقدی</h3><p>هنگام انتخاب درگاه اقساطی در تسویه‌حساب به‌صورت شفاف کارمزد دلخواه اضافه کنید یا برای پرداخت نقدی آنلاین تخفیف تشویقی بگذارید.</p></div>
+      <div class="feat"><div class="feat-ico">۵</div><h3>یادآوری خودکار سررسید شمسی</h3><p>ارسال یادآوری قبل از سررسید و اقساط معوق از طریق ایمیل، ۵ سامانه پیامکی ایرانی (کاوه‌نگار، فراز/IPPanel، SMS.ir، ملی‌پیامک، پیامک‌پنل) و ربات بله و تلگرام.</p></div>
+      <div class="feat"><div class="feat-ico">۶</div><h3>پنل مشتری و قرارداد چاپی</h3><p>بخش «اقساط و چک‌های من» در حساب کاربری مشتری با نمایش مانده حساب، ثبت شناسه صیادی و نسخه آماده چاپ قرارداد اقساط.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="screenshots" class="sec">
+  <div class="container">
+    <div class="sec-head">
+      <span class="sec-kicker">تست‌شده روی وردپرس و ووکامرس فارسی</span>
+      <h2>تصاویر واقعی پیشخوان مدیریت و صفحه محصول</h2>
+      <p>تمام تصاویر زیر مستقیماً از اجرای واقعی نسخه ۱.۰.۰ افزونه روی ووکامرس فارسی گرفته شده‌اند.</p>
+    </div>
+    <div class="shot-grid">
+      <div class="shot-card">
+        <img src="./img/01-admin-dashboard.png" alt="داشبورد اقساط و سررسیدها" loading="lazy" />
+        <div class="shot-cap"><strong>داشبورد مطالبات و سررسیدهای شمسی</strong><span>نمایش لحظه‌ای کل مطالبات، وصول‌شده، چک‌های ثبت صیادی، معوق‌ها و دکمه وصول تک‌کلیکی + خروجی اکسل.</span></div>
+      </div>
+      <div class="shot-card">
+        <img src="./img/05-frontend-product-bnpl.png" alt="ویجت اقساطی صفحه محصول" loading="lazy" />
+        <div class="shot-cap"><strong>ویجت اسنپ‌پی/دیجی‌پی و جدول اقساط زیر قیمت محصول</strong><span>نمایشگر تعاملی زیر قیمت ووکامرس که با یک کلیک تمام طرح‌های چکی و اقساطی را به خریدار نشان می‌دهد.</span></div>
+      </div>
+      <div class="shot-card">
+        <img src="./img/03-admin-sayadi-cheques.png" alt="دفتر کل چک‌های صیادی" loading="lazy" />
+        <div class="shot-cap"><strong>دفتر کل چک‌های صیادی (شناسه ۱۶ رقمی)</strong><span>جستجو با شناسه صیادی، نام بانک یا شماره سفارش و فیلتر وضعیت چک‌های وصول‌شده، جاری و برگشتی.</span></div>
+      </div>
+      <div class="shot-card">
+        <img src="./img/04-admin-bnpl-fees.png" alt="تنظیمات BNPL و کارمزد درگاه" loading="lazy" />
+        <div class="shot-cap"><strong>تنظیمات نمایشگر BNPL و کارمزد درگاه‌های اقساطی</strong><span>کنترل کامل اسنپ‌پی، دیجی‌پی، تارا، ازکی‌وام، بالون و درصد کارمزد یا تخفیف نقدی در تسویه‌حساب.</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="specs" class="sec" style="padding-top:10px;">
+  <div class="container">
+    <div class="specs">
+      <h3>مشخصات فنی (برای توسعه‌دهندگان و مدیران سایت)</h3>
+      <ul class="spec-list">
+        <li>سازگاری کامل با WooCommerce 8.0+ و 9.x</li>
+        <li>پشتیبانی رسمی از HPOS و بلوک‌های تسویه‌حساب</li>
+        <li>PHP 8.0+ با کدنویسی تمیز OOP و ۰ خطا در WP_DEBUG</li>
+        <li>جدول اختصاصی دیتابیس wp_fs_aghsat_schedules با ایندکس</li>
+        <li>تقویم جلالی داخلی بدون وابستگی خارجی (Zero-Dependency)</li>
+        <li>فونت فارسی استاندارد Estedad-FD محلی + اجرای ۱۰۰٪ مستقل بدون سرور واسط</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<footer>فروش‌ساز اقساط نسخه ۱.۰.۰ — طراحی و توسعه‌یافته برای فروشگاه‌های ووکامرسی ایران</footer>
+
+<script>
+(function () {
+  var monthsFa = ['', 'فروردین', 'اردیبهشت', 'خرداد', 'تیر', 'مرداد', 'شهریور', 'مهر', 'آبان', 'آذر', 'دی', 'بهمن', 'اسفند'];
+  function toFa(s) { return String(s).replace(/\d/g, function (d) { return '۰۱۲۳۴۵۶۷۸۹'[Number(d)]; }); }
+  function toEn(s) { return String(s).replace(/[۰-۹]/g, function (d) { return String('۰۱۲۳۴۵۶۷۸۹'.indexOf(d)); }); }
+  function fmt(n) { return toFa(Math.round(n).toLocaleString('en-US').replace(/,/g, '٬')) + ' تومان'; }
+  function ceil10k(v) { return Math.ceil(v / 10000) * 10000; }
+
+  function addJalaliMonths(jy, jm, jd, add) {
+    var total = (jm - 1) + add;
+    var ny = jy + Math.floor(total / 12);
+    var nm = ((total % 12) + 12) % 12 + 1;
+    var maxD = nm <= 6 ? 31 : (nm <= 11 ? 30 : 29);
+    var nd = Math.min(jd, maxD);
+    return toFa(ny + '/' + String(nm).padStart(2, '0') + '/' + String(nd).padStart(2, '0')) + ' (' + toFa(nd) + ' ' + monthsFa[nm] + ')';
+  }
+
+  var inPrice = document.getElementById('in-price');
+  var inDp = document.getElementById('in-dp');
+  var inCnt = document.getElementById('in-cnt');
+  var inInt = document.getElementById('in-interval');
+  var inFee = document.getElementById('in-fee');
+
+  function recalc() {
+    var price = Math.max(500000, Number(inPrice.value) || 0);
+    var dpPct = Number(inDp.value) || 0;
+    var cnt = Number(inCnt.value) || 1;
+    var intVal = inInt.value;
+    var feePct = Number(inFee.value) || 0;
+    var stepM = intVal === 'bimonthly' ? 2 : (intVal === 'quarterly' ? 3 : 1);
+    var intLbl = intVal === 'bimonthly' ? 'دوماهه' : (intVal === 'quarterly' ? 'فصلی' : 'ماهانه');
+
+    document.getElementById('lbl-price').textContent = fmt(price);
+    document.getElementById('lbl-dp').textContent = toFa(dpPct) + '٪';
+    document.getElementById('lbl-cnt').textContent = toFa(cnt) + ' فقره';
+    document.getElementById('lbl-fee').textContent = toFa(feePct) + '٪';
+
+    var dp = ceil10k(price * (dpPct / 100));
+    var principal = Math.max(0, price - dp);
+    var months = cnt * stepM;
+    var interest = principal * (feePct / 100) * months;
+    var each = ceil10k((principal + interest) / cnt);
+    var total = dp + each * cnt;
+
+    document.getElementById('out-dp').textContent = fmt(dp);
+    document.getElementById('out-each').textContent = fmt(each);
+    document.getElementById('out-cnt').textContent = toFa(cnt) + ' قسط ' + intLbl;
+    document.getElementById('out-total').textContent = fmt(total);
+
+    var bnpls = [
+      { name: 'اسنپ‌پی', n: 4, color: '#00D170' },
+      { name: 'دیجی‌پی', n: 6, color: '#0040FF' },
+      { name: 'تارا', n: 4, color: '#7C3AED' },
+      { name: 'ازکی‌وام', n: 12, color: '#0EA5E9' }
+    ];
+    document.getElementById('out-bnpl').innerHTML = bnpls.map(function (b) {
+      return '<div class="bnpl-pill"><strong><span class="dot" style="background:' + b.color + '"></span>' + b.name + '</strong><span>' + toFa(b.n) + ' × ' + fmt(ceil10k(price / b.n)) + '</span></div>';
+    }).join('');
+
+    var rows = '<tr><td>۰</td><td>پیش‌پرداخت</td><td>۱۴۰۵/۱۰/۰۶ (امروز)</td><td><b>' + fmt(dp) + '</b></td></tr>';
+    for (var i = 1; i <= cnt; i++) {
+      rows += '<tr><td>' + toFa(i) + '</td><td>چک صیادی / قسط</td><td>' + addJalaliMonths(1405, 10, 6, i * stepM) + '</td><td><b>' + fmt(each) + '</b></td></tr>';
+    }
+    document.getElementById('out-schedule').innerHTML = rows;
+  }
+
+  [inPrice, inDp, inCnt, inInt, inFee].forEach(function (el) {
+    el.addEventListener('input', recalc);
+    el.addEventListener('change', recalc);
+  });
+
+  document.querySelectorAll('.preset-btn').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      document.querySelectorAll('.preset-btn').forEach(function (b) { b.classList.remove('active'); });
+      btn.classList.add('active');
+      inPrice.value = btn.getAttribute('data-price');
+      inDp.value = btn.getAttribute('data-dp');
+      inCnt.value = btn.getAttribute('data-cnt');
+      inInt.value = btn.getAttribute('data-int');
+      inFee.value = btn.getAttribute('data-fee');
+      recalc();
+    });
+  });
+
+  document.getElementById('btn-sayadi').addEventListener('click', function () {
+    var clean = toEn(document.getElementById('in-sayadi').value).replace(/[\s\-_]+/g, '');
+    var msg = document.getElementById('sayadi-msg');
+    if (/^\d{16}$/.test(clean) && !/^(\d)\1{15}$/.test(clean)) {
+      msg.style.color = '#065F46';
+      msg.textContent = '✓ شناسه ۱۶ رقمی صیادی (' + toFa(clean) + ') معتبر است و آماده ثبت در دفتر کل چک‌هاست.';
+    } else {
+      msg.style.color = '#B91C1C';
+      msg.textContent = '✗ شناسه صیادی نامعتبر است — باید دقیقاً ۱۶ رقم عددی غیرتکراری باشد.';
+    }
+  });
+
+  recalc();
+})();
+<\/script>
+</body>
+</html>
