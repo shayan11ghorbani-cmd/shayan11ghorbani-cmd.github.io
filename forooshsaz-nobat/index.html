@@ -829,8 +829,7 @@ function downloadIcs(b) {
     "SUMMARY:" + b.serviceName + " - " + PRESETS[currentPresetKey].bizName,
     "DESCRIPTION:کد پیگیری " + b.code + " - تاریخ شمسی " + b.jDate + " ساعت " + b.time,
     "END:VEVENT", "END:VCALENDAR"
-  ].join("
-");
+  ].join("\r\n");
   const a = document.createElement("a");
   a.href = URL.createObjectURL(new Blob([ics], { type: "text/calendar;charset=utf-8" }));
   a.download = "nobat-" + b.code + ".ics";
@@ -845,7 +844,7 @@ document.getElementById("customer-form").addEventListener("submit", (e) => {
   const payMode = String(fd.get("payMode") || "venue");
   const err = document.getElementById("form-error");
   if (!name) { err.textContent = "لطفاً نام و نام خانوادگی خود را وارد کنید."; err.style.display = "block"; return; }
-  if (!/^09d{9}$/.test(phone)) { err.textContent = "شماره موبایل معتبر نیست (مثال: 09123456789)."; err.style.display = "block"; return; }
+  if (!/^09\d{9}$/.test(phone)) { err.textContent = "شماره موبایل معتبر نیست (مثال: 09123456789)."; err.style.display = "block"; return; }
   if (bookings.some((b) => b.jDate === state.jDate && b.time === state.slot && b.providerId === state.provider.id && b.status !== "cancelled")) {
     err.textContent = "این ساعت همین الان توسط شخص دیگری رزرو شد. لطفاً ساعت دیگری انتخاب کنید."; err.style.display = "block"; return;
   }
@@ -981,8 +980,7 @@ document.getElementById("manual-form").onsubmit = (e) => {
 document.getElementById("btn-export-csv").onclick = () => {
   const rows = [["کد پیگیری", "تاریخ شمسی", "ساعت", "مشتری", "موبایل", "خدمت", "ارائه‌دهنده", "وضعیت"]]
     .concat(bookings.map((b) => [b.code, b.jDate, b.time, b.name, b.phone, b.serviceName, b.providerName, b.status]));
-  const csv = "﻿" + rows.map((r) => r.map((c) => '"' + String(c).replace(/"/g, '""') + '"').join(",")).join("
-");
+  const csv = "﻿" + rows.map((r) => r.map((c) => '"' + String(c).replace(/"/g, '""') + '"').join(",")).join("\n");
   const a = document.createElement("a");
   a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv;charset=utf-8" }));
   a.download = "forooshsaz-nobat-bookings.csv";
