@@ -498,3 +498,50 @@ footer {
     elTiers.querySelectorAll('.tier-chip').forEach(function (chip) {
       chip.classList.toggle('active', bestDisc > 0 && Number(chip.getAttribute('data-min')) === bestMin);
     });
+
+    var afterDisc = base * (1 - bestDisc / 100);
+    var addonsTotal = 0;
+    elAddons.querySelectorAll('.demo-addon:checked').forEach(function (cb) {
+      var a = p.addons.find(function (x) { return x.id === cb.value; });
+      if (!a) return;
+      if (a.type === 'per_pack') addonsTotal += a.price * packs;
+      else if (a.type === 'per_unit') addonsTotal += a.price * chargeable;
+      else addonsTotal += a.price;
+    });
+
+    var finalPrice = Math.round((afterDisc + addonsTotal) / 1000) * 1000;
+
+    if (p.mode === 'box_pack') {
+      elBadge.textContent = 'نیاز شما: ' + fmtNum(withWaste, 2) + ' مترمربع ← ' + toFa(packs) + ' ' + p.packLabel + ' (' + fmtNum(covered, 2) + ' مترمربع پوشش)';
+    } else {
+      elBadge.textContent = 'مساحت قابل محاسبه: ' + fmtNum(chargeable, 2) + ' مترمربع' + (chargeable > withWaste + 0.001 ? ' (حداقل متراژ)' : '');
+    }
+
+    if (bestDisc > 0) {
+      elDisc.textContent = toFa(bestDisc) + '٪ تخفیف حجمی اعمال شد';
+      elDisc.style.display = 'inline-block';
+    } else {
+      elDisc.style.display = 'none';
+    }
+
+    elPrice.textContent = fmtToman(finalPrice);
+  }
+
+  document.querySelectorAll('.preset-tab').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      document.querySelectorAll('.preset-tab').forEach(function (b) { b.classList.remove('active'); });
+      btn.classList.add('active');
+      renderPreset(btn.getAttribute('data-preset'));
+    });
+  });
+
+  elLen.addEventListener('input', recalc);
+  elWid.addEventListener('input', recalc);
+  elWaste.addEventListener('change', recalc);
+  elAddons.addEventListener('change', recalc);
+
+  renderPreset('ceramic');
+})();
+</script>
+</body>
+</html>
