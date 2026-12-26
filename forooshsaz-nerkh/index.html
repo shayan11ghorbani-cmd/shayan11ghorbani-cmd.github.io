@@ -1,0 +1,515 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>فروش‌ساز نرخ — قیمت‌گذاری خودکار و ایمن ارز و طلا در ووکامرس</title>
+  <meta name="description" content="افزونه یکپارچه قیمت‌گذاری خودکار فروشگاه ووکامرس با نرخ لحظه‌ای دلار، درهم، یورو، تتر و فرمول قانونی طلافروشی ایران — انحصاری راست‌چین" />
+  <style>
+    @font-face { font-family: 'EstedadFD'; src: url('./fonts/Estedad-FD-Regular.woff2') format('woff2'); font-weight: 400; font-display: swap; }
+    @font-face { font-family: 'EstedadFD'; src: url('./fonts/Estedad-FD-Medium.woff2') format('woff2'); font-weight: 500; font-display: swap; }
+    @font-face { font-family: 'EstedadFD'; src: url('./fonts/Estedad-FD-Bold.woff2') format('woff2'); font-weight: 700; font-display: swap; }
+    @font-face { font-family: 'EstedadFD'; src: url('./fonts/Estedad-FD-ExtraBold.woff2') format('woff2'); font-weight: 800; font-display: swap; }
+    @font-face { font-family: 'Lalezar'; src: url('./fonts/Lalezar-Regular.ttf') format('truetype'); font-weight: 400; font-display: swap; }
+
+    :root {
+      --navy: #0b1220;
+      --navy-2: #121e33;
+      --gold: #d4af37;
+      --gold-soft: #f3d273;
+      --emerald: #10b981;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --border: rgba(255, 255, 255, 0.1);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'EstedadFD', Tahoma, sans-serif;
+      background: var(--navy);
+      color: var(--text);
+      line-height: 1.85;
+      overflow-x: hidden;
+    }
+    .container { max-width: 1160px; margin: 0 auto; padding: 0 20px; }
+
+    /* Navbar */
+    .nav {
+      position: sticky; top: 0; z-index: 40;
+      background: rgba(11, 18, 32, 0.88); backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-in {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 14px 0; gap: 16px; flex-wrap: wrap;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; color: #fff; }
+    .brand-icon {
+      width: 42px; height: 42px; border-radius: 12px;
+      background: linear-gradient(135deg, var(--gold-soft), var(--gold));
+      color: var(--navy); font-family: 'Lalezar', sans-serif; font-size: 20px;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .brand strong { font-size: 17px; font-weight: 800; }
+    .nav-links { display: flex; gap: 18px; align-items: center; flex-wrap: wrap; }
+    .nav-links a { color: #cbd5e1; text-decoration: none; font-size: 13.5px; font-weight: 600; }
+    .nav-links a:hover { color: var(--gold-soft); }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 11px 22px; border-radius: 12px; font-weight: 800; font-size: 14px;
+      text-decoration: none; border: none; cursor: pointer; font-family: inherit;
+      transition: transform .15s ease, opacity .15s ease;
+    }
+    .btn:hover { transform: translateY(-1px); opacity: .94; }
+    .btn-gold { background: linear-gradient(135deg, var(--gold-soft), var(--gold)); color: var(--navy); }
+    .btn-outline { background: rgba(255,255,255,0.06); color: #fff; border: 1px solid rgba(255,255,255,0.18); }
+
+    /* Hero */
+    .hero {
+      padding: 64px 0 46px;
+      background: radial-gradient(circle at 15% 15%, rgba(212,175,55,0.18), transparent 42%),
+                  radial-gradient(circle at 85% 80%, rgba(16,185,129,0.15), transparent 40%);
+    }
+    .hero-grid { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 36px; align-items: center; }
+    .kicker {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(212,175,55,0.15); border: 1px solid rgba(212,175,55,0.45);
+      color: var(--gold-soft); padding: 6px 14px; border-radius: 999px;
+      font-size: 12.5px; font-weight: 800; margin-bottom: 16px;
+    }
+    .hero h1 {
+      font-family: 'Lalezar', 'EstedadFD', sans-serif;
+      font-size: clamp(34px, 5vw, 52px); line-height: 1.2; margin-bottom: 14px;
+    }
+    .hero h1 span { color: var(--gold-soft); }
+    .hero p.lead { font-size: 16px; color: #cbd5e1; margin-bottom: 24px; max-width: 560px; }
+    .hero-cta { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 26px; }
+    .trust-row { display: flex; gap: 18px; flex-wrap: wrap; font-size: 13px; color: #94a3b8; }
+    .trust-row span::before { content: '✓ '; color: var(--emerald); font-weight: 800; }
+
+    /* Live Ticker Card */
+    .ticker-card {
+      background: var(--navy-2); border: 1px solid rgba(212,175,55,0.35);
+      border-radius: 22px; padding: 22px; box-shadow: 0 24px 50px rgba(0,0,0,0.4);
+    }
+    .ticker-top {
+      display: flex; justify-content: space-between; align-items: center;
+      margin-bottom: 14px; padding-bottom: 12px; border-bottom: 1px solid var(--border);
+    }
+    .live-badge { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 800; color: var(--gold-soft); }
+    .dot { width: 9px; height: 9px; border-radius: 50%; background: var(--emerald); box-shadow: 0 0 0 4px rgba(16,185,129,0.22); }
+    .rate-list { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .rate-item {
+      background: rgba(255,255,255,0.04); border: 1px solid var(--border);
+      border-radius: 13px; padding: 11px 13px;
+    }
+    .rate-item span { display: block; font-size: 11.5px; color: var(--muted); }
+    .rate-item strong { font-size: 14.5px; color: #fff; font-weight: 800; }
+    .cb-sim {
+      margin-top: 14px; padding: 12px 14px; border-radius: 13px;
+      background: rgba(16,185,129,0.1); border: 1px solid rgba(16,185,129,0.35);
+    }
+    .cb-sim-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .cb-sim small { font-size: 12px; color: #a7f3d0; font-weight: 700; }
+    .cb-btn {
+      background: rgba(255,255,255,0.12); color: #fff; border: none; border-radius: 8px;
+      padding: 6px 11px; font-size: 11.5px; font-weight: 700; cursor: pointer; font-family: inherit;
+    }
+    .cb-msg { margin-top: 8px; font-size: 12px; color: #fde68a; display: none; }
+
+    /* Interactive Calculator Section */
+    section { padding: 56px 0; }
+    .sec-head { text-align: center; max-width: 720px; margin: 0 auto 32px; }
+    .sec-head h2 { font-family: 'Lalezar', 'EstedadFD', sans-serif; font-size: 34px; margin-bottom: 8px; }
+    .sec-head h2 span { color: var(--gold-soft); }
+    .sec-head p { color: #cbd5e1; font-size: 15px; }
+
+    .calc-box {
+      background: var(--navy-2); border: 1px solid rgba(212,175,55,0.35);
+      border-radius: 22px; padding: 26px; max-width: 960px; margin: 0 auto;
+    }
+    .calc-tabs { display: flex; gap: 10px; margin-bottom: 20px; flex-wrap: wrap; }
+    .calc-tab {
+      flex: 1; min-width: 200px; padding: 12px 16px; border-radius: 12px;
+      background: rgba(255,255,255,0.05); color: #cbd5e1; border: 1px solid var(--border);
+      font-weight: 800; font-size: 14px; cursor: pointer; font-family: inherit;
+    }
+    .calc-tab.active { background: linear-gradient(135deg, var(--gold-soft), var(--gold)); color: var(--navy); border-color: transparent; }
+    .calc-panel { display: none; }
+    .calc-panel.active { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; align-items: start; }
+    .inputs-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .field { display: flex; flex-direction: column; gap: 5px; }
+    .field label { font-size: 12.5px; color: #cbd5e1; font-weight: 700; }
+    .field input, .field select {
+      background: #0b1220; color: #fff; border: 1px solid rgba(255,255,255,0.18);
+      border-radius: 10px; padding: 10px 12px; font-size: 14px; font-weight: 700; font-family: inherit;
+    }
+    .breakdown {
+      background: #0b1220; border: 1px solid rgba(212,175,55,0.35);
+      border-radius: 16px; padding: 18px 20px;
+    }
+    .b-row {
+      display: flex; justify-content: space-between; padding: 8px 0;
+      border-bottom: 1px dashed rgba(255,255,255,0.1); font-size: 13.5px; color: #cbd5e1;
+    }
+    .b-row strong { color: #fff; }
+    .b-total {
+      display: flex; justify-content: space-between; align-items: center;
+      margin-top: 12px; padding-top: 12px; font-size: 15.5px; font-weight: 800;
+    }
+    .b-total strong { color: var(--emerald); font-size: 20px; }
+
+    /* Features */
+    .feat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 18px; }
+    .feat-card {
+      background: var(--navy-2); border: 1px solid var(--border);
+      border-radius: 18px; padding: 22px;
+    }
+    .feat-card .tag {
+      display: inline-block; background: rgba(212,175,55,0.15); color: var(--gold-soft);
+      padding: 4px 11px; border-radius: 8px; font-size: 12px; font-weight: 800; margin-bottom: 10px;
+    }
+    .feat-card h3 { font-size: 17px; margin-bottom: 6px; }
+    .feat-card p { font-size: 13.5px; color: #cbd5e1; }
+
+    /* Screenshots */
+    .shots-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 20px; }
+    .shot-card {
+      background: var(--navy-2); border: 1px solid var(--border);
+      border-radius: 18px; overflow: hidden;
+    }
+    .shot-card img { width: 100%; display: block; border-bottom: 1px solid var(--border); }
+    .shot-card figcaption { padding: 14px 16px; font-size: 13.5px; font-weight: 700; color: #e2e8f0; }
+
+    /* Tech specs tucked at bottom */
+    .specs {
+      background: var(--navy-2); border: 1px solid var(--border);
+      border-radius: 18px; padding: 24px 28px;
+    }
+    .specs ul { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 10px 24px; list-style: none; margin-top: 12px; }
+    .specs li { font-size: 13.5px; color: #cbd5e1; }
+    .specs li::before { content: '• '; color: var(--gold-soft); font-weight: 800; }
+
+    footer {
+      border-top: 1px solid var(--border); padding: 26px 0; text-align: center;
+      color: var(--muted); font-size: 13px;
+    }
+
+    @media (max-width: 860px) {
+      .hero-grid, .calc-panel.active { grid-template-columns: 1fr; }
+      .inputs-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header class="nav">
+    <div class="container nav-in">
+      <a class="brand" href="#top">
+        <span class="brand-icon">نرخ</span>
+        <strong>فروش‌ساز نرخ</strong>
+      </a>
+      <nav class="nav-links">
+        <a href="#calculator">ماشین‌حساب زنده</a>
+        <a href="#features">امکانات</a>
+        <a href="#screenshots">تصاویر واقعی پیشخوان</a>
+        <a href="#specs">مشخصات فنی</a>
+        <a class="btn btn-gold" href="#calculator">تست زنده محاسبه‌گر</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="kicker">انحصاری راست‌چین · ویژه فروشگاه‌های ارزی و طلافروشی ووکامرس</div>
+          <h1>با جهش دلار و طلا ضرر نکنید؛ <span>قیمت کل فروشگاه</span> در ۵ ثانیه و بدون ریسک آپدیت می‌شود</h1>
+          <p class="lead">فروش‌ساز نرخ هم برای فروشگاه‌های موبایل، لپ‌تاپ، قطعات و واردات (دلار، درهم، یورو، تتر) ساخته شده و هم فرمول قانونی طلافروشی ۱۸ عیار ایران را یکجا دارد — با مدار محافظ ضد صفر شدن قیمت و بازگشت تک‌کلیکی.</p>
+          <div class="hero-cta">
+            <a class="btn btn-gold" href="#calculator">امتحان زنده ماشین‌حساب طلا و دلار</a>
+            <a class="btn btn-outline" href="#screenshots">مشاهده محیط واقعی افزونه</a>
+          </div>
+          <div class="trust-row">
+            <span>پیش‌نمایش قیمت قبل از اعمال (Dry-Run)</span>
+            <span>بازگشت تک‌کلیکی قیمت‌ها</span>
+            <span>سازگار با ترب و ایمالز</span>
+          </div>
+        </div>
+
+        <div class="ticker-card">
+          <div class="ticker-top">
+            <span class="live-badge"><span class="dot"></span> نرخ‌های فعال نمونه فروشگاه</span>
+            <span style="font-size:12px;color:#94a3b8;">بدون سرور واسط</span>
+          </div>
+          <div class="rate-list">
+            <div class="rate-item"><span>دلار آمریکا (USD)</span><strong>۸۲٬۵۰۰ تومان</strong></div>
+            <div class="rate-item"><span>طلای ۱۸ عیار (گرم)</span><strong>۵٬۴۵۰٬۰۰۰ تومان</strong></div>
+            <div class="rate-item"><span>درهم امارات (AED)</span><strong>۲۲٬۵۵۰ تومان</strong></div>
+            <div class="rate-item"><span>تتر (USDT)</span><strong>۸۲٬۸۰۰ تومان</strong></div>
+            <div class="rate-item"><span>یورو اروپا (EUR)</span><strong>۸۶٬۹۰۰ تومان</strong></div>
+            <div class="rate-item"><span>سکه امامی</span><strong>۵۹٬۸۰۰٬۰۰۰ تومان</strong></div>
+          </div>
+          <div class="cb-sim">
+            <div class="cb-sim-row">
+              <small>شبیه‌ساز مدار محافظ (Circuit Breaker):</small>
+              <div style="display:flex;gap:6px;">
+                <button type="button" class="cb-btn" id="sim-zero">تست نرخ صفر</button>
+                <button type="button" class="cb-btn" id="sim-spike">تست جهش +۴۰٪</button>
+              </div>
+            </div>
+            <div class="cb-msg" id="cb-msg"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="calculator">
+      <div class="container">
+        <div class="sec-head">
+          <h2>همین الان <span>محاسبه‌گر زنده</span> را تست کنید</h2>
+          <p>دقیقاً همان موتوری که داخل فروشگاه ووکامرس شما کار می‌کند: هم فرمول قانونی طلافروشی (مالیات فقط روی اجرت + سود) و هم قیمت‌گذاری دلاری با رُندسازی هوشمند ایرانی.</p>
+        </div>
+
+        <div class="calc-box">
+          <div class="calc-tabs">
+            <button type="button" class="calc-tab active" data-tab="gold">موتور ۱: فرمول قانونی طلافروشی ۱۸ عیار</button>
+            <button type="button" class="calc-tab" data-tab="fx">موتور ۲: قیمت‌گذاری دلاری / درهمی / یورو</button>
+          </div>
+
+          <div class="calc-panel active" id="panel-gold">
+            <div class="inputs-grid">
+              <div class="field">
+                <label for="g-rate">نرخ هر گرم طلای ۱۸ عیار (تومان)</label>
+                <input id="g-rate" type="number" value="5450000" step="10000" />
+              </div>
+              <div class="field">
+                <label for="g-weight">وزن طلا (گرم)</label>
+                <input id="g-weight" type="number" value="4.5" step="0.1" />
+              </div>
+              <div class="field">
+                <label for="g-ojrat">اجرت ساخت (٪)</label>
+                <input id="g-ojrat" type="number" value="12" step="0.5" />
+              </div>
+              <div class="field">
+                <label for="g-profit">سود فروشنده (٪)</label>
+                <input id="g-profit" type="number" value="7" step="0.5" />
+              </div>
+              <div class="field">
+                <label for="g-tax">مالیات (٪ فقط روی اجرت+سود)</label>
+                <input id="g-tax" type="number" value="9" step="0.5" />
+              </div>
+              <div class="field">
+                <label for="g-round">رُندسازی هوشمند (تومان)</label>
+                <select id="g-round">
+                  <option value="10000" selected>رُند به ۱۰٬۰۰۰ تومان</option>
+                  <option value="50000">رُند به ۵۰٬۰۰۰ تومان</option>
+                  <option value="100000">رُند به ۱۰۰٬۰۰۰ تومان</option>
+                  <option value="0">بدون رُندسازی</option>
+                </select>
+              </div>
+            </div>
+            <div class="breakdown">
+              <div class="b-row"><span>ارزش طلای خام</span><strong id="out-raw">—</strong></div>
+              <div class="b-row"><span>اجرت ساخت</span><strong id="out-ojrat">—</strong></div>
+              <div class="b-row"><span>سود فروشنده</span><strong id="out-profit">—</strong></div>
+              <div class="b-row"><span>مالیات قانونی (فقط روی اجرت و سود)</span><strong id="out-tax">—</strong></div>
+              <div class="b-total"><span>قیمت نهایی مشتری (رُند شده)</span><strong id="out-gold-total">—</strong></div>
+            </div>
+          </div>
+
+          <div class="calc-panel" id="panel-fx">
+            <div class="inputs-grid">
+              <div class="field">
+                <label for="fx-curr">انتخاب ارز</label>
+                <select id="fx-curr">
+                  <option value="82500" selected>دلار آمریکا (۸۲٬۵۰۰ ت)</option>
+                  <option value="22550">درهم امارات (۲۲٬۵۵۰ ت)</option>
+                  <option value="86900">یورو اروپا (۸۶٬۹۰۰ ت)</option>
+                  <option value="82800">تتر USDT (۸۲٬۸۰۰ ت)</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="fx-base">قیمت پایه ارزی محصول</label>
+                <input id="fx-base" type="number" value="499" step="1" />
+              </div>
+              <div class="field">
+                <label for="fx-margin">درصد سود فروشگاه (٪)</label>
+                <input id="fx-margin" type="number" value="8" step="0.5" />
+              </div>
+              <div class="field">
+                <label for="fx-fixed">هزینه ثابت اضافه (تومان)</label>
+                <input id="fx-fixed" type="number" value="150000" step="10000" />
+              </div>
+            </div>
+            <div class="breakdown">
+              <div class="b-row"><span>قیمت پایه به تومان</span><strong id="out-fx-base">—</strong></div>
+              <div class="b-row"><span>سود فروشگاه</span><strong id="out-fx-margin">—</strong></div>
+              <div class="b-row"><span>هزینه ثابت (حمل/بسته‌بندی)</span><strong id="out-fx-fixed">—</strong></div>
+              <div class="b-total"><span>قیمت نهایی (رُند ۱۰٬۰۰۰ تومانی)</span><strong id="out-fx-total">—</strong></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="features">
+      <div class="container">
+        <div class="sec-head">
+          <h2>۴ مزیتی که خیال شما را <span>۱۰۰٪ راحت</span> می‌کند</h2>
+          <p>بر اساس بررسی مشکلات واقعی فروشگاه‌داران ایرانی طراحی شده است تا نه یک تومان ضرر کنید و نه قیمت سایتتان به‌هم بریزد.</p>
+        </div>
+        <div class="feat-grid">
+          <div class="feat-card">
+            <span class="tag">۱ · بدون ریسک صفر شدن</span>
+            <h3>مدار محافظ هوشمند (Circuit Breaker)</h3>
+            <p>اگر منبع نرخ قطع شود یا عدد صفر یا جهش پرت (مثلاً بالای ۱۵٪) بفرستد، افزونه جلوی تغییر قیمت را می‌گیرد، آخرین نرخ سالم را نگه می‌دارد و به شما هشدار می‌دهد.</p>
+          </div>
+          <div class="feat-card">
+            <span class="tag">۲ · اول ببینید، بعد اعمال کنید</span>
+            <h3>پیش‌نمایش Dry-Run و بازگشت تک‌کلیکی</h3>
+            <p>قبل از تغییر قیمت صدها محصول، جدول «قیمت قدیم ← قیمت جدید» را می‌بینید. اگر بعد از اعمال پشیمان شدید، با یک کلیک کل فروشگاه به قیمت قبلی برمی‌گردد.</p>
+          </div>
+          <div class="feat-card">
+            <span class="tag">۳ · ضد قفل شدن سفارش با نرخ قدیم</span>
+            <h3>لغو خودکار سفارش‌های پرداخت‌نشده</h3>
+            <p>مشتریانی که سفارش را در حالت «در انتظار پرداخت» رها کرده‌اند، با جهش ناگهانی نرخ ارز یا طلا به‌صورت خودکار لغو می‌شوند تا با قیمت قبلی خرید نکنند.</p>
+          </div>
+          <div class="feat-card">
+            <span class="tag">۴ · سازگار با ترب و ایمالز</span>
+            <h3>بروزرسانی واقعی دیتابیس + پاک‌سازی کش</h3>
+            <p>قیمت واقعی ووکامرس و جدول جستجوی قیمت (lookup) آپدیت می‌شود و کش WP Rocket / LiteSpeed خودکار پاک می‌شود تا ترب و ایمالز همیشه قیمت دقیق را بخوانند.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="screenshots">
+      <div class="container">
+        <div class="sec-head">
+          <h2>تصاویر واقعی از <span>پیشخوان وردپرس</span> و نمای مشتری</h2>
+          <p>تمامی تصاویر زیر مستقیماً از محیط واقعی افزونه روی وردپرس و ووکامرس فارسی ثبت شده‌اند.</p>
+        </div>
+        <div class="shots-grid">
+          <figure class="shot-card">
+            <img src="./screenshots/01-admin-rates.png" alt="داشبورد نرخ‌های فروش‌ساز نرخ" loading="lazy" />
+            <figcaption>۱. داشبورد نرخ‌های فعال + ویرایش دستی آنی و افزودن ارز دلخواه</figcaption>
+          </figure>
+          <figure class="shot-card">
+            <img src="./screenshots/02-admin-dry-run-rollback.png" alt="پیش‌نمایش Dry-Run و بازگشت تک‌کلیکی" loading="lazy" />
+            <figcaption>۲. جدول پیش‌نمایش قبل از اعمال (Dry-Run) و بازگشت تک‌کلیکی قیمت‌ها</figcaption>
+          </figure>
+          <figure class="shot-card">
+            <img src="./screenshots/03-admin-gold-formula.png" alt="فرمول طلافروشی و فرمول امن" loading="lazy" />
+            <figcaption>۳. تنظیمات فرمول قانونی طلافروشی ایران و تست‌کننده فرمول دلخواه امن</figcaption>
+          </figure>
+          <figure class="shot-card">
+            <img src="./screenshots/05-frontend-shortcodes.png" alt="نمای مشتری: نوار نرخ، باکس طلا و ماشین‌حساب" loading="lazy" />
+            <figcaption>۴. نمای مشتری: نوار زنده نرخ، باکس شفاف جزئیات قیمت طلا و ماشین‌حساب آنلاین</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section id="specs">
+      <div class="container">
+        <div class="specs">
+          <h3>مشخصات فنی (برای توسعه‌دهندگان و مدیران سایت)</h3>
+          <ul>
+            <li>سازگاری کامل با PHP 8.0+، وردپرس 6.0+ و ووکامرس 8.0+</li>
+            <li>پشتیبانی رسمی از HPOS (Custom Order Tables) و بلوک‌های سبد خرید</li>
+            <li>بروزرسانی هزاران محصول در دسته‌های ۵۰تایی با Action Scheduler داخلی ووکامرس</li>
+            <li>پشتیبانی از محصولات ساده و متغیر (تنظیم نرخ/وزن مستقل برای هر متغیر + همگام‌سازی min/max)</li>
+            <li>موتور فرمول دلخواه امن با الگوریتم Shunting-Yard (بدون استفاده از eval)</li>
+            <li>اتصال مستقیم از هاست کاربر به نوبیتکس (رایگان بدون کلید)، نوسان، BrsApi، TGJU و JSON دلخواه</li>
+            <li>سه شورت‌کد آماده: نوار نرخ، باکس شفاف قیمت طلا و ماشین‌حساب آنلاین مشتری</li>
+            <li>کدنویسی شی‌گرا (OOP) بدون هیچ خطا یا هشدار تحت WP_DEBUG</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">فروش‌ساز نرخ — نسخه ۱.۰.۰ · طراحی و توسعه اختصاصی برای مارکت راست‌چین</div>
+  </footer>
+
+  <script>
+    (function () {
+      function toFa(n) {
+        return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, '٬')
+          .replace(/[0-9]/g, function (d) { return '۰۱۲۳۴۵۶۷۸۹'[d]; }) + ' تومان';
+      }
+      function roundUp(val, step) {
+        if (!step || step <= 1) return Math.round(val);
+        return Math.ceil(val / step) * step;
+      }
+
+      document.querySelectorAll('.calc-tab').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          document.querySelectorAll('.calc-tab, .calc-panel').forEach(function (el) { el.classList.remove('active'); });
+          btn.classList.add('active');
+          document.getElementById('panel-' + btn.dataset.tab).classList.add('active');
+        });
+      });
+
+      function calcGold() {
+        var rate = parseFloat(document.getElementById('g-rate').value) || 0;
+        var w = parseFloat(document.getElementById('g-weight').value) || 0;
+        var oj = parseFloat(document.getElementById('g-ojrat').value) || 0;
+        var pr = parseFloat(document.getElementById('g-profit').value) || 0;
+        var tx = parseFloat(document.getElementById('g-tax').value) || 0;
+        var step = parseInt(document.getElementById('g-round').value, 10) || 0;
+
+        var raw = w * rate;
+        var ojAmt = raw * (oj / 100);
+        var prAmt = (raw + ojAmt) * (pr / 100);
+        var txAmt = (ojAmt + prAmt) * (tx / 100);
+        var total = roundUp(raw + ojAmt + prAmt + txAmt, step);
+
+        document.getElementById('out-raw').textContent = toFa(raw);
+        document.getElementById('out-ojrat').textContent = toFa(ojAmt);
+        document.getElementById('out-profit').textContent = toFa(prAmt);
+        document.getElementById('out-tax').textContent = toFa(txAmt);
+        document.getElementById('out-gold-total').textContent = toFa(total);
+      }
+
+      function calcFx() {
+        var rate = parseFloat(document.getElementById('fx-curr').value) || 0;
+        var base = parseFloat(document.getElementById('fx-base').value) || 0;
+        var mar = parseFloat(document.getElementById('fx-margin').value) || 0;
+        var fix = parseFloat(document.getElementById('fx-fixed').value) || 0;
+
+        var conv = base * rate;
+        var mAmt = conv * (mar / 100);
+        var total = roundUp(conv + mAmt + fix, 10000);
+
+        document.getElementById('out-fx-base').textContent = toFa(conv);
+        document.getElementById('out-fx-margin').textContent = toFa(mAmt);
+        document.getElementById('out-fx-fixed').textContent = toFa(fix);
+        document.getElementById('out-fx-total').textContent = toFa(total);
+      }
+
+      ['g-rate','g-weight','g-ojrat','g-profit','g-tax','g-round'].forEach(function (id) {
+        document.getElementById(id).addEventListener('input', calcGold);
+        document.getElementById(id).addEventListener('change', calcGold);
+      });
+      ['fx-curr','fx-base','fx-margin','fx-fixed'].forEach(function (id) {
+        document.getElementById(id).addEventListener('input', calcFx);
+        document.getElementById(id).addEventListener('change', calcFx);
+      });
+
+      var cbMsg = document.getElementById('cb-msg');
+      document.getElementById('sim-zero').addEventListener('click', function () {
+        cbMsg.style.display = 'block';
+        cbMsg.textContent = '🛡️ مدار محافظ فعال شد: نرخ ۰ تومان از API مسدود شد! نرخ سالم قبلی (۸۲٬۵۰۰ تومان) بدون تغییر حفظ شد و هشدار ثبت گردید.';
+      });
+      document.getElementById('sim-spike').addEventListener('click', function () {
+        cbMsg.style.display = 'block';
+        cbMsg.textContent = '🛡️ مدار محافظ فعال شد: جهش +۴۰٪ بیش از سقف مجاز (±۱۵٪) بود و مسدود شد! هیچ قیمتی در فروشگاه خراب نشد.';
+      });
+
+      calcGold();
+      calcFx();
+    })();
+  </script>
+</body>
+</html>
