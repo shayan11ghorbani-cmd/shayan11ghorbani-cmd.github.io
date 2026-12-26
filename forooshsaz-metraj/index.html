@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>فروش‌ساز متراژ — پیش‌نمایش زنده محاسبه‌گر متراژ، کارتن، رول و ابعاد ووکامرس</title>
+<meta name="description" content="افزونه بومی ووکامرس برای فروش متراژی، کارتنی و رولی کاشی و سرامیک، کاغذ دیواری، پرده، شیشه، فرش، کابل و خشکبار با محاسبه پرت مصالح و تخفیف پلکانی." />
+<style>
+@font-face { font-family: 'Estedad-FD'; src: url('./fonts/Estedad-FD-Regular.woff2') format('woff2'); font-weight: 400; font-display: swap; }
+@font-face { font-family: 'Estedad-FD'; src: url('./fonts/Estedad-FD-Medium.woff2') format('woff2'); font-weight: 500; font-display: swap; }
+@font-face { font-family: 'Estedad-FD'; src: url('./fonts/Estedad-FD-Bold.woff2') format('woff2'); font-weight: 700; font-display: swap; }
+@font-face { font-family: 'Estedad-FD'; src: url('./fonts/Estedad-FD-ExtraBold.woff2') format('woff2'); font-weight: 800; font-display: swap; }
+@font-face { font-family: 'Lalezar'; src: url('./fonts/Lalezar-Regular.ttf') format('truetype'); font-weight: 400; font-display: swap; }
+
+:root {
+  --slate-950: #0B1120;
+  --slate-900: #0F172A;
+  --slate-800: #1E293B;
+  --slate-600: #475569;
+  --slate-200: #E2E8F0;
+  --slate-50: #F8FAFC;
+  --amber: #F59E0B;
+  --amber-dark: #D97706;
+  --teal: #14B8A6;
+  --teal-dark: #0F766E;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: 'Estedad-FD', Tahoma, sans-serif;
+  background: var(--slate-50);
+  color: var(--slate-900);
+  line-height: 1.8;
+  -webkit-font-smoothing: antialiased;
+}
+.container { max-width: 1140px; margin: 0 auto; padding: 0 20px; }
+
+/* Header */
+.topbar {
+  background: rgba(15, 23, 42, 0.96);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid rgba(245, 158, 11, 0.2);
+  position: sticky; top: 0; z-index: 30;
+}
+.topbar-in {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 14px 0; gap: 12px;
+}
+.brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: #FFFFFF; }
+.brand-mark {
+  width: 38px; height: 38px; border-radius: 10px; background: var(--amber); color: var(--slate-900);
+  display: flex; align-items: center; justify-content: center; font-family: 'Lalezar', sans-serif; font-size: 20px;
+}
+.brand-name { font-weight: 800; font-size: 16.5px; }
+.nav-links { display: flex; gap: 18px; align-items: center; }
+.nav-links a { color: #CBD5E1; text-decoration: none; font-size: 13.5px; font-weight: 600; }
+.nav-links a:hover { color: var(--amber); }
+.cta-pill {
+  background: linear-gradient(135deg, var(--amber), var(--amber-dark));
+  color: var(--slate-900) !important; padding: 8px 18px; border-radius: 10px; font-weight: 800 !important;
+}
+
+/* Hero */
+.hero {
+  background:
+    radial-gradient(circle at 15% 20%, rgba(20, 184, 166, 0.18), transparent 45%),
+    radial-gradient(circle at 85% 80%, rgba(245, 158, 11, 0.18), transparent 48%),
+    linear-gradient(135deg, var(--slate-950) 0%, var(--slate-900) 60%, #162338 100%);
+  color: #FFFFFF;
+  padding: 58px 0 68px;
+  position: relative;
+  overflow: hidden;
+}
+.hero-grid {
+  display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 36px; align-items: center;
+}
+.hero-badge {
+  display: inline-block;
+  background: rgba(20, 184, 166, 0.16);
+  border: 1px solid rgba(94, 234, 212, 0.4);
+  color: #5EEAD4; padding: 5px 14px; border-radius: 999px;
+  font-size: 12.5px; font-weight: 700; margin-bottom: 16px;
+}
+.hero h1 {
+  font-family: 'Lalezar', 'Estedad-FD', sans-serif;
+  font-size: clamp(36px, 5vw, 54px); line-height: 1.15; margin-bottom: 14px; font-weight: 400;
+}
+.hero h1 span { color: var(--amber); }
+.hero-lead {
+  font-size: 16px; color: #CBD5E1; margin-bottom: 24px; max-width: 560px;
+}
+.hero-points { list-style: none; display: grid; gap: 9px; margin-bottom: 26px; }
+.hero-points li { font-size: 14px; color: #E2E8F0; display: flex; align-items: center; gap: 9px; }
+.hero-points li::before { content: '✓'; color: var(--teal); font-weight: 900; font-size: 16px; }
+.hero-stats { display: flex; gap: 22px; flex-wrap: wrap; border-top: 1px solid rgba(148,163,184,0.2); padding-top: 18px; }
+.stat strong { display: block; font-size: 20px; color: var(--amber); font-weight: 800; }
+.stat span { font-size: 12px; color: #94A3B8; }
+
+/* Live Interactive Calculator */
+.calc-card {
+  background: #FFFFFF; color: var(--slate-900); border-radius: 20px; padding: 22px;
+  border: 2px solid rgba(245, 158, 11, 0.45);
+  box-shadow: 0 24px 54px rgba(0, 0, 0, 0.35);
+}
+.preset-tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 16px; }
+.preset-tab {
+  border: 1.5px solid var(--slate-200); background: var(--slate-50); color: var(--slate-600);
+  padding: 9px 8px; border-radius: 10px; font-family: inherit; font-weight: 700; font-size: 12.5px;
+  cursor: pointer; transition: all 0.15s ease;
+}
+.preset-tab.active {
+  background: var(--slate-900); color: var(--amber); border-color: var(--slate-900);
+}
+.calc-top {
+  display: flex; justify-content: space-between; align-items: center; gap: 10px;
+  padding-bottom: 12px; margin-bottom: 14px; border-bottom: 1px solid var(--slate-200); flex-wrap: wrap;
+}
+.calc-top h2 { font-size: 15px; font-weight: 800; }
+.calc-unit-pill {
+  background: #F0FDFA; color: var(--teal-dark); border: 1px solid #99F6E4;
+  padding: 4px 11px; border-radius: 999px; font-size: 12px; font-weight: 700;
+}
+.dim-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 12px; }
+.field label { display: block; font-size: 12.5px; font-weight: 700; margin-bottom: 5px; color: var(--slate-800); }
+.field input {
+  width: 100%; padding: 10px 12px; border: 1.5px solid #CBD5E1; border-radius: 10px;
+  font-family: inherit; font-size: 15px; font-weight: 700; background: var(--slate-50);
+}
+.field input:focus { outline: none; border-color: var(--amber); background: #FFFFFF; }
+.waste-box {
+  background: #FFFBEB; border: 1px solid #FDE68A; color: #92400E;
+  padding: 9px 12px; border-radius: 10px; font-size: 12.5px; margin-bottom: 12px;
+  display: flex; align-items: center; gap: 8px; cursor: pointer;
+}
+.addons-list { display: grid; gap: 7px; margin-bottom: 12px; }
+.addon-row {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  background: var(--slate-50); border: 1px solid var(--slate-200); border-radius: 10px;
+  padding: 8px 11px; font-size: 12.5px; cursor: pointer;
+}
+.addon-row span:last-child { color: var(--teal-dark); font-weight: 700; }
+.tiers-row { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 12px; }
+.tier-chip {
+  font-size: 11px; padding: 3px 9px; border-radius: 999px;
+  background: #F1F5F9; color: #475569; border: 1px solid var(--slate-200);
+}
+.tier-chip.active { background: #CCFBF1; color: var(--teal-dark); border-color: var(--teal); font-weight: 700; }
+.result-panel {
+  background: linear-gradient(135deg, var(--slate-900), var(--slate-800));
+  color: #FFFFFF; border-radius: 14px; padding: 15px 16px;
+}
+.summary-badge {
+  background: rgba(20, 184, 166, 0.18); border: 1px solid rgba(20, 184, 166, 0.45);
+  color: #5EEAD4; font-size: 12.8px; font-weight: 700; text-align: center;
+  padding: 7px 10px; border-radius: 9px; margin-bottom: 11px;
+}
+.final-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+.disc-tag {
+  display: inline-block; background: rgba(245, 158, 11, 0.2); color: #FCD34D;
+  font-size: 11px; font-weight: 700; padding: 2px 9px; border-radius: 999px; margin-bottom: 3px;
+}
+.final-label { font-size: 12.5px; color: #CBD5E1; display: block; }
+.final-price { font-size: 24px; font-weight: 800; color: var(--amber); }
+
+/* Sections */
+.section { padding: 64px 0; }
+.section-alt { background: #FFFFFF; border-top: 1px solid var(--slate-200); border-bottom: 1px solid var(--slate-200); }
+.sec-head { text-align: center; max-width: 720px; margin: 0 auto 38px; }
+.sec-head h2 { font-size: 28px; font-weight: 800; margin-bottom: 10px; }
+.sec-head p { color: var(--slate-600); font-size: 15px; }
+
+.modes-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+.mode-card {
+  background: #FFFFFF; border: 1px solid var(--slate-200); border-radius: 16px; padding: 22px;
+  box-shadow: 0 4px 14px rgba(15,23,42,0.03);
+}
+.mode-num {
+  width: 34px; height: 34px; border-radius: 10px; background: var(--slate-900); color: var(--amber);
+  display: flex; align-items: center; justify-content: center; font-weight: 800; margin-bottom: 12px;
+}
+.mode-card h3 { font-size: 16px; font-weight: 800; margin-bottom: 7px; }
+.mode-card p { font-size: 13.5px; color: var(--slate-600); }
+
+.gallery-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 22px; }
+.shot-card {
+  background: var(--slate-50); border: 1px solid var(--slate-200); border-radius: 16px; overflow: hidden;
+  box-shadow: 0 6px 20px rgba(15,23,42,0.05);
+}
+.shot-card img { width: 100%; height: auto; display: block; border-bottom: 1px solid var(--slate-200); }
+.shot-cap { padding: 14px 16px; font-size: 13.5px; font-weight: 700; color: var(--slate-800); }
+
+.specs-box {
+  background: var(--slate-900); color: #E2E8F0; border-radius: 18px; padding: 28px 30px;
+}
+.specs-box h3 { color: var(--amber); font-size: 18px; margin-bottom: 14px; }
+.specs-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px 24px; font-size: 13.5px; }
+.specs-grid div { padding: 6px 0; border-bottom: 1px solid rgba(148,163,184,0.16); }
+
+footer {
+  background: var(--slate-950); color: #94A3B8; text-align: center; padding: 28px 0; font-size: 13px;
+}
+
+@media (max-width: 880px) {
+  .hero-grid, .modes-grid, .gallery-grid, .specs-grid { grid-template-columns: 1fr; }
+  .nav-links { display: none; }
+}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="container topbar-in">
+    <a href="#" class="brand">
+      <div class="brand-mark">متراژ</div>
+      <div class="brand-name">فروش‌ساز متراژ <small style="color:#94A3B8;font-weight:500;">نسخه ۱.۰.۰</small></div>
+    </a>
+    <nav class="nav-links">
+      <a href="#demo">محاسبه‌گر زنده</a>
+      <a href="#modes">۶ صنف آماده</a>
+      <a href="#screenshots">تصاویر واقعی پنل</a>
+      <a href="#tech">مشخصات فنی</a>
+      <a href="#demo" class="cta-pill">تست زنده الان</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero" id="demo">
+  <div class="container hero-grid">
+    <div>
+      <div class="hero-badge">۱۰۰٪ بومی ایران • صفر وابستگی به سرور یا API خارجی</div>
+      <h1>مشتری ابعادش را بزند، <span>تعداد کارتن و قیمت نهایی</span> را همان لحظه ببیند!</h1>
+      <p class="hero-lead">
+        وقتی مشتری می‌خواهد سرامیک، کاغذ دیواری، پرده یا شیشه بخرد اما نمی‌داند چند کارتن یا چند متر لازم دارد، صفحه را می‌بندد و می‌رود. <strong>فروش‌ساز متراژ</strong> دقیقاً مثل یک فروشنده حرفه‌ای کنار محصول می‌ایستد، پرت مصالح را حساب می‌کند و خرید را در جا می‌بندد.
+      </p>
+      <ul class="hero-points">
+        <li>رُند خودکار به بالا به تعداد کارتن یا رول کامل (بدون کسری موقع اجرا)</li>
+        <li>محاسبه ۱۰٪ پرت برش + تخفیف پلکانی برای متراژهای بالا</li>
+        <li>افزودن خدمات جانبی مثل دوخت پرده، چسب کاشی، لب‌تراشی و نصب</li>
+        <li>قالب آماده تک‌کلیکی برای ۶ صنف پرفروش ایران در پنل ووکامرس</li>
+      </ul>
+      <div class="hero-stats">
+        <div class="stat"><strong>۶ حالت بومی</strong><span>مساحت تا کارتن و وزن</span></div>
+        <div class="stat"><strong>۱٬۰۹۰٬۰۰۰ ت</strong><span>خرید یک‌باره و دائمی</span></div>
+        <div class="stat"><strong>۱۰۰٪ امن</strong><span>محاسبه سرور و HPOS</span></div>
+      </div>
+    </div>
+
+    <div class="calc-card" aria-label="محاسبه‌گر تعاملی فروش‌ساز متراژ">
+      <div class="preset-tabs" role="tablist">
+        <button type="button" class="preset-tab active" data-preset="ceramic">کاشی و سرامیک</button>
+        <button type="button" class="preset-tab" data-preset="curtain">پرده و شیشه</button>
+        <button type="button" class="preset-tab" data-preset="wallpaper">کاغذ دیواری</button>
+      </div>
+
+      <div class="calc-top">
+        <h2 id="c-title">سرامیک پرسلان سوپرپولیش ۶۰×۱۲۰</h2>
+        <span class="calc-unit-pill" id="c-unit-pill">هر کارتن: ۴۸۵٬۰۰۰ تومان</span>
+      </div>
+
+      <div class="dim-grid">
+        <div class="field">
+          <label for="c-len" id="c-len-lbl">طول فضا (سانتی‌متر)</label>
+          <input type="number" id="c-len" value="400" min="50" max="3000" step="10" />
+        </div>
+        <div class="field">
+          <label for="c-wid" id="c-wid-lbl">عرض فضا (سانتی‌متر)</label>
+          <input type="number" id="c-wid" value="323" min="50" max="3000" step="10" />
+        </div>
+      </div>
+
+      <label class="waste-box" id="c-waste-wrap">
+        <input type="checkbox" id="c-waste" checked />
+        <span id="c-waste-lbl">افزودن ۱۰٪ پرت برش و مصالح (توصیه‌شده برای جلوگیری از کسری)</span>
+      </label>
+
+      <div class="addons-list" id="c-addons"></div>
+      <div class="tiers-row" id="c-tiers"></div>
+
+      <div class="result-panel">
+        <div class="summary-badge" id="c-badge">نیاز شما: ۱۴.۲۱ مترمربع ← ۱۰ کارتن (۱۴.۴ مترمربع پوشش)</div>
+        <div class="final-row">
+          <div>
+            <span class="disc-tag" id="c-disc" style="display:none;"></span>
+            <span class="final-label">مبلغ نهایی قابل پرداخت در سبد خرید:</span>
+          </div>
+          <div class="final-price" id="c-price">۴٬۶۰۸٬۰۰۰ تومان</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="modes">
+  <div class="container">
+    <div class="sec-head">
+      <h2>۶ صنف پرفروش ایران، آماده نصب در کمتر از یک دقیقه</h2>
+      <p>دیگر نیازی به کلنجار رفتن با افزونه‌های انگلیسی و فرمول‌های پیچیده نیست؛ صنف فروشگاه را انتخاب کنید تا همه چیز خودکار چیده شود.</p>
+    </div>
+    <div class="modes-grid">
+      <div class="mode-card"><div class="mode-num">۱</div><h3>کارتن و رول خودکار (با پرت)</h3><p>مناسب کاشی، سرامیک، پارکت، لمینت و کاغذ دیواری. مساحت اتاق + ۱۰٪ پرت را می‌گیرد و دقیق به کارتن/رول کامل رُند می‌کند.</p></div>
+      <div class="mode-card"><div class="mode-num">۲</div><h3>مساحت (مترمربع)</h3><p>مناسب پرده، فرش، موکت، شیشه، آینه و چمن مصنوعی با حداقل متراژ قابل محاسبه و خدمات دوخت یا لب‌تراشی.</p></div>
+      <div class="mode-card"><div class="mode-num">۳</div><h3>طول خطی (متری)</h3><p>مناسب پارچه، کابل و سیم، شیلنگ، قرنیز و نوار LED با گام نیم‌متری و تخفیف خرید عمده.</p></div>
+      <div class="mode-card"><div class="mode-num">۴</div><h3>محیط ۲×(طول+عرض)</h3><p>مناسب قاب عکس، قرنیز دور اتاق، نرده و فنس با قابلیت افزودن برش فارسی‌بر کارگاهی.</p></div>
+      <div class="mode-card"><div class="mode-num">۵</div><h3>حجم (مترمکعب)</h3><p>مناسب بتن، شن و ماسه، مخزن، فوم و اسفنج و چوب با ورودی سه‌بعدی طول × عرض × ارتفاع.</p></div>
+      <div class="mode-card"><div class="mode-num">۶</div><h3>وزن (کیلوگرم و گرم)</h3><p>مناسب خشکبار، زعفران، گوشت و پروتئین و ورق فلزی با گام ۲۵۰ گرمی و بسته‌بندی کادویی.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section section-alt" id="screenshots">
+  <div class="container">
+    <div class="sec-head">
+      <h2>تصاویر واقعی از محیط وردپرس و صفحه محصول ووکامرس</h2>
+      <p>بدون هیچ ماکاپ ساختگی — این تصاویر مستقیم از نصب زنده افزونه روی وردپرس و ووکامرس فارسی گرفته شده‌اند.</p>
+    </div>
+    <div class="gallery-grid">
+      <div class="shot-card">
+        <img src="./img/04-frontend-ceramic-calculator.png" alt="محاسبه‌گر کاشی و سرامیک در صفحه محصول" loading="lazy" />
+        <div class="shot-cap">محاسبه‌گر زنده کاشی و سرامیک در صفحه محصول (پرت ۱۰٪ + ۱۰ کارتن + تخفیف پلکانی)</div>
+      </div>
+      <div class="shot-card">
+        <img src="./img/05-frontend-curtain-calculator.png" alt="محاسبه‌گر پرده و شیشه متراژی" loading="lazy" />
+        <div class="shot-cap">محاسبه‌گر مساحت پرده و شیشه با انتخاب دوخت پانچ و محاسبه لحظه‌ای</div>
+      </div>
+      <div class="shot-card">
+        <img src="./img/01-admin-dashboard.png" alt="پیشخوان مدیریت فروش‌ساز متراژ" loading="lazy" />
+        <div class="shot-cap">پیشخوان اختصاصی فروش‌ساز متراژ با آمار محصولات فعال و وضعیت HPOS</div>
+      </div>
+      <div class="shot-card">
+        <img src="./img/02-admin-presets.png" alt="قالب‌های آماده ۶ صنف در پنل مدیریت" loading="lazy" />
+        <div class="shot-cap">قالب‌های آماده تک‌کلیکی برای ۶ صنف پرفروش ایران در پیشخوان وردپرس</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="tech">
+  <div class="container">
+    <div class="specs-box">
+      <h3>مشخصات فنی (برای مدیران فنی و توسعه‌دهندگان)</h3>
+      <div class="specs-grid">
+        <div><strong>حداقل پیش‌نیازها:</strong> PHP 8.0+ • WordPress 6.0+ • WooCommerce 8.0+</div>
+        <div><strong>سازگاری کامل ووکامرس:</strong> HPOS (Custom Order Tables) + Cart &amp; Checkout Blocks</div>
+        <div><strong>امنیت قیمت‌گذاری:</strong> بازمحاسبه ۱۰۰٪ سمت سرور در <code>woocommerce_before_calculate_totals</code></div>
+        <div><strong>موتور فرمول اختصاصی:</strong> پارسر ریاضی Shunting-Yard با صفر <code>eval()</code> و مسدودسازی ورودی مخرب</div>
+        <div><strong>پشتیبانی از محصولات:</strong> محصولات ساده و متغیر (Variable Products) با همگام‌سازی لحظه‌ای قیمت</div>
+        <div><strong>مدیریت انبار:</strong> امکان کسر موجودی بر اساس تعداد کارتن/رول یا متراژ رُند به بالا</div>
+        <div><strong>رُند قیمت ایرانی:</strong> رُند هوشمند به ۱٬۰۰۰ / ۵٬۰۰۰ / ۱۰٬۰۰۰ تومان + شورتکد اختصاصی</div>
+        <div><strong>وابستگی خارجی:</strong> صفر — بدون نیاز به کلید API، اشتراک ماهانه یا سرور واسط</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">فروش‌ساز متراژ نسخه ۱.۰.۰ — افزونه بومی محاسبه‌گر متراژ، کارتن، رول و وزن برای ووکامرس</div>
+</footer>
+
+<script>
+(function () {
+  var PRESETS = {
+    ceramic: {
+      title: 'سرامیک پرسلان سوپرپولیش ۶۰×۱۲۰',
+      unitPill: 'هر کارتن (۱.۴۴ مترمربع): ۴۸۵٬۰۰۰ تومان',
+      mode: 'box_pack',
+      unitPrice: 485000,
+      coverage: 1.44,
+      packLabel: 'کارتن',
+      lenLabel: 'طول فضا (سانتی‌متر)',
+      widLabel: 'عرض فضا (سانتی‌متر)',
+      defLen: 400,
+      defWid: 323,
+      wastePct: 10,
+      minChargeable: 1,
+      tiers: [{ min: 10, disc: 5 }, { min: 30, disc: 10 }, { min: 60, disc: 15 }],
+      addons: [
+        { id: 'adhesive', label: 'چسب کاشی پودری پرسلان', price: 45000, type: 'per_pack', hint: 'به ازای هر کارتن' },
+        { id: 'grout', label: 'پودر بندکشی ضدآب همرنگ', price: 120000, type: 'fixed', hint: 'ثابت' }
+      ]
+    },
+    curtain: {
+      title: 'پرده زبرا دبل‌مکانیزم ترک / شیشه سکوریت',
+      unitPill: 'هر مترمربع: ۷۸۰٬۰۰۰ تومان',
+      mode: 'area',
+      unitPrice: 780000,
+      coverage: 1,
+      packLabel: 'مترمربع',
+      lenLabel: 'عرض پنجره / کار (سانتی‌متر)',
+      widLabel: 'ارتفاع کار (سانتی‌متر)',
+      defLen: 350,
+      defWid: 290,
+      wastePct: 0,
+      minChargeable: 1.5,
+      tiers: [{ min: 10, disc: 8 }, { min: 25, disc: 14 }],
+      addons: [
+        { id: 'sewing', label: 'دوخت پانچ / پلیسه حرفه‌ای', price: 95000, type: 'per_unit', hint: 'به ازای هر مترمربع' },
+        { id: 'rail', label: 'ریل و چوب‌پرده کامل', price: 280000, type: 'fixed', hint: 'ثابت' }
+      ]
+    },
+    wallpaper: {
+      title: 'کاغذ دیواری قابل شستشو (رول ۵ متری)',
+      unitPill: 'هر رول (۵ مترمربع): ۶۹۰٬۰۰۰ تومان',
+      mode: 'box_pack',
+      unitPrice: 690000,
+      coverage: 5.0,
+      packLabel: 'رول',
+      lenLabel: 'عرض دیوار (سانتی‌متر)',
+      widLabel: 'ارتفاع دیوار (سانتی‌متر)',
+      defLen: 500,
+      defWid: 280,
+      wastePct: 10,
+      minChargeable: 1,
+      tiers: [{ min: 5, disc: 6 }, { min: 12, disc: 12 }],
+      addons: [
+        { id: 'install', label: 'اجرای نصب توسط نصاب حرفه‌ای', price: 180000, type: 'per_pack', hint: 'به ازای هر رول' },
+        { id: 'glue', label: 'چسب کاغذ دیواری آلمانی', price: 210000, type: 'fixed', hint: 'ثابت' }
+      ]
+    }
+  };
+
+  var currentKey = 'ceramic';
+  var elTitle = document.getElementById('c-title');
+  var elUnit = document.getElementById('c-unit-pill');
+  var elLenLbl = document.getElementById('c-len-lbl');
+  var elWidLbl = document.getElementById('c-wid-lbl');
+  var elLen = document.getElementById('c-len');
+  var elWid = document.getElementById('c-wid');
+  var elWasteWrap = document.getElementById('c-waste-wrap');
+  var elWaste = document.getElementById('c-waste');
+  var elWasteLbl = document.getElementById('c-waste-lbl');
+  var elAddons = document.getElementById('c-addons');
+  var elTiers = document.getElementById('c-tiers');
+  var elBadge = document.getElementById('c-badge');
+  var elDisc = document.getElementById('c-disc');
+  var elPrice = document.getElementById('c-price');
+
+  function toFa(s) { return String(s).replace(/[0-9]/g, function (d) { return '۰۱۲۳۴۵۶۷۸۹'[Number(d)]; }); }
+  function fmtNum(n, d) { return toFa(Number(n).toFixed(d === undefined ? 2 : d).replace(/\.0+$/, '').replace(/(\.[0-9]*[1-9])0+$/, '$1')); }
+  function fmtToman(n) { return toFa(Math.round(n).toLocaleString('en-US')) + ' تومان'; }
+
+  function renderPreset(key) {
+    currentKey = key;
+    var p = PRESETS[key];
+    elTitle.textContent = p.title;
+    elUnit.textContent = p.unitPill;
+    elLenLbl.textContent = p.lenLabel;
+    elWidLbl.textContent = p.widLabel;
+    elLen.value = p.defLen;
+    elWid.value = p.defWid;
+
+    if (p.wastePct > 0) {
+      elWasteWrap.style.display = 'flex';
+      elWaste.checked = true;
+      elWasteLbl.textContent = 'افزودن ' + toFa(p.wastePct) + '٪ پرت برش و مصالح (توصیه‌شده برای جلوگیری از کسری)';
+    } else {
+      elWasteWrap.style.display = 'none';
+      elWaste.checked = false;
+    }
+
+    elAddons.innerHTML = p.addons.map(function (a) {
+      return '<label class="addon-row"><span><input type="checkbox" class="demo-addon" value="' + a.id + '" style="margin-left:7px;" />' + a.label + '</span><span>+' + fmtToman(a.price) + ' (' + a.hint + ')</span></label>';
+    }).join('');
+
+    elTiers.innerHTML = p.tiers.map(function (t) {
+      return '<span class="tier-chip" data-min="' + t.min + '">از ' + toFa(t.min) + ' ' + p.packLabel + ' ← ' + toFa(t.disc) + '٪ تخفیف</span>';
+    }).join('');
+
+    recalc();
+  }
+
+  function recalc() {
+    var p = PRESETS[currentKey];
+    var lenM = Math.max(0.1, (parseFloat(elLen.value) || 0) / 100);
+    var widM = Math.max(0.1, (parseFloat(elWid.value) || 0) / 100);
+    var area = lenM * widM;
+    var waste = (p.wastePct > 0 && elWaste.checked) ? p.wastePct : 0;
+    var withWaste = area * (1 + waste / 100);
+
+    var packs = 0;
+    var covered = 0;
+    var chargeable = Math.max(withWaste, p.minChargeable);
+    var billQty = chargeable;
+
+    if (p.mode === 'box_pack') {
+      packs = Math.max(1, Math.ceil(withWaste / p.coverage - 1e-9));
+      covered = packs * p.coverage;
+      billQty = packs;
+    }
+
+    var base = billQty * p.unitPrice;
+    var bestDisc = 0;
+    var bestMin = 0;
+    p.tiers.forEach(function (t) {
+      if (billQty >= t.min && t.disc > bestDisc) { bestDisc = t.disc; bestMin = t.min; }
+    });
+
+    elTiers.querySelectorAll('.tier-chip').forEach(function (chip) {
+      chip.classList.toggle('active', bestDisc > 0 && Number(chip.getAttribute('data-min')) === bestMin);
+    });
+
+    var afterDisc = base * (1 - bestDisc / 100);
+    var addonsTotal = 0;
+    elAddons.querySelectorAll('.demo-addon:checked').forEach(function (cb) {
+      var a = p.addons.find(function (x) { return x.id === cb.value; });
+      if (!a) return;
+      if (a.type === 'per_pack') addonsTotal += a.price * packs;
+      else if (a.type === 'per_unit') addonsTotal += a.price * chargeable;
+      else addonsTotal += a.price;
+    });
+
+    var finalPrice = Math.round((afterDisc + addonsTotal) / 1000) * 1000;
+
+    if (p.mode === 'box_pack') {
+      elBadge.textContent = 'نیاز شما: ' + fmtNum(withWaste, 2) + ' مترمربع ← ' + toFa(packs) + ' ' + p.packLabel + ' (' + fmtNum(covered, 2) + ' مترمربع پوشش)';
+    } else {
+      elBadge.textContent = 'مساحت قابل محاسبه: ' + fmtNum(chargeable, 2) + ' مترمربع' + (chargeable > withWaste + 0.001 ? ' (حداقل متراژ)' : '');
+    }
+
+    if (bestDisc > 0) {
+      elDisc.textContent = toFa(bestDisc) + '٪ تخفیف حجمی اعمال شد';
+      elDisc.style.display = 'inline-block';
+    } else {
+      elDisc.style.display = 'none';
+    }
+
+    elPrice.textContent = fmtToman(finalPrice);
+  }
+
+  document.querySelectorAll('.preset-tab').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      document.querySelectorAll('.preset-tab').forEach(function (b) { b.classList.remove('active'); });
+      btn.classList.add('active');
+      renderPreset(btn.getAttribute('data-preset'));
+    });
+  });
+
+  elLen.addEventListener('input', recalc);
+  elWid.addEventListener('input', recalc);
+  elWaste.addEventListener('change', recalc);
+  elAddons.addEventListener('change', recalc);
+
+  renderPreset('ceramic');
+})();
+</script>
+</body>
+</html>
