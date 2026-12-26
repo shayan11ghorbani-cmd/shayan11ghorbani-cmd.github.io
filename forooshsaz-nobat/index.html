@@ -1,0 +1,1038 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>فروش‌ساز نوبت — دموی زنده نوبت‌دهی و رزرو آنلاین شمسی</title>
+<style>
+@font-face {
+  font-family: "Vazirmatn";
+  src: url("./assets/Vazirmatn-Variable.woff2") format("woff2-variations");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+:root {
+  --primary: #0F766E;
+  --primary-dark: #115E59;
+  --primary-soft: #F0FDFA;
+  --accent: #D97706;
+  --bg: #F1F5F9;
+  --card: #FFFFFF;
+  --border: #E2E8F0;
+  --text: #0F172A;
+  --muted: #64748B;
+  --danger: #DC2626;
+  --success: #16A34A;
+}
+* { box-sizing: border-box; }
+html, body {
+  margin: 0; padding: 0;
+  font-family: "Vazirmatn", Tahoma, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Top Studio Bar */
+.topbar {
+  background: linear-gradient(135deg, #0F172A 0%, #134E4A 100%);
+  color: #FFFFFF;
+  padding: 18px 20px;
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  box-shadow: 0 8px 28px rgba(15, 23, 42, 0.16);
+}
+.topbar-inner {
+  max-width: 1180px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+.brand-group { display: flex; align-items: center; gap: 12px; }
+.brand-logo {
+  width: 42px; height: 42px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #14B8A6, #0F766E);
+  display: flex; align-items: center; justify-content: center;
+  font-weight: 900; font-size: 19px; color: #FFFFFF;
+  box-shadow: 0 4px 12px rgba(20, 184, 166, 0.35);
+}
+.brand-title { font-size: 18px; font-weight: 900; line-height: 1.3; }
+.brand-sub { font-size: 12px; color: #CBD5E1; }
+
+.main-tabs {
+  display: flex;
+  background: rgba(255,255,255,0.1);
+  padding: 5px;
+  border-radius: 14px;
+  gap: 6px;
+}
+.main-tab {
+  border: none;
+  background: transparent;
+  color: #E2E8F0;
+  padding: 9px 16px;
+  border-radius: 10px;
+  font-family: inherit;
+  font-size: 13.5px;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  transition: all .15s;
+}
+.main-tab.is-active { background: #FFFFFF; color: #0F172A; box-shadow: 0 4px 12px rgba(0,0,0,0.12); }
+.tab-pill {
+  background: #0F766E; color: #FFFFFF;
+  font-size: 11px; font-weight: 800;
+  padding: 2px 7px; border-radius: 99px;
+}
+.topbar-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+.btn-top {
+  border: 1px solid rgba(255,255,255,0.22);
+  background: rgba(255,255,255,0.1);
+  color: #FFFFFF;
+  padding: 8px 13px;
+  border-radius: 10px;
+  font-family: inherit;
+  font-size: 12.5px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.btn-top.is-warn { background: #F59E0B; border-color: #F59E0B; color: #0F172A; }
+.btn-top:hover { opacity: 0.92; }
+
+/* Container */
+.container { max-width: 1180px; margin: 24px auto 48px; padding: 0 16px; }
+.view-section { display: none; }
+.view-section.is-active { display: block; }
+
+/* Customer View Layout */
+.preset-bar {
+  display: flex; align-items: center; justify-content: space-between;
+  flex-wrap: wrap; gap: 12px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 14px 18px;
+  margin-bottom: 18px;
+}
+.preset-label { font-size: 13px; font-weight: 700; color: var(--muted); }
+.preset-pills { display: flex; gap: 8px; flex-wrap: wrap; }
+.preset-pill {
+  border: 1.5px solid var(--border);
+  background: #FFFFFF;
+  color: var(--text);
+  padding: 7px 14px;
+  border-radius: 99px;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.preset-pill.is-active { border-color: var(--primary); background: var(--primary-soft); color: var(--primary); }
+
+.booking-shell {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 22px;
+  box-shadow: 0 18px 48px rgba(15, 23, 42, 0.06);
+  overflow: hidden;
+  max-width: 920px;
+  margin: 0 auto;
+}
+.booking-hero {
+  background: linear-gradient(135deg, var(--primary) 0%, #0D9488 100%);
+  color: #FFFFFF;
+  padding: 24px 28px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.booking-hero h1 { margin: 0; font-size: 21px; font-weight: 900; }
+.booking-hero p { margin: 4px 0 0; font-size: 13px; opacity: 0.92; }
+.hero-badge {
+  background: rgba(255,255,255,0.18);
+  padding: 6px 12px;
+  border-radius: 99px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.stepper {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  padding: 14px 24px;
+  background: #F8FAFC;
+  border-bottom: 1px solid var(--border);
+}
+.step-item {
+  display: flex; align-items: center; gap: 8px;
+  font-size: 13px; font-weight: 700; color: var(--muted);
+}
+.step-num {
+  width: 26px; height: 26px; border-radius: 50%;
+  background: #E2E8F0; color: #475569;
+  display: inline-flex; align-items: center; justify-content: center;
+  font-size: 12.5px; font-weight: 800; flex-shrink: 0;
+}
+.step-item.is-active { color: var(--primary); }
+.step-item.is-active .step-num, .step-item.is-done .step-num { background: var(--primary); color: #FFFFFF; }
+
+.booking-body { padding: 26px; }
+.step-pane { display: none; }
+.step-pane.is-active { display: block; }
+.pane-heading { margin: 0 0 16px; font-size: 17px; font-weight: 800; }
+
+.cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 14px;
+}
+.choice-card {
+  border: 1.5px solid var(--border);
+  border-radius: 16px;
+  padding: 18px;
+  background: #FFFFFF;
+  cursor: pointer;
+  text-align: right;
+  font-family: inherit;
+  transition: border-color .15s, transform .15s, box-shadow .15s;
+  width: 100%;
+}
+.choice-card:hover {
+  border-color: var(--primary);
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px rgba(15, 118, 110, 0.09);
+}
+.choice-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; margin-bottom: 8px; }
+.choice-title { font-size: 15.5px; font-weight: 800; color: var(--text); }
+.choice-dot { width: 11px; height: 11px; border-radius: 50%; flex-shrink: 0; margin-top: 6px; }
+.choice-desc { font-size: 12.5px; color: var(--muted); margin-bottom: 12px; line-height: 1.6; }
+.choice-foot { display: flex; justify-content: space-between; align-items: center; font-size: 12.5px; color: #475569; border-top: 1px dashed var(--border); padding-top: 10px; }
+.price-val { font-weight: 900; color: var(--primary); font-size: 13.5px; }
+
+/* Calendar + Slots */
+.datetime-grid { display: grid; grid-template-columns: 1.15fr 1fr; gap: 20px; }
+.panel-box {
+  background: #F8FAFC;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 16px;
+}
+.cal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+.cal-head strong { font-size: 15.5px; font-weight: 900; }
+.cal-nav-btn {
+  width: 34px; height: 34px; border-radius: 10px;
+  border: 1px solid var(--border); background: #FFFFFF;
+  cursor: pointer; font-size: 18px; font-weight: 700;
+}
+.cal-weekdays, .cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; text-align: center; }
+.cal-weekdays span { font-size: 12px; font-weight: 800; color: var(--muted); padding: 4px 0; }
+.cal-weekdays .fri { color: var(--danger); }
+.cal-day {
+  height: 40px; border-radius: 10px;
+  border: 1px solid transparent; background: #FFFFFF;
+  font-family: inherit; font-size: 13.5px; font-weight: 700;
+  cursor: pointer; color: var(--text); position: relative;
+}
+.cal-day:hover:not(:disabled) { border-color: var(--primary); }
+.cal-day.is-selected { background: var(--primary); color: #FFFFFF; }
+.cal-day.is-off { background: #FEF2F2; color: var(--danger); }
+.cal-day:disabled { opacity: 0.42; cursor: not-allowed; }
+.cal-legend { display: flex; gap: 14px; font-size: 11.5px; color: var(--muted); margin-top: 12px; }
+
+.slots-head { font-size: 14px; font-weight: 800; margin-bottom: 12px; display: flex; justify-content: space-between; align-items: center; }
+.slots-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 9px; }
+.slot-btn {
+  padding: 11px 6px; border-radius: 11px;
+  border: 1.5px solid var(--border); background: #FFFFFF;
+  font-family: inherit; font-size: 13.5px; font-weight: 800;
+  cursor: pointer; color: var(--text); transition: all .12s;
+}
+.slot-btn:hover { border-color: var(--primary); background: var(--primary-soft); color: var(--primary); }
+
+/* Form & Hold Timer */
+.hold-strip {
+  background: #FEF3C7; color: #92400E;
+  border: 1px solid #FDE68A;
+  padding: 11px 15px; border-radius: 12px;
+  font-size: 13px; font-weight: 800; margin-bottom: 16px;
+}
+.summary-box {
+  background: #F8FAFC; border: 1px solid var(--border);
+  border-radius: 14px; padding: 14px 18px;
+  margin-bottom: 18px; font-size: 13.5px; line-height: 1.9;
+}
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 14px; }
+.field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 14px; }
+.field label { font-size: 13px; font-weight: 700; }
+.field input, .field textarea, .field select {
+  width: 100%; padding: 11px 14px;
+  border: 1.5px solid var(--border); border-radius: 12px;
+  font-family: inherit; font-size: 14px; background: #FFFFFF;
+}
+.field input:focus, .field select:focus { outline: none; border-color: var(--primary); }
+.pay-options { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 16px; }
+.pay-card {
+  border: 1.5px solid var(--border); border-radius: 12px;
+  padding: 12px 14px; cursor: pointer; display: flex; align-items: center; gap: 10px;
+  font-size: 13px; font-weight: 700;
+}
+.pay-card input { accent-color: var(--primary); }
+.error-msg {
+  background: #FEF2F2; color: var(--danger); border: 1px solid #FECACA;
+  padding: 10px 14px; border-radius: 12px; font-size: 13px; font-weight: 700; margin-bottom: 14px;
+}
+.actions-row { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 18px; flex-wrap: wrap; }
+.btn {
+  padding: 11px 20px; border-radius: 12px; border: none;
+  font-family: inherit; font-size: 13.5px; font-weight: 800;
+  cursor: pointer; display: inline-flex; align-items: center; gap: 8px;
+  text-decoration: none;
+}
+.btn-primary { background: var(--primary); color: #FFFFFF; }
+.btn-primary:hover { background: var(--primary-dark); }
+.btn-ghost { background: #E2E8F0; color: var(--text); }
+.btn-danger { background: var(--danger); color: #FFFFFF; }
+.btn-outline { background: #FFFFFF; color: var(--primary); border: 1.5px solid var(--primary); }
+
+/* Confirmation */
+.confirm-card { text-align: center; padding: 12px 6px; }
+.confirm-icon {
+  width: 64px; height: 64px; border-radius: 50%;
+  background: #DCFCE7; color: #16A34A;
+  font-size: 30px; font-weight: 900;
+  display: inline-flex; align-items: center; justify-content: center;
+  margin-bottom: 12px;
+}
+.tracking-chip {
+  display: inline-block; background: #0F172A; color: #FFFFFF;
+  padding: 7px 18px; border-radius: 99px; font-size: 15px; font-weight: 900;
+  letter-spacing: 0.5px; margin: 10px 0 16px;
+}
+
+/* Admin Dashboard */
+.kpi-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 18px; }
+.kpi-box {
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: 16px; padding: 18px;
+}
+.kpi-box span { display: block; font-size: 12.5px; color: var(--muted); font-weight: 700; }
+.kpi-box strong { display: block; font-size: 24px; font-weight: 900; margin-top: 6px; color: var(--text); }
+.admin-card {
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: 18px; padding: 20px;
+}
+.admin-head {
+  display: flex; justify-content: space-between; align-items: center;
+  flex-wrap: wrap; gap: 12px; margin-bottom: 16px;
+}
+.week-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 10px; margin-bottom: 18px; }
+.week-cell {
+  background: #F8FAFC; border: 1px solid var(--border);
+  border-radius: 12px; padding: 10px; text-align: center;
+}
+.week-cell.is-today { background: var(--primary-soft); border-color: var(--primary); }
+.week-cell span { display: block; font-size: 11.5px; color: var(--muted); }
+.week-cell strong { display: block; font-size: 14px; margin-top: 4px; }
+
+.table-wrap { overflow-x: auto; }
+table.data-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+table.data-table th, table.data-table td {
+  padding: 12px 10px; border-bottom: 1px solid var(--border); text-align: right; white-space: nowrap;
+}
+table.data-table th { background: #F8FAFC; color: var(--muted); font-weight: 800; }
+.badge { padding: 4px 10px; border-radius: 99px; font-size: 11.5px; font-weight: 800; }
+.badge-confirmed { background: #DCFCE7; color: #166534; }
+.badge-completed { background: #DBEAFE; color: #1E40AF; }
+.badge-cancelled, .badge-no_show { background: #FEE2E2; color: #991B1B; }
+
+/* Simulated SMS Toast */
+.sms-toast {
+  position: fixed; bottom: 20px; left: 20px;
+  width: 340px; max-width: calc(100vw - 32px);
+  background: #0F172A; color: #FFFFFF;
+  border-radius: 18px; padding: 16px 18px;
+  box-shadow: 0 20px 50px rgba(15, 23, 42, 0.35);
+  z-index: 90; display: none;
+  border-right: 4px solid #14B8A6;
+}
+.sms-toast.is-open { display: block; animation: slideUp .25s ease; }
+.sms-toast-head { display: flex; justify-content: space-between; font-size: 12px; color: #5EEAD4; font-weight: 800; margin-bottom: 6px; }
+.sms-toast-body { font-size: 12.5px; line-height: 1.75; color: #E2E8F0; }
+@keyframes slideUp { from { transform: translateY(18px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+
+/* Modal */
+.modal-backdrop {
+  position: fixed; inset: 0; background: rgba(15, 23, 42, 0.58);
+  display: none; align-items: center; justify-content: center; z-index: 100; padding: 16px;
+}
+.modal-backdrop.is-open { display: flex; }
+.modal-box {
+  background: #FFFFFF; border-radius: 20px; width: 100%; max-width: 540px;
+  padding: 22px; box-shadow: 0 24px 60px rgba(15, 23, 42, 0.3);
+}
+.modal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+.modal-head h3 { margin: 0; font-size: 17px; font-weight: 900; }
+.modal-close { border: none; background: transparent; font-size: 24px; cursor: pointer; color: var(--muted); }
+.race-log { background: #F8FAFC; border: 1px solid var(--border); border-radius: 14px; padding: 14px; font-size: 13px; line-height: 1.9; }
+.race-ok { color: #15803D; font-weight: 800; }
+.race-block { color: #DC2626; font-weight: 800; }
+
+@media (max-width: 780px) {
+  .stepper { grid-template-columns: repeat(2, 1fr); padding: 12px 14px; }
+  .datetime-grid, .form-row, .pay-options { grid-template-columns: 1fr; }
+  .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+  .week-grid { grid-template-columns: repeat(2, 1fr); }
+  .booking-body { padding: 16px; }
+  .topbar { padding: 12px 14px; }
+}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand-group">
+      <div class="brand-logo">ن</div>
+      <div>
+        <div class="brand-title">فروش‌ساز نوبت</div>
+        <div class="brand-sub">دموی زنده نوبت‌دهی و رزرو آنلاین شمسی</div>
+      </div>
+    </div>
+
+    <div class="main-tabs" role="tablist">
+      <button type="button" class="main-tab is-active" data-view="customer">نمای مشتری (رزرو آنلاین)</button>
+      <button type="button" class="main-tab" data-view="admin">پنل مدیریت (تقویم و نوبت‌ها) <span class="tab-pill" id="admin-count-badge">۳</span></button>
+    </div>
+
+    <div class="topbar-actions">
+      <button type="button" class="btn-top is-warn" id="btn-race-demo">تست جلوگیری از رزرو هم‌زمان</button>
+      <button type="button" class="btn-top" id="btn-reset-demo">شروع دوباره دمو</button>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+  <!-- CUSTOMER VIEW -->
+  <section class="view-section is-active" id="view-customer">
+    <div class="preset-bar">
+      <span class="preset-label">نوع کسب‌وکار را برای تست تغییر دهید:</span>
+      <div class="preset-pills">
+        <button type="button" class="preset-pill is-active" data-preset="clinic">کلینیک دندانپزشکی</button>
+        <button type="button" class="preset-pill" data-preset="salon">سالن زیبایی</button>
+        <button type="button" class="preset-pill" data-preset="consulting">دفتر مشاوره</button>
+      </div>
+    </div>
+
+    <div class="booking-shell">
+      <div class="booking-hero">
+        <div>
+          <h1 id="biz-title">کلینیک تخصصی لبخند ایرانیان</h1>
+          <p>انتخاب روز و ساعت خالی در تقویم شمسی — تأیید آنی با پیامک یادآوری</p>
+        </div>
+        <span class="hero-badge">تقویم شمسی دی ۱۴۰۵</span>
+      </div>
+
+      <div class="stepper">
+        <div class="step-item is-active" data-step="1"><span class="step-num">۱</span> انتخاب خدمت</div>
+        <div class="step-item" data-step="2"><span class="step-num">۲</span> ارائه‌دهنده</div>
+        <div class="step-item" data-step="3"><span class="step-num">۳</span> روز و ساعت خالی</div>
+        <div class="step-item" data-step="4"><span class="step-num">۴</span> مشخصات و تأیید</div>
+      </div>
+
+      <div class="booking-body">
+        <div class="step-pane is-active" data-pane="1">
+          <h2 class="pane-heading">کدام خدمت را می‌خواهید رزرو کنید؟</h2>
+          <div class="cards-grid" id="services-grid"></div>
+        </div>
+
+        <div class="step-pane" data-pane="2">
+          <h2 class="pane-heading">ارائه‌دهنده مورد نظرتان را انتخاب کنید</h2>
+          <div class="cards-grid" id="providers-grid"></div>
+          <div class="actions-row"><button type="button" class="btn btn-ghost" onclick="goStep(1)">بازگشت به خدمات</button></div>
+        </div>
+
+        <div class="step-pane" data-pane="3">
+          <h2 class="pane-heading">روز و ساعت خالی را از تقویم شمسی انتخاب کنید</h2>
+          <div class="datetime-grid">
+            <div class="panel-box">
+              <div class="cal-head">
+                <button type="button" class="cal-nav-btn" id="cal-prev">&#8250;</button>
+                <strong id="cal-month-title">دی ۱۴۰۵</strong>
+                <button type="button" class="cal-nav-btn" id="cal-next">&#8249;</button>
+              </div>
+              <div class="cal-weekdays"><span>ش</span><span>ی</span><span>د</span><span>س</span><span>چ</span><span>پ</span><span class="fri">ج</span></div>
+              <div class="cal-grid" id="cal-days"></div>
+              <div class="cal-legend"><span>قرمز: جمعه و تعطیلات رسمی</span><span>سبز: روز انتخاب‌شده</span></div>
+            </div>
+
+            <div class="panel-box">
+              <div class="slots-head">
+                <span>ساعت‌های واقعاً خالی</span>
+                <small id="selected-date-label" style="color:var(--primary)"></small>
+              </div>
+              <div class="slots-grid" id="slots-grid"></div>
+            </div>
+          </div>
+          <div class="actions-row"><button type="button" class="btn btn-ghost" onclick="goStep(2)">مرحله قبل</button></div>
+        </div>
+
+        <div class="step-pane" data-pane="4">
+          <div class="hold-strip" id="hold-strip">ساعت انتخاب‌شده به مدت ۰۵:۰۰ برای شما قفل شد تا شخص دیگری آن را رزرو نکند.</div>
+          <div class="summary-box" id="booking-summary"></div>
+          <form id="customer-form" novalidate>
+            <div class="form-row">
+              <div class="field">
+                <label>نام و نام خانوادگی</label>
+                <input type="text" name="name" required placeholder="مثلاً: مریم رضایی">
+              </div>
+              <div class="field">
+                <label>شماره موبایل (برای پیامک تأیید و یادآوری)</label>
+                <input type="tel" name="phone" dir="ltr" required placeholder="09123456789">
+              </div>
+            </div>
+            <div class="field">
+              <label>توضیحات تکمیلی (اختیاری)</label>
+              <input type="text" name="notes" placeholder="مثلاً: اولین مراجعه">
+            </div>
+            <div class="pay-options">
+              <label class="pay-card"><input type="radio" name="payMode" value="venue" checked> پرداخت در محل</label>
+              <label class="pay-card"><input type="radio" name="payMode" value="online"> پرداخت آنلاین بیعانه (آزمایشی)</label>
+            </div>
+            <div class="error-msg" id="form-error" style="display:none"></div>
+            <div class="actions-row">
+              <button type="button" class="btn btn-ghost" onclick="goStep(3)">تغییر روز و ساعت</button>
+              <button type="submit" class="btn btn-primary">تأیید و ثبت نهایی نوبت</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="step-pane" data-pane="5">
+          <div class="confirm-card" id="confirm-card"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ADMIN VIEW -->
+  <section class="view-section" id="view-admin">
+    <div class="kpi-grid">
+      <div class="kpi-box"><span>نوبت‌های امروز (۵ دی)</span><strong id="kpi-today">۰</strong></div>
+      <div class="kpi-box"><span>کل نوبت‌های فعال</span><strong id="kpi-active">۰</strong></div>
+      <div class="kpi-box"><span>مجموع بیعانه آنلاین</span><strong id="kpi-deposit">۰ تومان</strong></div>
+      <div class="kpi-box"><span>نرخ لغو / نیامده</span><strong id="kpi-cancel">۰٪</strong></div>
+    </div>
+
+    <div class="admin-card">
+      <div class="admin-head">
+        <div>
+          <h2 style="margin:0;font-size:18px;font-weight:900;">تقویم هفتگی و فهرست زنده نوبت‌ها</h2>
+          <small style="color:var(--muted)">هر نوبتی که در نمای مشتری ثبت شود، همان لحظه در این جدول ظاهر می‌شود.</small>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <select id="admin-status-filter" style="padding:9px 12px;border-radius:10px;border:1px solid var(--border);font-family:inherit;">
+            <option value="">همه وضعیت‌ها</option>
+            <option value="confirmed">تأییدشده</option>
+            <option value="completed">انجام‌شده</option>
+            <option value="cancelled">لغوشده</option>
+            <option value="no_show">نیامده</option>
+          </select>
+          <button type="button" class="btn btn-primary" id="btn-open-manual">+ ثبت نوبت تلفنی</button>
+          <button type="button" class="btn btn-outline" id="btn-export-csv">خروجی اکسل فارسی (CSV)</button>
+        </div>
+      </div>
+
+      <div class="week-grid" id="admin-week-grid"></div>
+
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>کد پیگیری</th>
+              <th>تاریخ و ساعت شمسی</th>
+              <th>مشتری و موبایل</th>
+              <th>خدمت / ارائه‌دهنده</th>
+              <th>نحوه ثبت</th>
+              <th>وضعیت</th>
+              <th>تغییر وضعیت</th>
+            </tr>
+          </thead>
+          <tbody id="admin-bookings-body"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- Simulated Persian SMS Toast -->
+<div class="sms-toast" id="sms-toast">
+  <div class="sms-toast-head">
+    <span>پیامک شبیه‌سازی‌شده (کاوه‌نگار / فرازاس‌ام‌اس)</span>
+    <span style="cursor:pointer" onclick="document.getElementById('sms-toast').classList.remove('is-open')">×</span>
+  </div>
+  <div class="sms-toast-body" id="sms-toast-body"></div>
+</div>
+
+<!-- Manual Phone Booking Modal -->
+<div class="modal-backdrop" id="manual-modal">
+  <div class="modal-box">
+    <div class="modal-head">
+      <h3>ثبت سریع نوبت تلفنی (با بررسی خودکار تداخل)</h3>
+      <button type="button" class="modal-close" onclick="closeModal('manual-modal')">&times;</button>
+    </div>
+    <form id="manual-form">
+      <div class="form-row">
+        <div class="field"><label>خدمت</label><select name="serviceId" id="m-service"></select></div>
+        <div class="field"><label>ارائه‌دهنده</label><select name="providerId" id="m-provider"></select></div>
+      </div>
+      <div class="form-row">
+        <div class="field"><label>تاریخ شمسی</label><select name="jDate" id="m-date"></select></div>
+        <div class="field"><label>ساعت شروع</label><select name="time" id="m-time"></select></div>
+      </div>
+      <div class="form-row">
+        <div class="field"><label>نام مشتری</label><input type="text" name="name" required placeholder="مثلاً: رضا حسینی"></div>
+        <div class="field"><label>موبایل</label><input type="tel" name="phone" dir="ltr" required placeholder="09120001122"></div>
+      </div>
+      <div class="error-msg" id="manual-error" style="display:none"></div>
+      <div class="actions-row">
+        <button type="button" class="btn btn-ghost" onclick="closeModal('manual-modal')">انصراف</button>
+        <button type="submit" class="btn btn-primary">ثبت نوبت تلفنی</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- Anti-Double-Booking Scenario Modal -->
+<div class="modal-backdrop" id="race-modal">
+  <div class="modal-box">
+    <div class="modal-head">
+      <h3>تست زنده: دو نفر، یک ساعت (جلوگیری از رزرو هم‌زمان)</h3>
+      <button type="button" class="modal-close" onclick="closeModal('race-modal')">&times;</button>
+    </div>
+    <p style="font-size:13px;color:var(--muted);margin-top:0;">در این شبیه‌سازی، دو مشتری هم‌زمان در یک ثانیه درخواست رزرو <strong>یکشنبه ۶ دی ۱۴۰۵ ساعت ۱۰:۰۰</strong> را برای دکتر سارا احمدی می‌فرستند:</p>
+    <div class="race-log" id="race-log"></div>
+    <div class="actions-row">
+      <button type="button" class="btn btn-primary" onclick="closeModal('race-modal')">متوجه شدم</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const faDigits = (s) => String(s).replace(/[0-9]/g, (d) => "۰۱۲۳۴۵۶۷۸۹"[d]);
+const fmtToman = (n) => Number(n) > 0 ? faDigits(Number(n).toLocaleString("en-US")) + " تومان" : "رایگان";
+
+const PRESETS = {
+  clinic: {
+    bizName: "کلینیک تخصصی لبخند ایرانیان",
+    services: [
+      { id: "c1", name: "ویزیت و معاینه تخصصی", desc: "بررسی کامل دندان‌ها و ارائه طرح درمان دقیق", duration: 30, buffer: 10, price: 350000, deposit: 100000, color: "#0F766E" },
+      { id: "c2", name: "جرم‌گیری و بروساژ کامل", desc: "پاکسازی عمقی با دستگاه اولتراسونیک", duration: 45, buffer: 15, price: 950000, deposit: 200000, color: "#0284C7" },
+      { id: "c3", name: "مشاوره ایمپلنت و لمینت", desc: "بررسی عکس OPG و برآورد هزینه درمان", duration: 30, buffer: 10, price: 0, deposit: 0, color: "#7C3AED" }
+    ],
+    providers: [
+      { id: "p1", name: "دکتر سارا احمدی", title: "جراح و دندانپزشک زیبایی" },
+      { id: "p2", name: "دکتر امیرحسین رضایی", title: "متخصص درمان ریشه و ایمپلنت" }
+    ]
+  },
+  salon: {
+    bizName: "سالن زیبایی و مراقبت موی نگار",
+    services: [
+      { id: "s1", name: "کوتاهی و براشینگ حرفه‌ای", desc: "طراحی مدل متناسب با فرم صورت", duration: 45, buffer: 10, price: 480000, deposit: 100000, color: "#DB2777" },
+      { id: "s2", name: "رنگ و لایت تخصصی", desc: "با مواد بدون آمونیاک و مراقبت اولاپلکس", duration: 90, buffer: 15, price: 2400000, deposit: 500000, color: "#9333EA" },
+      { id: "s3", name: "کاشت و طراحی ناخن", desc: "مانیکور روسی و ژلیش با ماندگاری بالا", duration: 60, buffer: 10, price: 650000, deposit: 150000, color: "#EA580C" }
+    ],
+    providers: [
+      { id: "sp1", name: "نیلوفر کریمی", title: "متخصص رنگ و لایت" },
+      { id: "sp2", name: "مهسا نادری", title: "ناخن‌کار حرفه‌ای" }
+    ]
+  },
+  consulting: {
+    bizName: "مرکز مشاوره کسب‌وکار و روانشناسی راد",
+    services: [
+      { id: "m1", name: "جلسه مشاوره فردی (حضوری/آنلاین)", desc: "۴۵ دقیقه گفت‌وگوی خصوصی و راهکار عملی", duration: 45, buffer: 15, price: 600000, deposit: 200000, color: "#0F766E" },
+      { id: "m2", name: "مشاوره مالیاتی و قراردادها", desc: "بررسی پرونده و تنظیم برنامه عملیاتی", duration: 60, buffer: 15, price: 1200000, deposit: 300000, color: "#1D4ED8" }
+    ],
+    providers: [
+      { id: "mp1", name: "دکتر مهدی شریفی", title: "مشاور ارشد کسب‌وکار" },
+      { id: "mp2", name: "دکتر الهام فرهادی", title: "روانشناس بالینی" }
+    ]
+  }
+};
+
+// Accurate 1405 Dey (starts Tue 2026-12-22, 30 days) & Bahman (starts Thu 2027-01-21, 30 days)
+const SHAMSI_MONTHS = [
+  { key: "1405-10", title: "دی ۱۴۰۵", startCol: 3, days: 30, holidays: { 13: "ولادت حضرت علی (ع)" }, minDay: 5 },
+  { key: "1405-11", title: "بهمن ۱۴۰۵", startCol: 5, days: 30, holidays: { 22: "پیروزی انقلاب اسلامی" }, minDay: 1 }
+];
+const ALL_SLOTS = ["09:00", "09:45", "10:30", "11:15", "12:00", "14:00", "14:45", "15:30", "16:15", "17:00"];
+
+const DEFAULT_BOOKINGS = [
+  { id: "b1", code: "FSN-1405-8412", jDate: "1405/10/05", time: "10:30", serviceName: "ویزیت و معاینه تخصصی", providerId: "p1", providerName: "دکتر سارا احمدی", name: "نگار محمدی", phone: "09123451122", status: "confirmed", source: "online", deposit: 100000, paid: true },
+  { id: "b2", code: "FSN-1405-8419", jDate: "1405/10/05", time: "14:00", serviceName: "جرم‌گیری و بروساژ کامل", providerId: "p2", providerName: "دکتر امیرحسین رضایی", name: "حامد کریمی", phone: "09357778899", status: "completed", source: "manual", deposit: 0, paid: false },
+  { id: "b3", code: "FSN-1405-8425", jDate: "1405/10/06", time: "09:45", serviceName: "ویزیت و معاینه تخصصی", providerId: "p1", providerName: "دکتر سارا احمدی", name: "سعید نادری", phone: "09191112233", status: "confirmed", source: "online", deposit: 100000, paid: true }
+];
+
+let bookings = JSON.parse(localStorage.getItem("fsn_demo_bookings") || "null") || structuredClone(DEFAULT_BOOKINGS);
+let currentPresetKey = "clinic";
+let state = { step: 1, service: null, provider: null, monthIdx: 0, jDate: "1405/10/06", slot: "", holdSec: 300, holdInt: null };
+
+function saveBookings() {
+  localStorage.setItem("fsn_demo_bookings", JSON.stringify(bookings));
+  document.getElementById("admin-count-badge").textContent = faDigits(bookings.length);
+  renderAdmin();
+}
+
+function goStep(n) {
+  state.step = n;
+  document.querySelectorAll(".step-pane").forEach((el) => el.classList.toggle("is-active", Number(el.dataset.pane) === n));
+  document.querySelectorAll(".step-item").forEach((el) => {
+    const s = Number(el.dataset.step);
+    el.classList.toggle("is-active", s === n);
+    el.classList.toggle("is-done", s < n);
+  });
+}
+
+function renderPreset() {
+  const p = PRESETS[currentPresetKey];
+  document.getElementById("biz-title").textContent = p.bizName;
+  const sg = document.getElementById("services-grid");
+  sg.innerHTML = "";
+  p.services.forEach((s) => {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "choice-card";
+    btn.innerHTML =
+      '<div class="choice-top"><span class="choice-title">' + s.name + '</span><span class="choice-dot" style="background:' + s.color + '"></span></div>' +
+      '<div class="choice-desc">' + s.desc + '</div>' +
+      '<div class="choice-foot"><span>مدت: ' + faDigits(s.duration) + ' دقیقه</span><span class="price-val">' + fmtToman(s.price) + '</span></div>';
+    btn.onclick = () => { state.service = s; renderProviders(); goStep(2); };
+    sg.appendChild(btn);
+  });
+  populateManualSelects();
+}
+
+function renderProviders() {
+  const p = PRESETS[currentPresetKey];
+  const pg = document.getElementById("providers-grid");
+  pg.innerHTML = "";
+  const anyBtn = document.createElement("button");
+  anyBtn.type = "button";
+  anyBtn.className = "choice-card";
+  anyBtn.innerHTML = '<div class="choice-title">اولین وقت خالی (پیشنهادی)</div><div class="choice-desc">سریع‌ترین زمان آزاد بین همه ارائه‌دهندگان</div>';
+  anyBtn.onclick = () => { state.provider = p.providers[0]; goStep(3); renderCalendar(); };
+  pg.appendChild(anyBtn);
+
+  p.providers.forEach((pr) => {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "choice-card";
+    btn.innerHTML = '<div class="choice-title">' + pr.name + '</div><div class="choice-desc">' + pr.title + '</div>';
+    btn.onclick = () => { state.provider = pr; goStep(3); renderCalendar(); };
+    pg.appendChild(btn);
+  });
+}
+
+function renderCalendar() {
+  const m = SHAMSI_MONTHS[state.monthIdx];
+  document.getElementById("cal-month-title").textContent = m.title;
+  const grid = document.getElementById("cal-days");
+  grid.innerHTML = "";
+  for (let i = 0; i < m.startCol; i++) grid.appendChild(document.createElement("span"));
+
+  for (let d = 1; d <= m.days; d++) {
+    const col = (m.startCol + d - 1) % 7;
+    const isFri = col === 6;
+    const hol = m.holidays[d] || "";
+    const jDate = m.key.replace("-", "/") + "/" + String(d).padStart(2, "0");
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "cal-day";
+    if (isFri || hol) btn.classList.add("is-off");
+    if (jDate === state.jDate) btn.classList.add("is-selected");
+    if (hol) btn.title = hol;
+    btn.textContent = faDigits(d);
+    if (d < m.minDay || isFri || hol) {
+      btn.disabled = true;
+    } else {
+      btn.onclick = () => { state.jDate = jDate; renderCalendar(); renderSlots(); };
+    }
+    grid.appendChild(btn);
+  }
+  renderSlots();
+}
+
+function renderSlots() {
+  document.getElementById("selected-date-label").textContent = faDigits(state.jDate);
+  const sg = document.getElementById("slots-grid");
+  sg.innerHTML = "";
+  const taken = new Set(bookings.filter((b) => b.jDate === state.jDate && b.providerId === state.provider.id && b.status !== "cancelled").map((b) => b.time));
+  const free = ALL_SLOTS.filter((t) => !taken.has(t));
+  if (!free.length) {
+    sg.innerHTML = '<p style="grid-column:1/-1;color:var(--muted);font-size:13px;">برای این روز ساعت خالی باقی نمانده است.</p>';
+    return;
+  }
+  free.forEach((t) => {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "slot-btn";
+    btn.textContent = faDigits(t);
+    btn.onclick = () => { state.slot = t; openStep4(); };
+    sg.appendChild(btn);
+  });
+}
+
+function openStep4() {
+  document.getElementById("booking-summary").innerHTML =
+    "<strong>خدمت:</strong> " + state.service.name + " (" + faDigits(state.service.duration) + " دقیقه) &nbsp;|&nbsp; " +
+    "<strong>ارائه‌دهنده:</strong> " + state.provider.name + "<br>" +
+    "<strong>تاریخ شمسی:</strong> " + faDigits(state.jDate) + " &nbsp;|&nbsp; <strong>ساعت:</strong> " + faDigits(state.slot) +
+    " &nbsp;|&nbsp; <strong>مبلغ:</strong> " + fmtToman(state.service.price) +
+    (state.service.deposit > 0 ? " (بیعانه: " + fmtToman(state.service.deposit) + ")" : "");
+  clearInterval(state.holdInt);
+  let left = 300;
+  const el = document.getElementById("hold-strip");
+  const tick = () => {
+    const mm = String(Math.floor(left / 60)).padStart(2, "0");
+    const ss = String(left % 60).padStart(2, "0");
+    el.textContent = "ساعت " + faDigits(state.slot) + " برای شما قفل شد — زمان باقی‌مانده تکمیل فرم: " + faDigits(mm + ":" + ss);
+    if (left > 0) left--;
+  };
+  tick();
+  state.holdInt = setInterval(tick, 1000);
+  goStep(4);
+}
+
+function showSmsToast(text) {
+  document.getElementById("sms-toast-body").textContent = text;
+  const el = document.getElementById("sms-toast");
+  el.classList.add("is-open");
+  setTimeout(() => el.classList.remove("is-open"), 9000);
+}
+
+function downloadIcs(b) {
+  const ics = [
+    "BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//ForooshSaz//Nobat 1.0//FA", "BEGIN:VEVENT",
+    "UID:" + b.code + "@forooshsaz-nobat",
+    "DTSTART:20261227T070000Z", "DTEND:20261227T073000Z",
+    "SUMMARY:" + b.serviceName + " - " + PRESETS[currentPresetKey].bizName,
+    "DESCRIPTION:کد پیگیری " + b.code + " - تاریخ شمسی " + b.jDate + " ساعت " + b.time,
+    "END:VEVENT", "END:VCALENDAR"
+  ].join("
+");
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([ics], { type: "text/calendar;charset=utf-8" }));
+  a.download = "nobat-" + b.code + ".ics";
+  a.click();
+}
+
+document.getElementById("customer-form").addEventListener("submit", (e) => {
+  e.preventDefault();
+  const fd = new FormData(e.target);
+  const name = String(fd.get("name") || "").trim();
+  const phone = String(fd.get("phone") || "").replace(/[۰-۹]/g, (d) => "۰۱۲۳۴۵۶۷۸۹".indexOf(d)).replace(/[^0-9]/g, "");
+  const payMode = String(fd.get("payMode") || "venue");
+  const err = document.getElementById("form-error");
+  if (!name) { err.textContent = "لطفاً نام و نام خانوادگی خود را وارد کنید."; err.style.display = "block"; return; }
+  if (!/^09d{9}$/.test(phone)) { err.textContent = "شماره موبایل معتبر نیست (مثال: 09123456789)."; err.style.display = "block"; return; }
+  if (bookings.some((b) => b.jDate === state.jDate && b.time === state.slot && b.providerId === state.provider.id && b.status !== "cancelled")) {
+    err.textContent = "این ساعت همین الان توسط شخص دیگری رزرو شد. لطفاً ساعت دیگری انتخاب کنید."; err.style.display = "block"; return;
+  }
+  err.style.display = "none";
+  clearInterval(state.holdInt);
+
+  const code = "FSN-1405-" + Math.floor(1000 + Math.random() * 8999);
+  const booking = {
+    id: "b_" + Date.now(),
+    code,
+    jDate: state.jDate,
+    time: state.slot,
+    serviceName: state.service.name,
+    providerId: state.provider.id,
+    providerName: state.provider.name,
+    name, phone,
+    status: "confirmed",
+    source: "online",
+    deposit: payMode === "online" ? (state.service.deposit || state.service.price) : 0,
+    paid: payMode === "online"
+  };
+  bookings.unshift(booking);
+  saveBookings();
+
+  showSmsToast(PRESETS[currentPresetKey].bizName + ": " + name + " عزیز، نوبت " + booking.serviceName + " برای " + faDigits(booking.jDate) + " ساعت " + faDigits(booking.time) + " ثبت شد. کد پیگیری: " + code);
+
+  const cc = document.getElementById("confirm-card");
+  cc.innerHTML =
+    '<div class="confirm-icon">✓</div>' +
+    '<h2 style="margin:0;font-weight:900;">نوبت شما با موفقیت ثبت شد!</h2>' +
+    '<div class="tracking-chip">' + code + '</div>' +
+    '<p style="color:var(--muted);font-size:13.5px;">' + booking.serviceName + ' با ' + booking.providerName + ' — <strong>' + faDigits(booking.jDate) + ' ساعت ' + faDigits(booking.time) + '</strong></p>' +
+    '<p style="font-size:12.5px;color:var(--primary);font-weight:700;">این نوبت همین الان در تب «پنل مدیریت» نیز ثبت شد.</p>' +
+    '<div class="actions-row" style="justify-content:center;">' +
+    '<button type="button" class="btn btn-primary" id="btn-dl-ics">افزودن به تقویم گوشی (.ics)</button>' +
+    '<button type="button" class="btn btn-danger" id="btn-cancel-this">لغو نوبت توسط مشتری</button>' +
+    '<button type="button" class="btn btn-ghost" onclick="goStep(1)">رزرو نوبت جدید</button>' +
+    '</div>';
+  document.getElementById("btn-dl-ics").onclick = () => downloadIcs(booking);
+  document.getElementById("btn-cancel-this").onclick = () => {
+    booking.status = "cancelled";
+    saveBookings();
+    showSmsToast("نوبت " + booking.code + " توسط مشتری لغو شد و ساعت " + faDigits(booking.time) + " دوباره آزاد شد.");
+    goStep(1);
+  };
+  e.target.reset();
+  goStep(5);
+});
+
+/* Admin rendering */
+function renderAdmin() {
+  const statusMap = { confirmed: "تأییدشده", completed: "انجام‌شده", cancelled: "لغوشده", no_show: "نیامده" };
+  const filter = document.getElementById("admin-status-filter").value;
+  const todayCnt = bookings.filter((b) => b.jDate === "1405/10/05" && b.status !== "cancelled").length;
+  const activeCnt = bookings.filter((b) => b.status === "confirmed" || b.status === "completed").length;
+  const depSum = bookings.filter((b) => b.paid).reduce((a, b) => a + Number(b.deposit || 0), 0);
+  const cancCnt = bookings.filter((b) => b.status === "cancelled" || b.status === "no_show").length;
+  const rate = bookings.length ? Math.round((cancCnt / bookings.length) * 100) : 0;
+
+  document.getElementById("kpi-today").textContent = faDigits(todayCnt);
+  document.getElementById("kpi-active").textContent = faDigits(activeCnt);
+  document.getElementById("kpi-deposit").textContent = fmtToman(depSum);
+  document.getElementById("kpi-cancel").textContent = faDigits(rate) + "٪";
+
+  const weekEl = document.getElementById("admin-week-grid");
+  weekEl.innerHTML = "";
+  const weekDays = [
+    ["شنبه ۵ دی", "1405/10/05"], ["یکشنبه ۶ دی", "1405/10/06"], ["دوشنبه ۷ دی", "1405/10/07"],
+    ["سه‌شنبه ۸ دی", "1405/10/08"], ["چهارشنبه ۹ دی", "1405/10/09"], ["پنجشنبه ۱۰ دی", "1405/10/10"], ["جمعه ۱۱ دی", "1405/10/11"]
+  ];
+  weekDays.forEach(([lbl, dt], idx) => {
+    const cnt = bookings.filter((b) => b.jDate === dt && b.status !== "cancelled").length;
+    const div = document.createElement("div");
+    div.className = "week-cell" + (idx === 0 ? " is-today" : "");
+    div.innerHTML = "<span>" + lbl + "</span><strong>" + faDigits(cnt) + " نوبت</strong>";
+    weekEl.appendChild(div);
+  });
+
+  const tbody = document.getElementById("admin-bookings-body");
+  tbody.innerHTML = "";
+  bookings.filter((b) => !filter || b.status === filter).forEach((b) => {
+    const tr = document.createElement("tr");
+    tr.innerHTML =
+      "<td><code>" + b.code + "</code></td>" +
+      "<td><strong>" + faDigits(b.jDate) + "</strong> — ساعت " + faDigits(b.time) + "</td>" +
+      "<td>" + b.name + "<br><small dir='ltr' style='color:var(--muted)'>" + b.phone + "</small></td>" +
+      "<td>" + b.serviceName + "<br><small style='color:var(--muted)'>" + b.providerName + "</small></td>" +
+      "<td>" + (b.source === "manual" ? "تلفنی / دستی" : "آنلاین") + "</td>" +
+      '<td><span class="badge badge-' + b.status + '">' + (statusMap[b.status] || b.status) + "</span></td>" +
+      '<td><select data-bid="' + b.id + '" style="padding:5px 8px;border-radius:8px;border:1px solid var(--border);font-family:inherit;">' +
+      ["confirmed", "completed", "cancelled", "no_show"].map((st) => '<option value="' + st + '"' + (b.status === st ? " selected" : "") + ">" + statusMap[st] + "</option>").join("") +
+      "</select></td>";
+    tr.querySelector("select").onchange = (ev) => { b.status = ev.target.value; saveBookings(); };
+    tbody.appendChild(tr);
+  });
+}
+
+function populateManualSelects() {
+  const p = PRESETS[currentPresetKey];
+  document.getElementById("m-service").innerHTML = p.services.map((s) => '<option value="' + s.id + '">' + s.name + "</option>").join("");
+  document.getElementById("m-provider").innerHTML = p.providers.map((pr) => '<option value="' + pr.id + '">' + pr.name + "</option>").join("");
+  document.getElementById("m-date").innerHTML = ["1405/10/05", "1405/10/06", "1405/10/07", "1405/10/08", "1405/10/09"].map((d) => '<option value="' + d + '">' + faDigits(d) + "</option>").join("");
+  document.getElementById("m-time").innerHTML = ALL_SLOTS.map((t) => '<option value="' + t + '">' + faDigits(t) + "</option>").join("");
+}
+
+function openModal(id) { document.getElementById(id).classList.add("is-open"); }
+function closeModal(id) { document.getElementById(id).classList.remove("is-open"); }
+
+document.getElementById("btn-open-manual").onclick = () => { document.getElementById("manual-error").style.display = "none"; openModal("manual-modal"); };
+document.getElementById("manual-form").onsubmit = (e) => {
+  e.preventDefault();
+  const fd = new FormData(e.target);
+  const p = PRESETS[currentPresetKey];
+  const svc = p.services.find((s) => s.id === fd.get("serviceId")) || p.services[0];
+  const pr = p.providers.find((x) => x.id === fd.get("providerId")) || p.providers[0];
+  const jDate = String(fd.get("jDate"));
+  const time = String(fd.get("time"));
+  const err = document.getElementById("manual-error");
+  if (bookings.some((b) => b.jDate === jDate && b.time === time && b.providerId === pr.id && b.status !== "cancelled")) {
+    err.textContent = "تداخل زمانی! این ساعت برای " + pr.name + " قبلاً رزرو شده است."; err.style.display = "block"; return;
+  }
+  bookings.unshift({
+    id: "m_" + Date.now(), code: "FSN-1405-" + Math.floor(1000 + Math.random() * 8999),
+    jDate, time, serviceName: svc.name, providerId: pr.id, providerName: pr.name,
+    name: String(fd.get("name")), phone: String(fd.get("phone")),
+    status: "confirmed", source: "manual", deposit: 0, paid: false
+  });
+  saveBookings();
+  closeModal("manual-modal");
+  e.target.reset();
+};
+
+document.getElementById("btn-export-csv").onclick = () => {
+  const rows = [["کد پیگیری", "تاریخ شمسی", "ساعت", "مشتری", "موبایل", "خدمت", "ارائه‌دهنده", "وضعیت"]]
+    .concat(bookings.map((b) => [b.code, b.jDate, b.time, b.name, b.phone, b.serviceName, b.providerName, b.status]));
+  const csv = "﻿" + rows.map((r) => r.map((c) => '"' + String(c).replace(/"/g, '""') + '"').join(",")).join("
+");
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv;charset=utf-8" }));
+  a.download = "forooshsaz-nobat-bookings.csv";
+  a.click();
+};
+
+document.getElementById("btn-race-demo").onclick = () => {
+  const log = document.getElementById("race-log");
+  log.innerHTML =
+    '<div><strong>۱.</strong> مشتری اول (زهرا امینی) و مشتری دوم (امیر تهرانی) هم‌زمان ساعت <strong>۱۰:۰۰ یکشنبه ۶ دی ۱۴۰۵</strong> را می‌زنند...</div>' +
+    '<div class="race-ok">✓ قفل سرور (MySQL GET_LOCK) درخواست مشتری اول را ثبت کرد — کد پیگیری: FSN-1405-9104</div>' +
+    '<div class="race-block">✕ درخواست مشتری دوم بلافاصله رد شد: «متأسفانه این ساعت همین الان توسط شخص دیگری رزرو شد. لطفاً ساعت دیگری انتخاب کنید.»</div>' +
+    '<div style="color:var(--muted);margin-top:6px;">نتیجه: هیچ‌وقت دو مشتری روی یک ساعت نمی‌افتند و تداخل صفر است.</div>';
+  openModal("race-modal");
+};
+
+document.getElementById("btn-reset-demo").onclick = () => {
+  bookings = structuredClone(DEFAULT_BOOKINGS);
+  saveBookings();
+  goStep(1);
+  renderPreset();
+  showSmsToast("دمو به حالت اولیه بازنشانی شد.");
+};
+
+document.querySelectorAll(".main-tab").forEach((t) => {
+  t.onclick = () => {
+    document.querySelectorAll(".main-tab").forEach((x) => x.classList.remove("is-active"));
+    t.classList.add("is-active");
+    document.querySelectorAll(".view-section").forEach((v) => v.classList.remove("is-active"));
+    document.getElementById("view-" + t.dataset.view).classList.add("is-active");
+    if (t.dataset.view === "admin") renderAdmin();
+  };
+});
+
+document.querySelectorAll(".preset-pill").forEach((pill) => {
+  pill.onclick = () => {
+    document.querySelectorAll(".preset-pill").forEach((x) => x.classList.remove("is-active"));
+    pill.classList.add("is-active");
+    currentPresetKey = pill.dataset.preset;
+    goStep(1);
+    renderPreset();
+  };
+});
+
+document.getElementById("cal-prev").onclick = () => { state.monthIdx = Math.max(0, state.monthIdx - 1); renderCalendar(); };
+document.getElementById("cal-next").onclick = () => { state.monthIdx = Math.min(SHAMSI_MONTHS.length - 1, state.monthIdx + 1); renderCalendar(); };
+document.getElementById("admin-status-filter").onchange = renderAdmin;
+
+renderPreset();
+saveBookings();
+</script>
+</body>
+</html>
