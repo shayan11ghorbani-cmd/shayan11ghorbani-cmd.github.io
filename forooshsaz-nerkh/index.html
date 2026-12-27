@@ -199,6 +199,88 @@
       .hero-grid, .calc-panel.active { grid-template-columns: 1fr; }
       .inputs-grid { grid-template-columns: 1fr; }
     }
+  
+    /* Comparison Table */
+    .comp-wrap {
+      overflow-x: auto;
+      border-radius: 18px;
+      border: 1px solid rgba(212, 175, 55, 0.32);
+      background: var(--navy-2);
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.32);
+    }
+    .comp-table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 640px;
+    }
+    .comp-table th, .comp-table td {
+      padding: 15px 18px;
+      text-align: right;
+      border-bottom: 1px solid var(--border);
+      font-size: 14px;
+    }
+    .comp-table thead th {
+      background: rgba(212, 175, 55, 0.12);
+      color: var(--gold-soft);
+      font-weight: 800;
+      font-size: 14.5px;
+    }
+    .comp-table tbody tr:last-child td { border-bottom: none; }
+    .comp-table tbody tr:hover { background: rgba(255, 255, 255, 0.025); }
+    .comp-yes { color: #6ee7b7; font-weight: 700; }
+    .comp-no { color: #fca5a5; }
+
+    /* FAQ Section */
+    .faq-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+    details.faq-item {
+      background: var(--navy-2);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px 20px;
+      transition: border-color .15s ease;
+    }
+    details.faq-item[open] { border-color: rgba(212, 175, 55, 0.5); }
+    details.faq-item summary {
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      font-weight: 800;
+      font-size: 15px;
+      color: #fff;
+    }
+    details.faq-item summary::-webkit-details-marker { display: none; }
+    details.faq-item summary::after {
+      content: '+';
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: rgba(212, 175, 55, 0.15);
+      color: var(--gold-soft);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      flex-shrink: 0;
+    }
+    details.faq-item[open] summary::after { content: '−'; }
+    details.faq-item p {
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      color: #cbd5e1;
+      font-size: 14px;
+      line-height: 1.9;
+    }
+
   </style>
 </head>
 <body>
@@ -427,6 +509,95 @@
         </div>
       </div>
     </section>
+
+    <section id="comparison">
+      <div class="container">
+        <div class="sec-head">
+          <h2>مقایسه <span>نرخینو</span> با آپدیت دستی قیمت‌ها</h2>
+          <p>ببینید چرا استفاده از سیستم قیمت‌گذاری خودکار و ایمن نرخینو در زمان، دقت و حفظ سود فروشگاه تفاوت چشمگیری ایجاد می‌کند.</p>
+        </div>
+        <div class="comp-wrap">
+          <table class="comp-table">
+            <thead>
+              <tr>
+                <th style="width:28%">معیار مقایسه</th>
+                <th style="width:38%">افزونه نرخینو (خودکار و ایمن)</th>
+                <th style="width:34%">آپدیت دستی / روش‌های سنتی</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>زمان تغییر قیمت کل فروشگاه</td>
+                <td class="comp-yes">✓ چند ثانیه با یک کلیک یا زمان‌بندی خودکار</td>
+                <td class="comp-no">✕ چند ساعت ویرایش خسته‌کننده در هر نوسان</td>
+              </tr>
+              <tr>
+                <td>محافظت در برابر خطای نرخ صفر یا پرت</td>
+                <td class="comp-yes">✓ مدار محافظ خودکار (Circuit Breaker) + حفظ نرخ سالم</td>
+                <td class="comp-no">✕ ریسک بالای خطای تایپی و فروش با قیمت اشتباه</td>
+              </tr>
+              <tr>
+                <td>محاسبه قانونی طلای ۱۸ عیار</td>
+                <td class="comp-yes">✓ مالیات دقیقاً فقط روی اجرت + سود طبق قانون اتحادیه</td>
+                <td class="comp-no">✕ محاسبه دستی با ماشین‌حساب و احتمال خطا</td>
+              </tr>
+              <tr>
+                <td>پیش‌نمایش و بازگشت قیمت‌ها</td>
+                <td class="comp-yes">✓ جدول پیش‌نمایش Dry-Run + بازگشت تک‌کلیکی</td>
+                <td class="comp-no">✕ بدون امکان مشاهده پیش‌نمایش یا بازگشت گروهی</td>
+              </tr>
+              <tr>
+                <td>سفارش‌های در انتظار پرداخت</td>
+                <td class="comp-yes">✓ لغو خودکار سفارش معلق هنگام جهش نرخ</td>
+                <td class="comp-no">✕ تسویه مشتری با نرخ ارزان‌تر قبل از نوسان</td>
+              </tr>
+              <tr>
+                <td>سازگاری با ترب، ایمالز و کش</td>
+                <td class="comp-yes">✓ آپدیت واقعی جدول lookup + پاک‌سازی خودکار کش</td>
+                <td class="comp-no">✕ نمایش قیمت قدیمی در ترب و کش فروشگاه</td>
+              </tr>
+              <tr>
+                <td>شفافیت قیمت برای خریدار</td>
+                <td class="comp-yes">✓ نوار نرخ زنده، باکس اجزای طلا و ماشین‌حساب آنلاین</td>
+                <td class="comp-no">✕ نیاز به پاسخ‌گویی دستی به سوالات تکراری مشتری</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq">
+      <div class="container">
+        <div class="sec-head">
+          <h2>سوالات <span>متداول</span> پیش از خرید</h2>
+          <p>پاسخ روشن به رایج‌ترین سوالاتی که فروشگاه‌داران قبل از نصب و استفاده از نرخینو می‌پرسند.</p>
+        </div>
+        <div class="faq-list">
+          <details class="faq-item" open>
+            <summary>نحوه نصب و راه‌اندازی افزونه نرخینو چگونه است؟</summary>
+            <p>پس از دانلود بسته از ژاکت، فایل افزونه را دقیقاً مثل سایر افزونه‌های وردپرس از مسیر «افزونه‌ها ← افزودن ← بارگذاری افزونه» نصب و فعال می‌کنید. سپس منبع نرخ دلخواه را انتخاب کرده و برای هر محصول (ساده یا متغیر) ارز یا وزن طلا را مشخص می‌کنید. راهنمای تصویری فارسی هم داخل بسته قرار دارد.</p>
+          </details>
+          <details class="faq-item">
+            <summary>آیا نرخینو با همه قالب‌ها، صفحه‌سازها و نسخه‌های جدید ووکامرس سازگار است؟</summary>
+            <p>بله؛ نرخینو کاملاً استاندارد و مطابق ساختار رسمی ووکامرس (از جمله جداول جدید سفارش HPOS) نوشته شده است و با همه قالب‌های معروف وردپرس (وودمارت، آسترا، فلت‌سام و...)، صفحه‌ساز المنتور و افزونه‌های کش مانند WP Rocket و LiteSpeed سازگاری کامل دارد.</p>
+          </details>
+          <details class="faq-item">
+            <summary>منبع دریافت نرخ ارز و طلا چیست و آیا نیاز به خرید اشتراک API جداگانه دارد؟</summary>
+            <p>افزونه به منابع متعددی مثل نوبیتکس (رایگان و بدون نیاز به کلید API)، نوسان، BrsApi، TGJU و همچنین هر آدرس JSON دلخواه متصل می‌شود. علاوه بر این، هر زمان بخواهید می‌توانید نرخ‌ها را به‌صورت دستی هم از داشبورد افزونه وارد و روی کل فروشگاه اعمال کنید.</p>
+          </details>
+          <details class="faq-item">
+            <summary>پشتیبانی و دریافت آپدیت‌های بعدی افزونه چطور انجام می‌شود؟</summary>
+            <p>تمامی به‌روزرسانی‌ها از طریق «به‌روزرسان هوشمند ژاکت» که همراه بسته ارائه شده، مستقیم از پیشخوان وردپرس قابل دریافت هستند و در صورت هرگونه سوال در تنظیمات یا فرمول‌دهی، تیم پشتیبانی از طریق سیستم تیکت ژاکت در کنار شماست.</p>
+          </details>
+          <details class="faq-item">
+            <summary>تفاوت اصلی نرخینو با آپدیت دستی یا افزونه‌های ساده تغییر قیمت چیست؟</summary>
+            <p>برخلاف روش دستی یا اسکریپت‌های ساده که با یک خطای API ممکن است قیمت کل سایت را صفر کنند، نرخینو به مدار محافظ هوشمند (Circuit Breaker)، جدول پیش‌نمایش قبل از اعمال (Dry-Run)، بازگشت تک‌کلیکی، فرمول قانونی طلافروشی ایران و لغو خودکار سفارش‌های پرداخت‌نشده مجهز است.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
   </main>
 
   <footer>
