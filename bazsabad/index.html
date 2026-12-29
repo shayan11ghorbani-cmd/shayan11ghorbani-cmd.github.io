@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>پیش‌نمایش زنده بازسبد</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root { --bg:#020617; --card:#0f172a; --card2:#1e293b; --em:#10b981; --em2:#34d399; --gold:#fbbf24; --txt:#f8fafc; --mut:#94a3b8; --bdr:rgba(148,163,184,.2); }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body { font-family:'Vazirmatn',Tahoma,sans-serif; background:radial-gradient(circle at 15% 0%, #064e3b 0%, #020617 45%); color:var(--txt); line-height:1.8; min-height:100vh; }
+    .wrap { max-width:1120px; margin:0 auto; padding:28px 18px 60px; }
+    .top { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:14px; margin-bottom:28px; }
+    .brand { display:flex; align-items:center; gap:10px; }
+    .pill { background:rgba(16,185,129,.18); border:1px solid rgba(52,211,153,.4); color:#6ee7b7; padding:5px 14px; border-radius:999px; font-size:13px; font-weight:700; }
+    .hero { text-align:center; max-width:780px; margin:0 auto 32px; }
+    .hero h1 { font-size:clamp(26px,4vw,40px); font-weight:900; line-height:1.35; margin-bottom:10px; }
+    .hero h1 span { color:var(--em2); }
+    .hero p { color:#cbd5e1; font-size:16px; }
+    .kpi-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(210px,1fr)); gap:14px; margin-bottom:26px; }
+    .kpi { background:rgba(15,23,42,.88); border:1px solid var(--bdr); border-radius:16px; padding:18px 20px; transition:transform .2s; }
+    .kpi.hi { background:linear-gradient(135deg,rgba(6,78,59,.75),rgba(15,23,42,.95)); border-color:rgba(52,211,153,.45); }
+    .kpi .l { font-size:13px; color:var(--mut); }
+    .kpi .v { font-size:26px; font-weight:900; color:#fff; margin:6px 0 2px; }
+    .kpi.hi .v { color:var(--em2); }
+    .kpi .s { font-size:12px; color:#94a3b8; }
+    .grid { display:grid; grid-template-columns:1fr 1.15fr; gap:20px; align-items:start; }
+    @media(max-width:860px){ .grid{ grid-template-columns:1fr; } }
+    .card { background:rgba(15,23,42,.9); border:1px solid var(--bdr); border-radius:20px; padding:22px 24px; }
+    .card h2 { font-size:18px; font-weight:800; margin-bottom:14px; display:flex; align-items:center; gap:8px; }
+    .step-num { background:var(--em); color:#022c22; width:26px; height:26px; border-radius:50%; display:inline-flex; align-items:center; justify-content:center; font-size:13px; font-weight:900; }
+    label { display:block; font-size:13px; color:#cbd5e1; margin:10px 0 5px; font-weight:600; }
+    input, select { width:100%; padding:10px 13px; border-radius:10px; border:1px solid var(--bdr); background:#020617; color:#fff; font-family:inherit; font-size:14px; }
+    .cart-item { display:flex; justify-content:space-between; align-items:center; background:rgba(255,255,255,.04); padding:10px 14px; border-radius:10px; margin-top:8px; font-size:13.5px; }
+    .btn-row { display:flex; gap:10px; margin-top:16px; flex-wrap:wrap; }
+    button { border:none; border-radius:11px; padding:11px 18px; font-family:inherit; font-weight:800; font-size:14px; cursor:pointer; transition:all .15s; }
+    .btn-em { background:var(--em); color:#022c22; flex:1; }
+    .btn-em:hover { background:var(--em2); }
+    .btn-warn { background:rgba(251,191,36,.16); color:var(--gold); border:1px solid rgba(251,191,36,.4); flex:1; }
+    .btn-ghost { background:rgba(255,255,255,.08); color:#e2e8f0; }
+    .timeline { display:grid; gap:12px; }
+    .msg { background:#020617; border:1px solid var(--bdr); border-right:4px solid var(--em); border-radius:14px; padding:14px 16px; font-size:13.5px; animation:fadeIn .3s ease; }
+    .msg.vip { border-right-color:var(--gold); background:rgba(251,191,36,.06); }
+    .msg.done { border-right-color:#38bdf8; background:rgba(56,189,248,.07); }
+    .msg-head { display:flex; justify-content:space-between; align-items:center; font-size:12px; color:var(--mut); margin-bottom:6px; font-weight:700; }
+    .badge-sm { padding:2px 9px; border-radius:999px; font-size:11px; background:rgba(16,185,129,.18); color:#6ee7b7; }
+    .badge-vip { background:rgba(251,191,36,.2); color:var(--gold); }
+    .restore-box { margin-top:16px; background:rgba(16,185,129,.12); border:1px dashed var(--em2); border-radius:14px; padding:16px; display:none; }
+    .restore-box.show { display:block; }
+    .notice { background:rgba(251,191,36,.12); color:#fde68a; padding:8px 12px; border-radius:8px; font-size:12.5px; margin:8px 0; }
+    .toggle-row { display:flex; align-items:center; gap:8px; margin-top:12px; font-size:13px; color:#cbd5e1; }
+    .toggle-row input { width:auto; }
+    @keyframes fadeIn { from{opacity:0;transform:translateY(6px)} to{opacity:1;transform:none} }
+    footer { text-align:center; margin-top:40px; color:var(--mut); font-size:13px; }
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <div class="brand">
+      <span class="pill">بازسبد • نسخه ۱.۰.۰</span>
+      <span class="pill" style="background:rgba(251,191,36,.14);border-color:rgba(251,191,36,.35);color:#fde68a;">اختصاصی راست‌چین</span>
+    </div>
+    <span style="font-size:13px;color:#94a3b8;">شبیه‌ساز زنده تعاملی (بدون نیاز به نصب)</span>
+  </div>
+
+  <div class="hero">
+    <h1>پیش‌نمایش زنده <span>«بازسبد»</span></h1>
+    <p>خودتان همین الان تست کنید: یک سبد خرید رها کنید، پیامک و هشدار بله ۳ مرحله‌ای را ببینید، با یک کلیک سبد را با کد تخفیف شخصی برگردانید و بالا رفتن درآمد داشبورد را تماشا کنید!</p>
+  </div>
+
+  <!-- Live Shop-Owner Dashboard -->
+  <div class="kpi-grid">
+    <div class="kpi hi">
+      <div class="l">چقدر پول برایتان برگشت؟ (داشبورد زنده)</div>
+      <div class="v" id="kpi-rev">۱۸٬۴۵۰٬۰۰۰ تومان</div>
+      <div class="s" id="kpi-cnt">۲۷ سفارش نجات‌یافته این ماه</div>
+    </div>
+    <div class="kpi">
+      <div class="l">نرخ بازگشت مشتری</div>
+      <div class="v" id="kpi-rate">۳۴٫۵٪</div>
+      <div class="s">با پیگیری ۳ مرحله‌ای هوشمند</div>
+    </div>
+    <div class="kpi">
+      <div class="l">سبدهای در صف پیگیری</div>
+      <div class="v" id="kpi-active">۱۲ سبد</div>
+      <div class="s">شامل مهمان + خطای درگاه بانکی</div>
+    </div>
+    <div class="kpi">
+      <div class="l">وضعیت ضد مزاحمت</div>
+      <div class="v" style="font-size:19px;color:#6ee7b7;" id="kpi-quiet">فعال (۲۳ تا ۹ صبح)</div>
+      <div class="s">لغو خودکار به محض خرید مشتری</div>
+    </div>
+  </div>
+
+  <div class="grid">
+    <!-- Left: Interactive Guest Checkout / Failed Payment Simulator -->
+    <div class="card">
+      <h2><span class="step-num">۱</span> شبیه‌ساز تسویه‌حساب مشتری مهمان</h2>
+      <label>نام مشتری</label>
+      <input type="text" id="inp-name" value="سارا محمدی">
+
+      <label>شماره موبایل (فارسی یا انگلیسی — خودکار استاندارد می‌شود)</label>
+      <input type="text" id="inp-phone" value="۰۹۱۲۳۴۵۶۷۸۹" dir="ltr">
+
+      <label>انتخاب سبد نمونه</label>
+      <select id="inp-cart">
+        <option value="1890000">سبد معمولی — کفش ورزشی + کوله‌پشتی (۱٬۸۹۰٬۰۰۰ تومان)</option>
+        <option value="4500000">سبد درشت VIP — ساعت هوشمند + هدفون (۴٬۵۰۰٬۰۰۰ تومان)</option>
+      </select>
+
+      <div class="cart-item">
+        <span>اقلام داخل سبد:</span>
+        <strong id="cart-preview">۱٬۸۹۰٬۰۰۰ تومان</strong>
+      </div>
+
+      <label class="toggle-row">
+        <input type="checkbox" id="chk-night">
+        شبیه‌سازی ساعت ۲۳:۳۰ شب (تست انتقال خودکار به ۹:۰۵ صبح ایران)
+      </label>
+
+      <div class="btn-row">
+        <button class="btn-em" id="btn-abandon">مشتری صفحه را بست (رها کردن سبد)</button>
+        <button class="btn-warn" id="btn-fail">خطای درگاه شاپرک / رمز پویا</button>
+      </div>
+
+      <!-- Step 3: 1-Click Restore Simulation -->
+      <div class="restore-box" id="restore-box">
+        <strong style="color:#6ee7b7;font-size:15px;">🛒 سبد با یک کلیک بازیابی شد! (لینک امضاشده HMAC-SHA256)</strong>
+        <div class="notice">ℹ️ سیستم هوشمند موجودی: کالای ناموجود با پیام شفاف حذف شد و بقیه اقلام سالم بازیابی شدند.</div>
+        <div style="font-size:13.5px;margin:8px 0;">
+          کد تخفیف اختصاصی قفل‌شده روی شماره <strong id="res-phone" dir="ltr">09123456789</strong> خودکار اعمال شد:
+          <span class="badge-sm" id="res-coupon" style="font-size:13px;">FSB-7K4M92 (۱۰٪ تخفیف)</span>
+        </div>
+        <div class="btn-row">
+          <button class="btn-em" id="btn-complete">تکمیل خرید و مشاهده افزایش درآمد داشبورد ✓</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right: Live 3-Step Timeline -->
+    <div class="card">
+      <h2><span class="step-num">۲</span> تایم‌لاین زنده پیامک، بله و تلگرام</h2>
+      <div class="timeline" id="timeline">
+        <div class="msg" style="border-right-color:#64748b;">
+          <div class="msg-head"><span>آماده تست</span><span class="badge-sm">منتظر اقدام شما</span></div>
+          روی یکی از دو دکمه سمت راست کلیک کنید تا موتور ۳ مرحله‌ای <strong>بازسبد</strong> به‌صورت زنده اجرا شود.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    پیش‌نمایش زنده <strong>بازسبد</strong> — محصول اختصاصی راست‌چین (RTL-Theme)
+  </footer>
+</div>
+
+<script>
+  var baseRev = 18450000, baseCnt = 27, baseActive = 12, currentAmount = 1890000, currentCoupon = "";
+  function faNum(n){ return String(n).replace(/[0-9]/g, function(d){ return "۰۱۲۳۴۵۶۷۸۹"[d]; }); }
+  function fmtToman(n){ return faNum(Number(n).toLocaleString("en-US")).replace(/,/g,"٬") + " تومان"; }
+  function normPhone(raw){
+    var s = String(raw||"").replace(/[۰-۹]/g,function(d){return "۰۱۲۳۴۵۶۷۸۹".indexOf(d);}).replace(/[^0-9+]/g,"");
+    if(s.indexOf("+98")===0) s="0"+s.slice(3);
+    if(s.indexOf("0098")===0) s="0"+s.slice(4);
+    return /^09[0-9]{9}$/.test(s) ? s : "09123456789";
+  }
+
+  document.getElementById("inp-cart").addEventListener("change", function(){
+    currentAmount = Number(this.value);
+    document.getElementById("cart-preview").textContent = fmtToman(currentAmount);
+  });
+
+  function startFlow(reason){
+    var name = document.getElementById("inp-name").value.trim() || "مشتری گرامی";
+    var phone = normPhone(document.getElementById("inp-phone").value);
+    currentAmount = Number(document.getElementById("inp-cart").value);
+    var isNight = document.getElementById("chk-night").checked;
+    currentCoupon = "FSB-" + Math.random().toString(36).slice(2,8).toUpperCase();
+
+    baseActive += 1;
+    document.getElementById("kpi-active").textContent = faNum(baseActive) + " سبد";
+    document.getElementById("restore-box").classList.remove("show");
+
+    var tl = document.getElementById("timeline");
+    tl.innerHTML = "";
+
+    var timeNote = isNight ? "⏰ ساعت ۲۳:۳۰ شب تشخیص داده شد → انتقال خودکار به ۹:۰۵ صبح ایران" : "⏱ زمان‌بندی فوری در Action Scheduler";
+    addMsg(tl, "شکار آنی سبد (" + reason + ")", "شماره " + phone + " نرمال‌سازی و بدون تکرار ثبت شد. " + timeNote, "ثبت شد", "");
+
+    if(currentAmount >= 3000000){
+      addMsg(tl, "🚨 هشدار فوری VIP به بله و تلگرام مدیر فروشگاه",
+        "سبد درشت " + fmtToman(currentAmount) + " برای " + name + " (" + phone + ") ثبت شد! دکمه تماس مستقیم و واتساپ برای مدیر ارسال شد.",
+        "ربات بله + تلگرام", "vip");
+    }
+
+    setTimeout(function(){
+      addMsg(tl, "مرحله ۱ (۲۰ دقیقه بعد) — پیامک خط خدماتی (عبور از بلک‌لیست)",
+        "سلام " + name + " عزیز؛ سبد خرید " + fmtToman(currentAmount) + " شما هنوز آماده است. بازگشت با یک کلیک بدون پرکردن دوباره فرم.",
+        "کاوه‌نگار / الگو", "");
+    }, 350);
+
+    setTimeout(function(){
+      addMsg(tl, "مرحله ۲ (۴ ساعت بعد) — ساخت کد تخفیف شخصی قفل‌شده روی موبایل",
+        name + " عزیز، یک کد تخفیف اختصاصی (" + currentCoupon + ") فقط روی شماره " + phone + " فعال شد (اعتبار ۲۴ ساعته). روی دکمه زیر کلیک کنید:",
+        "کد اختصاصی", "");
+      var rb = document.getElementById("restore-box");
+      document.getElementById("res-phone").textContent = phone;
+      document.getElementById("res-coupon").textContent = currentCoupon + " (۱۰٪ تخفیف)";
+      rb.classList.add("show");
+    }, 800);
+  }
+
+  function addMsg(container, title, body, badge, cls){
+    var div = document.createElement("div");
+    div.className = "msg " + cls;
+    div.innerHTML = '<div class="msg-head"><span>'+title+'</span><span class="badge-sm '+(cls==="vip"?"badge-vip":"")+'">'+badge+'</span></div><div>'+body+'</div>';
+    container.appendChild(div);
+  }
+
+  document.getElementById("btn-abandon").onclick = function(){ startFlow("رها کردن تسویه‌حساب مهمان"); };
+  document.getElementById("btn-fail").onclick = function(){ startFlow("سفارش ناموفق درگاه بانکی"); };
+
+  document.getElementById("btn-complete").onclick = function(){
+    var net = Math.round(currentAmount * 0.9);
+    baseRev += net;
+    baseCnt += 1;
+    baseActive = Math.max(0, baseActive - 1);
+    document.getElementById("kpi-rev").textContent = fmtToman(baseRev);
+    document.getElementById("kpi-cnt").textContent = faNum(baseCnt) + " سفارش نجات‌یافته این ماه";
+    document.getElementById("kpi-active").textContent = faNum(baseActive) + " سبد";
+    document.getElementById("kpi-rate").textContent = "۳۶٫۲٪";
+    document.getElementById("restore-box").classList.remove("show");
+    addMsg(document.getElementById("timeline"),
+      "🎉 سفارش پرداخت شد! (ضد مزاحمت فعال شد)",
+      "مبلغ " + fmtToman(net) + " به داشبورد «پول برگشتی» اضافه شد و پیامک مرحله ۳ به‌صورت خودکار لغو شد تا هیچ مزاحمتی برای مشتری ایجاد نشود.",
+      "برگشت موفق ✓", "done");
+  };
+</script>
+</body>
+</html>

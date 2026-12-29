@@ -1,0 +1,382 @@
+/* Karbarpad v1.0.0 — Scoped RTL Frontend Styles (Zero External CDN) */
+:root {
+  --fspanel-accent: #0E8A5F;
+  --fspanel-accent-dark: #0A6C49;
+  --fspanel-bg: #F6F8FA;
+  --fspanel-surface: #FFFFFF;
+  --fspanel-border: #E2E8F0;
+  --fspanel-text: #0F1D2E;
+  --fspanel-muted: #5B6B7F;
+  --fspanel-radius: 14px;
+  --fspanel-font: 'Vazirmatn', system-ui, -apple-system, 'Segoe UI', Tahoma, sans-serif;
+}
+
+.fspanel-root {
+  font-family: var(--fspanel-font);
+  direction: rtl;
+  color: var(--fspanel-text);
+  box-sizing: border-box;
+  line-height: 1.7;
+}
+.fspanel-root *, .fspanel-root *::before, .fspanel-root *::after {
+  box-sizing: border-box;
+}
+
+/* Skin 2: Executive Dark */
+.fspanel-skin-dark,
+.fspanel-skin-dark.fspanel-root {
+  --fspanel-bg: #0D1520;
+  --fspanel-surface: #152030;
+  --fspanel-border: #233348;
+  --fspanel-text: #F1F5F9;
+  --fspanel-muted: #94A3B8;
+}
+
+/* Skin 3: App-Style Mobile-First */
+.fspanel-skin-app,
+.fspanel-skin-app.fspanel-root {
+  --fspanel-radius: 18px;
+  --fspanel-bg: #F2F5F9;
+}
+
+/* Notices / Announcements */
+.fspanel-notice {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 18px;
+  border-radius: var(--fspanel-radius);
+  margin-bottom: 18px;
+  border: 1px solid var(--fspanel-border);
+  background: var(--fspanel-surface);
+}
+.fspanel-notice-info { border-right: 4px solid #0284C7; }
+.fspanel-notice-promo { border-right: 4px solid var(--fspanel-accent); }
+.fspanel-notice-warning { border-right: 4px solid #D97706; }
+.fspanel-notice-body strong { display: block; font-size: 14.5px; margin-bottom: 2px; }
+.fspanel-notice-body p { margin: 0; font-size: 13.5px; color: var(--fspanel-muted); }
+.fspanel-notice-close {
+  background: transparent;
+  border: 0;
+  color: var(--fspanel-muted);
+  font-size: 20px;
+  cursor: pointer;
+  line-height: 1;
+  padding: 0 4px;
+}
+
+/* KPI Grid */
+.fspanel-kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+  margin-bottom: 20px;
+}
+.fspanel-kpi-card {
+  background: var(--fspanel-surface);
+  border: 1px solid var(--fspanel-border);
+  border-radius: var(--fspanel-radius);
+  padding: 16px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.fspanel-kpi-label {
+  font-size: 12.5px;
+  color: var(--fspanel-muted);
+  font-weight: 500;
+}
+.fspanel-kpi-value {
+  font-size: 20px;
+  font-weight: 800;
+  color: var(--fspanel-text);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Cards */
+.fspanel-card {
+  background: var(--fspanel-surface);
+  border: 1px solid var(--fspanel-border);
+  border-radius: var(--fspanel-radius);
+  padding: 20px;
+  margin-bottom: 18px;
+}
+.fspanel-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+}
+.fspanel-card-head h3 {
+  margin: 0;
+  font-size: 15.5px;
+  font-weight: 700;
+  color: var(--fspanel-text);
+}
+.fspanel-muted {
+  color: var(--fspanel-muted);
+  font-size: 13px;
+}
+.fspanel-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+}
+.fspanel-pill-accent {
+  background: rgba(14, 138, 95, 0.12);
+  color: var(--fspanel-accent);
+}
+
+/* Order Stepper */
+.fspanel-stepper {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+.fspanel-stepper li {
+  position: relative;
+  text-align: center;
+  padding: 10px 8px;
+  border-radius: 10px;
+  font-size: 12.5px;
+  font-weight: 600;
+  background: var(--fspanel-bg);
+  color: var(--fspanel-muted);
+  border: 1px solid var(--fspanel-border);
+}
+.fspanel-stepper li.is-done {
+  background: rgba(14, 138, 95, 0.12);
+  color: var(--fspanel-accent);
+  border-color: var(--fspanel-accent);
+}
+
+/* Card-to-Card Integration Widget */
+.fspanel-kart-list, .fspanel-ticket-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.fspanel-kart-row, .fspanel-ticket-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: var(--fspanel-bg);
+  border: 1px solid var(--fspanel-border);
+  flex-wrap: wrap;
+}
+.fspanel-status {
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+}
+.fspanel-status-approved, .fspanel-status-answered { background: rgba(14, 138, 95, 0.14); color: #0E8A5F; }
+.fspanel-status-pending_review, .fspanel-status-open, .fspanel-status-waiting { background: rgba(217, 119, 6, 0.14); color: #B45309; }
+.fspanel-status-rejected, .fspanel-status-closed { background: rgba(220, 38, 38, 0.12); color: #B91C1C; }
+
+/* OTP Auth Card */
+.fspanel-auth-card {
+  max-width: 430px;
+  margin: 28px auto;
+  background: var(--fspanel-surface);
+  border: 1px solid var(--fspanel-border);
+  border-radius: 18px;
+  padding: 28px 26px;
+  box-shadow: 0 12px 32px rgba(15, 29, 46, 0.07);
+}
+.fspanel-auth-header { margin-bottom: 20px; }
+.fspanel-auth-badge {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--fspanel-accent);
+  background: rgba(14, 138, 95, 0.1);
+  padding: 4px 10px;
+  border-radius: 999px;
+  margin-bottom: 10px;
+}
+.fspanel-auth-title { margin: 0 0 6px; font-size: 20px; font-weight: 800; color: var(--fspanel-text); }
+.fspanel-auth-sub { margin: 0; font-size: 13.5px; color: var(--fspanel-muted); }
+
+.fspanel-label {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  margin-bottom: 6px;
+  color: var(--fspanel-text);
+}
+.fspanel-input {
+  width: 100%;
+  padding: 11px 14px;
+  border-radius: 10px;
+  border: 1px solid var(--fspanel-border);
+  background: var(--fspanel-bg);
+  color: var(--fspanel-text);
+  font-family: inherit;
+  font-size: 14.5px;
+  margin-bottom: 14px;
+  outline: none;
+}
+.fspanel-input:focus { border-color: var(--fspanel-accent); }
+.fspanel-input-otp {
+  text-align: center;
+  letter-spacing: 8px;
+  font-size: 20px;
+  font-weight: 800;
+}
+.fspanel-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 11px 18px;
+  border-radius: 10px;
+  border: 0;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  text-decoration: none;
+}
+.fspanel-btn-primary {
+  background: var(--fspanel-accent);
+  color: #FFFFFF;
+}
+.fspanel-btn-primary:hover { background: var(--fspanel-accent-dark); color: #FFFFFF; }
+.fspanel-btn-block { width: 100%; }
+.fspanel-link-btn {
+  background: transparent;
+  border: 0;
+  color: var(--fspanel-accent);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  padding: 0;
+}
+.fspanel-otp-meta, .fspanel-otp-timer-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+  font-size: 13px;
+  color: var(--fspanel-muted);
+}
+.fspanel-auth-alert {
+  padding: 10px 12px;
+  border-radius: 10px;
+  font-size: 13px;
+  margin-bottom: 14px;
+  background: rgba(220, 38, 38, 0.1);
+  color: #B91C1C;
+}
+.fspanel-auth-alert.is-ok {
+  background: rgba(14, 138, 95, 0.12);
+  color: #0E8A5F;
+}
+.fspanel-auth-footer {
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px solid var(--fspanel-border);
+  text-align: center;
+}
+
+/* VIP Lock Card */
+.fspanel-vip-lock {
+  background: var(--fspanel-surface);
+  border: 1px solid var(--fspanel-border);
+  border-right: 4px solid var(--fspanel-accent);
+  border-radius: var(--fspanel-radius);
+  padding: 22px 24px;
+  margin: 20px 0;
+}
+.fspanel-vip-badge {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--fspanel-accent);
+  margin-bottom: 8px;
+}
+.fspanel-vip-msg { margin: 0 0 14px; font-size: 14.5px; color: var(--fspanel-text); }
+
+/* Tickets form grid */
+.fspanel-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+/* Sticky Mobile Bottom Navigation Bar */
+.fspanel-mobile-nav {
+  display: none;
+}
+
+@media (max-width: 768px) {
+  .fspanel-kpi-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .fspanel-stepper {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .fspanel-form-grid {
+    grid-template-columns: 1fr;
+  }
+  .fspanel-mobile-nav {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    z-index: 9990;
+    background: var(--fspanel-surface);
+    border-top: 1px solid var(--fspanel-border);
+    padding: 8px 6px calc(8px + env(safe-area-inset-bottom, 0px));
+    box-shadow: 0 -6px 20px rgba(15, 29, 46, 0.08);
+  }
+  .fspanel-mobile-nav a {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    text-decoration: none;
+    color: var(--fspanel-text);
+    font-family: var(--fspanel-font);
+    font-size: 12px;
+    font-weight: 600;
+    padding: 4px 2px;
+  }
+  .fspanel-mobile-nav a.is-active {
+    color: var(--fspanel-accent);
+  }
+  body.fspanel-account-page {
+    padding-bottom: 72px;
+  }
+}
+
+/* High-contrast WCAG AA overrides for Executive Dark */
+.fspanel-skin-dark .fspanel-stepper li.is-done,
+.fspanel-skin-dark .fspanel-pill-accent,
+.fspanel-skin-dark .fspanel-status-approved,
+.fspanel-skin-dark .fspanel-status-answered {
+  color: #34D399;
+}
+.fspanel-skin-dark .fspanel-status-pending_review,
+.fspanel-skin-dark .fspanel-status-open,
+.fspanel-skin-dark .fspanel-status-waiting {
+  color: #FBBF24;
+}

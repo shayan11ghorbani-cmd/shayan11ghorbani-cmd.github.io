@@ -1,0 +1,147 @@
+/* Karbarpad Admin — Studio RTL UI */
+.fspanel-admin {
+  font-family: 'Vazirmatn', system-ui, -apple-system, Tahoma, sans-serif;
+  direction: rtl;
+  max-width: 1120px;
+}
+.fspanel-admin-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  background: #0F1D2E;
+  color: #FFFFFF;
+  padding: 22px 26px;
+  border-radius: 14px;
+  margin: 14px 0 20px;
+  flex-wrap: wrap;
+}
+.fspanel-admin-header h1 {
+  color: #FFFFFF;
+  font-size: 21px;
+  font-weight: 800;
+  margin: 0 0 6px;
+  padding: 0;
+}
+.fspanel-admin-header p {
+  color: #B8C7D9;
+  margin: 0;
+  font-size: 13.5px;
+}
+.fspanel-ver {
+  font-size: 12px;
+  font-weight: 600;
+  background: rgba(255,255,255,0.12);
+  padding: 3px 10px;
+  border-radius: 999px;
+  margin-right: 8px;
+}
+.fspanel-eco-pill {
+  padding: 8px 14px;
+  border-radius: 999px;
+  font-size: 12.5px;
+  font-weight: 700;
+  background: rgba(255,255,255,0.1);
+  color: #E2E8F0;
+}
+.fspanel-eco-pill.is-connected {
+  background: rgba(14, 138, 95, 0.28);
+  color: #8FF0C8;
+}
+.fspanel-tabs {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 18px;
+  flex-wrap: wrap;
+}
+.fspanel-tab {
+  background: #FFFFFF;
+  border: 1px solid #D5DEE8;
+  border-radius: 10px;
+  padding: 10px 16px;
+  font-family: inherit;
+  font-size: 13.5px;
+  font-weight: 700;
+  color: #334155;
+  cursor: pointer;
+}
+.fspanel-tab.is-active {
+  background: #0E8A5F;
+  border-color: #0E8A5F;
+  color: #FFFFFF;
+}
+.fspanel-panel {
+  display: none;
+  background: #FFFFFF;
+  border: 1px solid #E2E8F0;
+  border-radius: 14px;
+  padding: 22px;
+}
+.fspanel-panel.is-active { display: block; }
+.fspanel-module-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+.fspanel-module-card {
+  display: block;
+  border: 1px solid #E2E8F0;
+  border-radius: 12px;
+  padding: 16px;
+  background: #F8FAFC;
+  cursor: pointer;
+}
+.fspanel-module-card.is-on {
+  border-color: #0E8A5F;
+  background: #F0FDF8;
+}
+.fspanel-module-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+.fspanel-module-card p {
+  margin: 0;
+  font-size: 12.5px;
+  color: #475569;
+  line-height: 1.65;
+}
+.fspanel-tickets-split {
+  display: grid;
+  grid-template-columns: 320px 1fr;
+  gap: 16px;
+  margin-top: 16px;
+}
+.fspanel-tickets-list-card, .fspanel-tickets-detail-card {
+  background: #FFFFFF;
+  border: 1px solid #E2E8F0;
+  border-radius: 12px;
+  padding: 16px;
+}
+.fspanel-admin-ticket-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 10px 12px;
+  border-radius: 8px;
+  text-decoration: none;
+  color: #0F1D2E;
+  border: 1px solid #E2E8F0;
+  margin-bottom: 8px;
+}
+.fspanel-admin-ticket-row.is-selected {
+  border-color: #0E8A5F;
+  background: #F0FDF8;
+}
+.fspanel-msg {
+  padding: 12px 14px;
+  border-radius: 10px;
+  margin-bottom: 10px;
+  background: #F8FAFC;
+  border: 1px solid #E2E8F0;
+}
+.fspanel-msg.is-staff {
+  background: #ECFDF5;
+  border-color: #A7F3D0;
+}
